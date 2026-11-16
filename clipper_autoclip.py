@@ -88,7 +88,12 @@ def procesar(video_path, etiqueta, max_clips):
 def descargar(url, destino):
     if re.search(r"(youtube\.com|youtu\.be)", url): raise RuntimeError("no se descarga de YouTube: hace falta el archivo oficial de la campaña")
     if "drive.google.com" in url:
-        subprocess.run(["gdown", "--fuzzy", url, "-O", str(destino)], check=True, timeout=1800)
+        import gdown
+        m = re.search(r"/d/([A-Za-z0-9_-]{20,})|[?&]id=([A-Za-z0-9_-]{20,})", url)
+        fid = next(g for g in m.groups() if g) if m else None
+        out = gdown.download(id=fid, output=str(destino), quiet=True) if fid else gdown.download(url=url, output=str(destino), quiet=True, fuzzy=True)
+        if not out or not os.path.exists(destino) or os.path.getsize(destino) < 100_000:
+            raise RuntimeError("no se pudo descargar de Google Drive (¿está compartido como «cualquier persona con el enlace»?)")
     else:
         with requests.get(url, stream=True, timeout=600) as r:
             r.raise_for_status()
