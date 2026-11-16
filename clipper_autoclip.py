@@ -89,6 +89,25 @@ def procesar(video_path, etiqueta, max_clips):
             salida.append({**c, "storage": subir(ligero, f"{etiqueta}/{c['id']}.mp4")})
     return res, salida
 
+def corte_manual(src, inicio, fin, salida):
+    """Corte vertical 1080x1920 con fondo desenfocado, vídeo centrado y subtítulos del propio audio (Whisper local)."""
+    tramo = salida + ".tramo.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(inicio), "-to", str(fin), "-i", src, "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "18", "-c:a", "aac", "-b:a", "160k", tramo], check=True, timeout=900)
+    from faster_whisper import WhisperModel
+    segs, _ = WhisperModel("base", device="cpu", compute_type="int8", download_root=str(DATA / "whisper-models")).transcribe(tramo, language="en")
+    def ts(t): h, r = divmod(t, 3600); m, s_ = divmod(r, 60); return f"{int(h):02}:{int(m):02}:{int(s_):02},{int((s_ % 1) * 1000):03}"
+    srt = salida + ".srt"
+    with open(srt, "w", encoding="utf-8") as f:
+        for i, sg in enumerate(segs, 1): f.write(f"{i}\n{ts(sg.start)} --> {ts(sg.end)}\n{sg.text.strip()}\n\n")
+    estilo = "FontName=DejaVu Sans,Fontsize=10,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=60"
+    vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.08[f];"
+          "[b]scale=1080:-2[v];[f][v]overlay=(W-w)/2:(H-h)/2,subtitles=" + srt.replace(":", "\\:") + ":force_style='" + estilo + "'")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tramo, "-filter_complex", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                    "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", salida],
+                   check=True, timeout=1200)
+    return salida
+
 def descargar(url, destino):
     if re.search(r"(youtube\.com|youtu\.be)", url): raise RuntimeError("no se descarga de YouTube: hace falta el archivo oficial de la campaña")
     if "drive.google.com" in url:
@@ -116,6 +135,23 @@ def main():
         except Exception as e:
             poner("prueba_resultado", json.dumps({"ok": False, "error": str(e)[:1500]}, ensure_ascii=False))
         poner("prueba_pendiente", "false"); return
+    cortes = json.loads(ajuste("cortes_pendientes", "[]") or "[]")
+    if cortes:  # cortes extra pedidos a mano (mismo material oficial, otros tramos)
+        hechos_c = []
+        for c in cortes:
+            try:
+                v = sb("GET", f"videos?id=eq.{c['video_id']}&select=*")[0]
+                src = pathlib.Path(f"src_{v['id']}.mp4")
+                if not src.exists(): descargar(v["url"], src)
+                out = corte_manual(str(src), c["inicio"], c["fin"], f"corte_{v['id']}_{c['clave']}.mp4")
+                ruta = subir(out, f"v{v['id']}/{c['clave']}.mp4")
+                sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
+                   json={"video_id": v["id"], "klap_project_id": f"manual:v{v['id']}:{c['clave']}", "titulo": c["titulo"], "viralidad": c.get("prioridad", 70),
+                         "mp4_url": ruta, "estado": "LISTO", "vista_url": firmar(ruta), "motivo": f"corte manual {c['inicio']}–{c['fin']} s"})
+                hechos_c.append(c["clave"])
+            except Exception as e:
+                poner("cortes_error", f"{c.get('clave')}: {str(e)[:500]}")
+        poner("cortes_pendientes", json.dumps([c for c in cortes if c["clave"] not in hechos_c], ensure_ascii=False))
     if ajuste("motor_clips", "autoclip") != "autoclip": print("Motor configurado: Klap (clipper.py)."); return
     hoy = time.strftime("%Y-%m-%d"); maxv = int(ajuste("max_videos_dia", "3")); nexp = int(ajuste("max_exports_por_video", "2"))
     hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&select=id"))
