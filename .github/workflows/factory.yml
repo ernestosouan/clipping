@@ -25,14 +25,18 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           git clone -q https://github.com/zhouxiaoka/autoclip /tmp/autoclip
           git -C /tmp/autoclip checkout -q cd8e6bed18d87a81273d48bcd165751708ac715c
-          cd /tmp/autoclip && pip install -q -r requirements.txt && pip install -q --no-deps .
+          cd /tmp/autoclip && pip install -q -r requirements.txt && pip install -q --no-deps . && pip install -q faster-whisper
       - uses: actions/cache@v4
         if: steps.hay.outputs.autoclip == 'si'
-        with: {path: ~/.cache/huggingface, key: whisper-models-v1}
+        with: {path: ac-data/whisper-models, key: whisper-models-v2}
+      - name: Modelo de transcripción local (Whisper)
+        if: steps.hay.outputs.autoclip == 'si'
+        env: {AUTOCLIP_DATA_DIR: "${{ github.workspace }}/ac-data"}
+        run: python -c "from backend.services.whisper_model_manager import get_model_manager as g; print(g().ensure_downloaded('base'))"
       - name: CLIPPER (AutoClip)
         if: steps.hay.outputs.autoclip == 'si'
         run: python clipper_autoclip.py
-        env: {AUTOCLIP_API_KEY: "${{ secrets.LLM_API_KEY }}", AUTOCLIP_DATA_DIR: "ac-data"}
+        env: {AUTOCLIP_API_KEY: "${{ secrets.LLM_API_KEY }}", AUTOCLIP_DATA_DIR: "${{ github.workspace }}/ac-data"}
       - name: CLIPPER (Klap)
         run: python clipper.py
         env: {KLAP_API_KEY: "${{ secrets.KLAP_API_KEY }}"}

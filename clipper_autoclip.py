@@ -32,8 +32,11 @@ def subir(local, remoto):
 def autoclip(*args):
     base = ["autoclip", "--data-dir", str(DATA), *args]
     r = subprocess.run(base, capture_output=True, text=True, timeout=3000)
-    if r.returncode != 0: raise RuntimeError(f"autoclip {args[0]} falló ({r.returncode}): {r.stderr[-800:]}")
-    return json.loads(r.stdout)
+    try: out = json.loads(r.stdout) if r.stdout.strip() else {}
+    except ValueError: out = {}
+    if r.returncode != 0 or (isinstance(out, dict) and out.get("ok") is False):
+        raise RuntimeError(f"autoclip {args[0]} falló ({r.returncode}): {(out.get('error') if isinstance(out, dict) else '') or r.stderr[-800:]}")
+    return out
 
 def procesar(video_path, etiqueta, max_clips):
     llm = ["--provider", "openai", "--base-url", ajuste("llm_base_url"), "--model", ajuste("llm_model")]
