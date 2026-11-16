@@ -38,8 +38,25 @@ def autoclip(*args):
         raise RuntimeError(f"autoclip {args[0]} falló ({r.returncode}): {(out.get('error') if isinstance(out, dict) else '') or r.stderr[-800:]}")
     return out
 
+def elegir_modelo():
+    """Comprueba la clave y el modelo antes de gastar minutos (sin exponer la clave)."""
+    k = os.environ["AUTOCLIP_API_KEY"]; base = ajuste("llm_base_url"); modelo = ajuste("llm_model")
+    if k.startswith("sk-") and "googleapis" in base:  # es una clave de OpenAI
+        base, modelo = "https://api.openai.com/v1/", "gpt-4.1-mini"
+    r = requests.get(base.rstrip("/") + "/models", headers={"Authorization": f"Bearer {k}"}, timeout=30)
+    ids = [m.get("id", "").replace("models/", "") for m in (r.json().get("data", []) if r.ok else [])]
+    poner("llm_diagnostico", json.dumps({"tipo_clave": "gemini" if k.startswith("AIza") else ("openai" if k.startswith("sk-") else "otra"),
+          "http": r.status_code, "error": None if r.ok else r.text[:300],
+          "modelos_baratos": [i for i in ids if re.search(r"flash|mini", i)][:15]}, ensure_ascii=False))
+    if r.ok and ids and modelo not in ids:
+        prefer = [i for i in ids if re.search(r"flash", i) and not re.search(r"image|tts|audio|live|thinking|exp|preview", i)] or \
+                 [i for i in ids if re.search(r"mini", i) and not re.search(r"audio|realtime|tts|transcribe|search", i)]
+        if prefer: modelo = sorted(prefer)[-1]
+    return base, modelo
+
 def procesar(video_path, etiqueta, max_clips):
-    llm = ["--provider", "openai", "--base-url", ajuste("llm_base_url"), "--model", ajuste("llm_model")]
+    base, modelo = elegir_modelo()
+    llm = ["--provider", "openai", "--base-url", base, "--model", modelo]
     res = autoclip("run", str(video_path), "--category", "entertainment", "--min-score", ajuste("min_puntuacion_autoclip", "0.6"),
                    "--no-db", "--json", *llm)
     clips = sorted(res.get("clips", []), key=lambda c: c.get("score", 0), reverse=True)[:max_clips]
@@ -70,7 +87,7 @@ def main():
         t0 = time.time()
         try:
             res, clips = procesar(pathlib.Path("prueba/prueba.mp4"), "prueba", 3)
-            poner("prueba_resultado", json.dumps({"ok": True, "segundos": round(time.time() - t0), "llm": res.get("llm"),
+            poner("prueba_resultado", json.dumps({"ok": True, "modelo": res.get("llm"), "segundos": round(time.time() - t0), "llm": res.get("llm"),
                   "clips": [{"titulo": c.get("title"), "puntuacion": c.get("score_100"), "inicio": c.get("start_time"),
                              "fin": c.get("end_time"), "archivo": c.get("storage")} for c in clips]}, ensure_ascii=False)[:3000])
         except Exception as e:
