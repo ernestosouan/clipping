@@ -68,16 +68,21 @@ def main():
         poner("prueba_publicacion", "false"); return
     actualizar_estados()
     if ajuste("publicar") != "true": print("Publicación desactivada (ajustes.publicar)."); return
+    # Las campañas exigen enviar el enlace en <30 min: solo se publica cuando lo lanza el agente ENVIADOR
+    # (que envía justo después), salvo que ajustes.publicar_en_cron = 'true'.
+    if os.environ.get("PUBLICAR_AHORA") != "si" and ajuste("publicar_en_cron", "false") != "true":
+        print("Esperando al ENVIADOR para publicar."); return
     redes = [r.strip() for r in (ajuste("redes", "youtube") or "").split(",") if r.strip()]
     tope = int(ajuste("max_publicaciones_dia_por_red", "3")); priv = ajuste("privacidad", "privado")
     hoy = time.strftime("%Y-%m-%d")
     for red in redes:
         hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&publicado_at=gte.{hoy}&select=id"))
         if hechas >= tope: continue
-        for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption))"):
+        for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,redes_aceptadas))"):
             if hechas >= tope: break
             cr = ((c.get("videos") or {}).get("creadores") or {})
             if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
+            if cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
             if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
             titulo = (c.get("titulo") or "Clip").strip()
             texto = (cr.get("plantilla_caption") or "{titulo}").replace("{titulo}", titulo)

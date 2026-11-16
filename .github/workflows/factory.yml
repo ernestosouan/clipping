@@ -1,7 +1,9 @@
 name: gta-factory
 on:
   schedule: [{cron: "17 * * * *"}]   # cada hora
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      publicar_ahora: {description: "Publicar ya (lo lanza el agente ENVIADOR)", default: "no"}
   push: {branches: [main]}
 concurrency: {group: gta-factory, cancel-in-progress: false}   # nunca dos a la vez
 jobs:
@@ -45,4 +47,4 @@ jobs:
         env: {KLAP_API_KEY: "${{ secrets.KLAP_API_KEY }}"}
       - name: PUBLICADOR
         run: python publicador.py
-        env: {UPLOADPOST_API_KEY: "${{ secrets.UPLOADPOST_API_KEY }}"}
+        env: {UPLOADPOST_API_KEY: "${{ secrets.UPLOADPOST_API_KEY }}", PUBLICAR_AHORA: "${{ github.event.inputs.publicar_ahora || 'no' }}"}
