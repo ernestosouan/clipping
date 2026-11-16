@@ -48,10 +48,14 @@ def elegir_modelo():
     poner("llm_diagnostico", json.dumps({"tipo_clave": "gemini" if k.startswith("AIza") else ("openai" if k.startswith("sk-") else "otra"),
           "http": r.status_code, "error": None if r.ok else r.text[:300],
           "modelos_baratos": [i for i in ids if re.search(r"flash|mini", i)][:15]}, ensure_ascii=False))
-    if r.ok and ids and modelo not in ids:
-        prefer = [i for i in ids if re.search(r"flash", i) and not re.search(r"image|tts|audio|live|thinking|exp|preview", i)] or \
-                 [i for i in ids if re.search(r"mini", i) and not re.search(r"audio|realtime|tts|transcribe|search", i)]
-        if prefer: modelo = sorted(prefer)[-1]
+    candidatos = [modelo] + [m for m in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-lite-latest", "gpt-4.1-mini") if m in ids]
+    pruebas = {}
+    for m in dict.fromkeys(candidatos):  # prueba real mínima: el primero que responda 200 es el que se usa
+        t = requests.post(base.rstrip("/") + "/chat/completions", timeout=60, headers={"Authorization": f"Bearer {k}"},
+                          json={"model": m, "messages": [{"role": "user", "content": "Responde solo: ok"}], "max_tokens": 5})
+        pruebas[m] = t.status_code if t.ok else f"{t.status_code}: {t.text[:160]}"
+        if t.ok: modelo = m; break
+    poner("llm_pruebas", json.dumps(pruebas, ensure_ascii=False)[:2500])
     return base, modelo
 
 def procesar(video_path, etiqueta, max_clips):
