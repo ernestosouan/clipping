@@ -83,7 +83,14 @@ def procesar(video_path, etiqueta, max_clips):
         p = rutas.get(str(c["id"])) or c.get("file")
         if p and os.path.exists(p):
             ligero = f"{p}.web.mp4"  # el plan gratuito de Supabase admite hasta 50 MB por archivo
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+            # Siempre vertical 9:16: si llega horizontal, fondo desenfocado + vídeo centrado (YouTube solo lo trata como Short así)
+            wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                 "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip().split(",")
+            vert = len(wh) == 2 and int(wh[1]) > int(wh[0])
+            vf = ["-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"] if vert else \
+                 ["-filter_complex", "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,"
+                  "eq=brightness=-0.08[f];[b]scale=1080:-2[v];[f][v]overlay=(W-w)/2:(H-h)/2"]
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, *vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
                             "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
                             "-movflags", "+faststart", ligero], check=True, timeout=1200)
             salida.append({**c, "storage": subir(ligero, f"{etiqueta}/{c['id']}.mp4")})
@@ -145,9 +152,14 @@ def main():
                 if not src.exists(): descargar(v["url"], src)
                 out = corte_manual(str(src), c["inicio"], c["fin"], f"corte_{v['id']}_{c['clave']}.mp4")
                 ruta = subir(out, f"v{v['id']}/{c['clave']}.mp4")
-                sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
+                nuevo = sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates,return=representation"},
                    json={"video_id": v["id"], "klap_project_id": f"manual:v{v['id']}:{c['clave']}", "titulo": c["titulo"], "viralidad": c.get("prioridad", 70),
                          "mp4_url": ruta, "estado": "LISTO", "vista_url": firmar(ruta), "motivo": f"corte manual {c['inicio']}–{c['fin']} s"})
+                if nuevo and c.get("solo_redes"):  # p. ej. rehacer solo en YouTube: las demás redes quedan marcadas como OMITIDO
+                    perfil = ajuste("uploadpost_perfil", "default")
+                    for red in [r.strip() for r in ajuste("redes", "").split(",") if r.strip() and r.strip() not in c["solo_redes"]]:
+                        sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
+                           json={"clip_id": nuevo[0]["id"], "plataforma": red, "cuenta": perfil, "estado": "OMITIDO"})
                 hechos_c.append(c["clave"])
             except Exception as e:
                 poner("cortes_error", f"{c.get('clave')}: {str(e)[:500]}")
