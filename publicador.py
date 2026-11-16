@@ -41,7 +41,7 @@ def actualizar_estados():  # recoge la URL pública de lo ya enviado
         if not r.ok: continue
         j = r.json(); urls = []
         for v in (j.get("results") or j.get("platforms") or {}).values() if isinstance(j.get("results") or j.get("platforms"), dict) else (j.get("results") or []):
-            if isinstance(v, dict) and v.get("url"): urls.append(v["url"])
+            if isinstance(v, dict) and (v.get("post_url") or v.get("url")): urls.append(v.get("post_url") or v.get("url"))
             if isinstance(v, dict) and v.get("error"): sb("PATCH", f"publicaciones?id=eq.{p['id']}", json={"estado": "ERROR", "error": str(v["error"])[:300]})
         if urls: sb("PATCH", f"publicaciones?id=eq.{p['id']}", json={"url": urls[0], "estado": "PUBLICADO"})
         else: sb("PATCH", f"publicaciones?id=eq.{p['id']}", json={"error": json.dumps(j)[:300]})
