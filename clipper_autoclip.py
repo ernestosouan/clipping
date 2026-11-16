@@ -1,0 +1,96 @@
+"""CLIPPER con AutoClip (gratis, MIT, github.com/zhouxiaoka/autoclip) – corre en GitHub Actions.
+vídeo APROBADO (material oficial de la campaña) -> transcripción local (faster-whisper) -> AutoClip elige momentos
+con un modelo barato (Gemini vía API compatible con OpenAI) -> export 9:16 con subtítulos -> Supabase Storage (bucket privado «clips»).
+Nunca descarga de YouTube: solo enlaces directos o de Google Drive que da la campaña.
+Modo prueba: si ajustes.prueba_pendiente = 'true', procesa prueba/prueba.mp4 (vídeo propio) y deja el resultado en ajustes.prueba_resultado."""
+import os, sys, json, time, subprocess, re, pathlib, requests
+
+SB, KEY = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", "")
+if not SB or not KEY:
+    print("Sin configurar (faltan secrets de Supabase)."); sys.exit(0)
+if not os.environ.get("AUTOCLIP_API_KEY"):
+    print("Sin LLM_API_KEY: AutoClip no puede elegir momentos."); sys.exit(0)
+
+def _auth(k): return {"apikey": k} if k.startswith("sb_") else {"apikey": k, "Authorization": f"Bearer {k}"}
+H = {**_auth(KEY), "Content-Type": "application/json"}
+DATA = pathlib.Path(os.environ.get("AUTOCLIP_DATA_DIR", "ac-data")).resolve()
+
+def sb(m, p, **kw):
+    r = requests.request(m, f"{SB}/rest/v1/{p}", headers={**H, **kw.pop("headers", {})}, timeout=60, **kw)
+    if r.status_code >= 300: raise RuntimeError(f"Supabase {r.status_code}: {r.text[:200]}")
+    return r.json() if r.text else None
+def ajuste(c, defecto=None):
+    v = sb("GET", f"ajustes?clave=eq.{c}"); return v[0]["valor"] if v else defecto
+def poner(c, v): sb("POST", "ajustes?on_conflict=clave", json={"clave": c, "valor": v}, headers={"Prefer": "resolution=merge-duplicates"})
+def subir(local, remoto):
+    with open(local, "rb") as f:
+        r = requests.post(f"{SB}/storage/v1/object/clips/{remoto}", data=f, timeout=300,
+                          headers={**_auth(KEY), "Content-Type": "video/mp4", "x-upsert": "true"})
+    if r.status_code >= 300: raise RuntimeError(f"Storage {r.status_code}: {r.text[:200]}")
+    return f"clips/{remoto}"
+
+def autoclip(*args):
+    base = ["autoclip", *args, "--data-dir", str(DATA)]
+    r = subprocess.run(base, capture_output=True, text=True, timeout=3000)
+    if r.returncode != 0: raise RuntimeError(f"autoclip {args[0]} falló ({r.returncode}): {r.stderr[-800:]}")
+    return json.loads(r.stdout)
+
+def procesar(video_path, etiqueta, max_clips):
+    llm = ["--provider", "openai", "--base-url", ajuste("llm_base_url"), "--model", ajuste("llm_model")]
+    res = autoclip("run", str(video_path), "--category", "entertainment", "--min-score", ajuste("min_puntuacion_autoclip", "0.6"),
+                   "--no-db", "--json", *llm)
+    clips = sorted(res.get("clips", []), key=lambda c: c.get("score", 0), reverse=True)[:max_clips]
+    if not clips: return res, []
+    ex = autoclip("export", res["project_id"], "--preset", "shorts", *sum([["--clip", str(c["id"])] for c in clips], []), "--json")
+    filas = ex if isinstance(ex, list) else ex.get("results") or ex.get("clips") or []
+    rutas = {str(f.get("id") or f.get("clip_id")): f.get("path") for f in filas if isinstance(f, dict)}
+    salida = []
+    for c in clips:
+        p = rutas.get(str(c["id"])) or c.get("file")
+        if p and os.path.exists(p):
+            salida.append({**c, "storage": subir(p, f"{etiqueta}/{c['id']}.mp4")})
+    return res, salida
+
+def descargar(url, destino):
+    if re.search(r"(youtube\.com|youtu\.be)", url): raise RuntimeError("no se descarga de YouTube: hace falta el archivo oficial de la campaña")
+    if "drive.google.com" in url:
+        subprocess.run(["gdown", "--fuzzy", url, "-O", str(destino)], check=True, timeout=1800)
+    else:
+        with requests.get(url, stream=True, timeout=600) as r:
+            r.raise_for_status()
+            with open(destino, "wb") as f:
+                for b in r.iter_content(1 << 20): f.write(b)
+
+def main():
+    if ajuste("stop") == "true": print("STOP activo"); return
+    if ajuste("prueba_pendiente") == "true":
+        t0 = time.time()
+        try:
+            res, clips = procesar(pathlib.Path("prueba/prueba.mp4"), "prueba", 3)
+            poner("prueba_resultado", json.dumps({"ok": True, "segundos": round(time.time() - t0), "llm": res.get("llm"),
+                  "clips": [{"titulo": c.get("title"), "puntuacion": c.get("score_100"), "inicio": c.get("start_time"),
+                             "fin": c.get("end_time"), "archivo": c.get("storage")} for c in clips]}, ensure_ascii=False)[:3000])
+        except Exception as e:
+            poner("prueba_resultado", json.dumps({"ok": False, "error": str(e)[:1500]}, ensure_ascii=False))
+        poner("prueba_pendiente", "false"); return
+    if ajuste("motor_clips", "autoclip") != "autoclip": print("Motor configurado: Klap (clipper.py)."); return
+    hoy = time.strftime("%Y-%m-%d"); maxv = int(ajuste("max_videos_dia", "3")); nexp = int(ajuste("max_exports_por_video", "2"))
+    hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&select=id"))
+    for v in sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=2&select=*,creadores(activo,permiso_caduca)"):
+        c = v.get("creadores") or {}
+        if not c.get("activo") or (c.get("permiso_caduca") and c["permiso_caduca"] < hoy):
+            sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "DESCARTADO", "motivo": "permiso inactivo o caducado"}); continue
+        if hechos >= maxv: print("límite diario alcanzado"); break
+        sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "EN_KLAP", "motivo": "procesando con AutoClip", "intentos": (v.get("intentos") or 0) + 1})
+        try:
+            src = pathlib.Path(f"src_{v['id']}.mp4"); descargar(v["url"], src)
+            _, clips = procesar(src, f"v{v['id']}", nexp)
+            for cl in clips:
+                sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
+                   json={"video_id": v["id"], "klap_project_id": f"autoclip:v{v['id']}:{cl['id']}", "titulo": cl.get("title"),
+                         "viralidad": cl.get("score_100"), "mp4_url": cl["storage"], "estado": "LISTO"})
+            sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": f"{len(clips)} clips"}); hechos += 1
+        except Exception as e:
+            sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if (v.get("intentos") or 0) >= 2 else "APROBADO", "motivo": str(e)[:300]})
+
+if __name__ == "__main__": main()

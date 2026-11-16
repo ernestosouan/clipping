@@ -32,6 +32,7 @@ def gasto_hoy():
     g = sb("GET", f"gasto?dia=eq.{time.strftime('%Y-%m-%d')}"); return float(g[0]["usd"]) if g else 0
 def main():
     if ajuste("stop") == "true": print("STOP activo"); return
+    if (sb("GET", "ajustes?clave=eq.motor_clips") or [{"valor": "autoclip"}])[0]["valor"] != "klap": print("Motor: AutoClip"); return
     nclips, nexp, minv = int(ajuste("max_clips_por_video")), int(ajuste("max_exports_por_video")), float(ajuste("min_viralidad"))
     tope, maxv = float(ajuste("gasto_max_usd_dia")), int(ajuste("max_videos_dia"))
     hoy = time.strftime("%Y-%m-%d")
