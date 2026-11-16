@@ -29,6 +29,10 @@ def subir(local, remoto):
     if r.status_code >= 300: raise RuntimeError(f"Storage {r.status_code}: {r.text[:200]}")
     return f"clips/{remoto}"
 
+def firmar(ruta, segundos=86400):  # enlace temporal (24 h) para que Ernesto vea el clip antes de publicar
+    r = requests.post(f"{SB}/storage/v1/object/sign/{ruta}", json={"expiresIn": segundos}, timeout=30, headers={**_auth(KEY), "Content-Type": "application/json"})
+    return (SB + "/storage/v1" + r.json().get("signedURL", "")) if r.ok else None
+
 def autoclip(*args):
     base = ["autoclip", "--data-dir", str(DATA), *args]
     r = subprocess.run(base, capture_output=True, text=True, timeout=3000)
@@ -118,7 +122,8 @@ def main():
             for cl in clips:
                 sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
                    json={"video_id": v["id"], "klap_project_id": f"autoclip:v{v['id']}:{cl['id']}", "titulo": cl.get("title"),
-                         "viralidad": cl.get("score_100"), "mp4_url": cl["storage"], "estado": "LISTO"})
+                         "viralidad": cl.get("score_100"), "mp4_url": cl["storage"], "estado": "LISTO",
+                         "vista_url": firmar(cl["storage"]), "motivo": f"{cl.get('start_time')}–{cl.get('end_time')} · {cl.get('reason', '')}"[:300]})
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": f"{len(clips)} clips"}); hechos += 1
         except Exception as e:
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if (v.get("intentos") or 0) >= 2 else "APROBADO", "motivo": str(e)[:300]})
