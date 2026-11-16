@@ -2,7 +2,11 @@
 Klap v2 (docs klap.app/api): POST /tasks/video-to-shorts, GET /tasks/{id}, GET /projects/{folder},
 POST /projects/{folder}/{project}/exports, GET .../exports/{export} -> src_url.
 Precios Klap: 0,44 $ por vídeo, 0,32 $ por short generado, 0,48 $ por export."""
-import os, time, requests
+import os, sys, time, requests
+if not os.environ.get("SUPABASE_URL") or not os.environ.get("SUPABASE_SERVICE_KEY"):
+    print("Sin configurar (faltan secrets de Supabase): no se hace nada."); sys.exit(0)
+if not os.environ.get("KLAP_API_KEY"):
+    print("Sin KLAP_API_KEY: no se hace nada."); sys.exit(0)
 SB, KEY, KLAP = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"], os.environ["KLAP_API_KEY"]
 H = {"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "Prefer": "return=representation"}
 K = {"Authorization": f"Bearer {KLAP}", "Content-Type": "application/json"}

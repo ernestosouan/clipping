@@ -1,7 +1,9 @@
 """PUBLICADOR (sin LLM): clips LISTO -> redes. DESACTIVADO hasta ajustes.publicar='true' y una integración configurada.
 Integración prevista: Upload-Post (una API para TikTok/Instagram/YouTube) o APIs oficiales auditadas.
 El endpoint exacto de subida se fija al conectar la cuenta (docs.upload-post.com/api/upload-video)."""
-import os, time, requests
+import os, sys, time, requests
+if not os.environ.get("SUPABASE_URL") or not os.environ.get("SUPABASE_SERVICE_KEY"):
+    print("Sin configurar (faltan secrets de Supabase): no se hace nada."); sys.exit(0)
 SB, KEY = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"]
 H = {"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
 def sb(m, p, **kw):
