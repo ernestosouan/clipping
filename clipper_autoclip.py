@@ -71,7 +71,7 @@ def procesar(video_path, etiqueta, max_clips):
                    "--no-db", "--json", *llm)
     clips = sorted(res.get("clips", []), key=lambda c: c.get("score", 0), reverse=True)[:max_clips]
     if not clips: return res, []
-    ex = autoclip("export", res["project_id"], "--preset", "shorts", *sum([["--clip", str(c["id"])] for c in clips], []), "--json")
+    ex = autoclip("export", res["project_id"], "--preset", "shorts", "--no-title", *sum([["--clip", str(c["id"])] for c in clips], []), "--json")
     filas = ex if isinstance(ex, list) else ex.get("results") or ex.get("clips") or []
     rutas = {str(f.get("id") or f.get("clip_id")): f.get("path") for f in filas if isinstance(f, dict)}
     salida = []
