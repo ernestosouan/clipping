@@ -1,21 +1,64 @@
-"""PUBLICADOR (sin LLM): clips LISTO -> redes. DESACTIVADO hasta ajustes.publicar='true' y una integración configurada.
-Integración prevista: Upload-Post (una API para TikTok/Instagram/YouTube) o APIs oficiales auditadas.
-El endpoint exacto de subida se fija al conectar la cuenta (docs.upload-post.com/api/upload-video)."""
-import os, sys, time, requests
-def _auth(k):  # claves nuevas (sb_secret_…) van solo en «apikey»; las antiguas (JWT) también en Authorization
-    return {"apikey": k} if k.startswith("sb_") else {"apikey": k, "Authorization": f"Bearer {k}"}
-if not os.environ.get("SUPABASE_URL") or not os.environ.get("SUPABASE_SERVICE_KEY"):
-    print("Sin configurar (faltan secrets de Supabase): no se hace nada."); sys.exit(0)
-SB, KEY = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"]
+"""PUBLICADOR (sin IA): clips LISTO -> Upload-Post (docs.upload-post.com/api/upload-video).
+Solo publica si: no hay STOP, hay UPLOADPOST_API_KEY y perfil configurado, y
+  - modo normal: ajustes.publicar = 'true' (respeta max_publicaciones_dia_por_red y la privacidad configurada), o
+  - modo prueba: ajustes.prueba_publicacion = 'true' -> sube clips/prueba/1.mp4 SOLO a YouTube en PRIVADO y deja el resultado.
+Nunca publica dos veces lo mismo: tabla publicaciones (UNIQUE clip+red+cuenta) e Idempotency-Key en Upload-Post."""
+import os, sys, json, time, requests
+SB, KEY, UP = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", ""), os.environ.get("UPLOADPOST_API_KEY", "")
+if not SB or not KEY: print("Sin configurar (faltan secrets de Supabase)."); sys.exit(0)
+def _auth(k): return {"apikey": k} if k.startswith("sb_") else {"apikey": k, "Authorization": f"Bearer {k}"}
 H = {**_auth(KEY), "Content-Type": "application/json"}
 def sb(m, p, **kw):
-    r = requests.request(m, f"{SB}/rest/v1/{p}", headers=H, timeout=30, **kw); r.raise_for_status(); return r.json() if r.text else None
-def ajuste(c): return sb("GET", f"ajustes?clave=eq.{c}")[0]["valor"]
+    r = requests.request(m, f"{SB}/rest/v1/{p}", headers={**H, **kw.pop("headers", {})}, timeout=60, **kw)
+    if r.status_code >= 300: raise RuntimeError(f"Supabase {r.status_code}: {r.text[:200]}")
+    return r.json() if r.text else None
+def ajuste(c, d=None):
+    v = sb("GET", f"ajustes?clave=eq.{c}"); return v[0]["valor"] if v else d
+def poner(c, v): sb("POST", "ajustes?on_conflict=clave", json={"clave": c, "valor": v}, headers={"Prefer": "resolution=merge-duplicates"})
+def bajar(ruta):  # ruta = "clips/…/x.mp4" en Storage privado
+    r = requests.get(f"{SB}/storage/v1/object/{ruta}", headers=_auth(KEY), timeout=300); r.raise_for_status(); return r.content
+
+PRIVACIDAD = {  # 'privado' hasta que Ernesto diga lo contrario
+    "privado": {"tiktok": {"privacy_level": "SELF_ONLY"}, "youtube": {"privacyStatus": "private"}},
+    "publico": {"tiktok": {"privacy_level": "PUBLIC_TO_EVERYONE"}, "youtube": {"privacyStatus": "public"}},
+}
+def subir(perfil, redes, video, titulo, clave, privacidad="privado"):
+    datos = [("user", perfil), ("title", titulo[:95]), ("async_upload", "true"), ("request_id", clave)]
+    datos += [("platform[]", r) for r in redes]
+    for r in redes:
+        datos += list(PRIVACIDAD[privacidad].get(r, {}).items())
+    if "instagram" in redes: datos.append(("media_type", "REELS"))
+    r = requests.post("https://api.upload-post.com/api/upload", timeout=120, data=datos,
+                      files={"video": ("clip.mp4", video, "video/mp4")},
+                      headers={"Authorization": f"Apikey {UP}", "Idempotency-Key": clave})
+    return r.status_code, (r.json() if r.headers.get("content-type", "").startswith("application/json") else {"texto": r.text[:300]})
+
 def main():
-    if ajuste("stop") == "true" or ajuste("publicar") != "true": print("Publicación desactivada (stop/publicar)."); return
-    if not os.environ.get("UPLOADPOST_API_KEY"): print("Sin integración de publicación configurada."); return
-    # Se completa al conectar la integración: por cada clip LISTO de creador con permiso vigente,
-    # respetando max_publicaciones_dia_por_red y las reglas de la campaña (marca de agua, mención, hashtags),
-    # subir, registrar en publicaciones (unique clip+red+cuenta evita duplicados) y marcar PUBLICADO.
-    print("Integración pendiente de verificar con la documentación del proveedor elegido.")
+    if ajuste("stop") == "true": print("STOP activo"); return
+    perfil = ajuste("uploadpost_perfil")
+    if not UP or not perfil: print("Upload-Post sin configurar (clave o perfil)."); return
+    if ajuste("prueba_publicacion") == "true":
+        try:
+            code, resp = subir(perfil, ["youtube"], bajar("clips/prueba/1.mp4"), "Prueba privada GTA Factory", f"prueba-yt-{int(time.time())}")
+            poner("prueba_publicacion_resultado", json.dumps({"http": code, "respuesta": resp}, ensure_ascii=False)[:2000])
+        except Exception as e:
+            poner("prueba_publicacion_resultado", json.dumps({"error": str(e)[:500]}, ensure_ascii=False))
+        poner("prueba_publicacion", "false"); return
+    if ajuste("publicar") != "true": print("Publicación desactivada (ajustes.publicar)."); return
+    redes = [r.strip() for r in (ajuste("redes", "youtube") or "").split(",") if r.strip()]
+    tope = int(ajuste("max_publicaciones_dia_por_red", "3")); priv = ajuste("privacidad", "privado")
+    hoy = time.strftime("%Y-%m-%d")
+    for red in redes:
+        hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&publicado_at=gte.{hoy}&select=id"))
+        if hechas >= tope: continue
+        for c in sb("GET", f"clips?estado=eq.LISTO&order=viralidad.desc&limit={tope - hechas}&select=*,videos(creadores(activo,permiso_caduca,reglas))"):
+            cr = ((c.get("videos") or {}).get("creadores") or {})
+            if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
+            if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
+            code, resp = subir(perfil, [red], bajar(c["mp4_url"]), c.get("titulo") or "Clip", f"clip-{c['id']}-{red}", priv)
+            ok = code < 300 and resp.get("success", True)
+            sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
+               json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
+                     "remote_id": str(resp.get("post_id") or resp.get("request_id") or ""), "error": None if ok else json.dumps(resp)[:300],
+                     "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
 if __name__ == "__main__": main()
