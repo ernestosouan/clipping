@@ -48,13 +48,19 @@ def elegir_modelo():
     poner("llm_diagnostico", json.dumps({"tipo_clave": "gemini" if k.startswith("AIza") else ("openai" if k.startswith("sk-") else "otra"),
           "http": r.status_code, "error": None if r.ok else r.text[:300],
           "modelos_baratos": [i for i in ids if re.search(r"flash|mini", i)][:15]}, ensure_ascii=False))
-    candidatos = [modelo] + [m for m in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-lite-latest", "gpt-4.1-mini") if m in ids]
+    candidatos = [modelo] + [m for m in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-lite-latest", "gemini-3-flash-preview", "gpt-4.1-mini") if m in ids]
     pruebas = {}
     for m in dict.fromkeys(candidatos):  # prueba real mínima: el primero que responda 200 es el que se usa
-        t = requests.post(base.rstrip("/") + "/chat/completions", timeout=60, headers={"Authorization": f"Bearer {k}"},
-                          json={"model": m, "messages": [{"role": "user", "content": "Responde solo: ok"}], "max_tokens": 5})
-        pruebas[m] = t.status_code if t.ok else f"{t.status_code}: {t.text[:160]}"
+        try:
+            t = requests.post(base.rstrip("/") + "/chat/completions", timeout=45, headers={"Authorization": f"Bearer {k}"},
+                              json={"model": m, "messages": [{"role": "user", "content": "Responde solo: ok"}], "max_tokens": 5})
+            pruebas[m] = t.status_code if t.ok else f"{t.status_code}: {t.text[:160]}"
+        except requests.RequestException as e:
+            pruebas[m] = f"sin respuesta: {type(e).__name__}"; continue
         if t.ok: modelo = m; break
+    else:
+        poner("llm_pruebas", json.dumps(pruebas, ensure_ascii=False)[:2500])
+        raise RuntimeError("ningún modelo responde con esta clave: " + json.dumps(pruebas, ensure_ascii=False)[:600])
     poner("llm_pruebas", json.dumps(pruebas, ensure_ascii=False)[:2500])
     return base, modelo
 
