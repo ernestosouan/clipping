@@ -82,7 +82,11 @@ def procesar(video_path, etiqueta, max_clips):
     for c in clips:
         p = rutas.get(str(c["id"])) or c.get("file")
         if p and os.path.exists(p):
-            salida.append({**c, "storage": subir(p, f"{etiqueta}/{c['id']}.mp4")})
+            ligero = f"{p}.web.mp4"  # el plan gratuito de Supabase admite hasta 50 MB por archivo
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                            "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                            "-movflags", "+faststart", ligero], check=True, timeout=1200)
+            salida.append({**c, "storage": subir(ligero, f"{etiqueta}/{c['id']}.mp4")})
     return res, salida
 
 def descargar(url, destino):
