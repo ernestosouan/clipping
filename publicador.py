@@ -35,8 +35,17 @@ def subir(perfil, redes, video, titulo, clave, privacidad="privado"):
 
 def main():
     if ajuste("stop") == "true": print("STOP activo"); return
+    if not UP: print("Upload-Post sin clave."); return
     perfil = ajuste("uploadpost_perfil")
-    if not UP or not perfil: print("Upload-Post sin configurar (clave o perfil)."); return
+    if not perfil:  # descubre los perfiles de la cuenta (sin exponer la clave)
+        r = requests.get("https://api.upload-post.com/api/uploadposts/users", headers={"Authorization": f"Apikey {UP}"}, timeout=60)
+        try: j = r.json()
+        except ValueError: j = {"texto": r.text[:300]}
+        perfiles = j.get("profiles") or j.get("users") or []
+        resumen = [{"perfil": p.get("username") or p.get("user"), "redes": [k for k, v in (p.get("social_accounts") or {}).items() if v]} for p in perfiles if isinstance(p, dict)]
+        poner("uploadpost_perfiles", json.dumps({"http": r.status_code, "perfiles": resumen} if resumen else {"http": r.status_code, "respuesta": j}, ensure_ascii=False)[:2000])
+        if len(resumen) == 1 and resumen[0]["perfil"]: perfil = resumen[0]["perfil"]; poner("uploadpost_perfil", perfil)
+        else: print("Perfil de Upload-Post sin elegir."); return
     if ajuste("prueba_publicacion") == "true":
         try:
             code, resp = subir(perfil, ["youtube"], bajar("clips/prueba/1.mp4"), "Prueba privada GTA Factory", f"prueba-yt-{int(time.time())}")
