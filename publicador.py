@@ -22,8 +22,9 @@ PRIVACIDAD = {  # 'privado' hasta que Ernesto diga lo contrario
     "privado": {"tiktok": {"privacy_level": "SELF_ONLY"}, "youtube": {"privacyStatus": "private"}},
     "publico": {"tiktok": {"privacy_level": "PUBLIC_TO_EVERYONE"}, "youtube": {"privacyStatus": "public"}},
 }
-def subir(perfil, redes, video, titulo, clave, privacidad="privado"):
+def subir(perfil, redes, video, titulo, clave, privacidad="privado", descripcion=None):
     datos = [("user", perfil), ("title", titulo[:95] if redes == ["youtube"] else titulo[:2200]), ("async_upload", "true"), ("request_id", clave)]
+    if descripcion: datos.append(("description", descripcion[:4900]))
     datos += [("platform[]", r) for r in redes]
     for r in redes:
         datos += list(PRIVACIDAD[privacidad].get(r, {}).items())
@@ -32,6 +33,18 @@ def subir(perfil, redes, video, titulo, clave, privacidad="privado"):
                       files={"video": ("clip.mp4", video, "video/mp4")},
                       headers={"Authorization": f"Apikey {UP}", "Idempotency-Key": clave})
     return r.status_code, (r.json() if r.headers.get("content-type", "").startswith("application/json") else {"texto": r.text[:300]})
+
+def actualizar_estados():  # recoge la URL pública de lo ya enviado
+    for p in sb("GET", "publicaciones?estado=eq.ENVIADO&url=is.null&select=id,remote_id&limit=20"):
+        r = requests.get("https://api.upload-post.com/api/uploadposts/status", params={"request_id": p["remote_id"]},
+                         headers={"Authorization": f"Apikey {UP}"}, timeout=60)
+        if not r.ok: continue
+        j = r.json(); urls = []
+        for v in (j.get("results") or j.get("platforms") or {}).values() if isinstance(j.get("results") or j.get("platforms"), dict) else (j.get("results") or []):
+            if isinstance(v, dict) and v.get("url"): urls.append(v["url"])
+            if isinstance(v, dict) and v.get("error"): sb("PATCH", f"publicaciones?id=eq.{p['id']}", json={"estado": "ERROR", "error": str(v["error"])[:300]})
+        if urls: sb("PATCH", f"publicaciones?id=eq.{p['id']}", json={"url": urls[0], "estado": "PUBLICADO"})
+        else: sb("PATCH", f"publicaciones?id=eq.{p['id']}", json={"error": json.dumps(j)[:300]})
 
 def main():
     if ajuste("stop") == "true": print("STOP activo"); return
@@ -53,6 +66,7 @@ def main():
         except Exception as e:
             poner("prueba_publicacion_resultado", json.dumps({"error": str(e)[:500]}, ensure_ascii=False))
         poner("prueba_publicacion", "false"); return
+    actualizar_estados()
     if ajuste("publicar") != "true": print("Publicación desactivada (ajustes.publicar)."); return
     redes = [r.strip() for r in (ajuste("redes", "youtube") or "").split(",") if r.strip()]
     tope = int(ajuste("max_publicaciones_dia_por_red", "3")); priv = ajuste("privacidad", "privado")
@@ -66,10 +80,13 @@ def main():
             if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
             titulo = (c.get("titulo") or "Clip").strip()
             texto = (cr.get("plantilla_caption") or "{titulo}").replace("{titulo}", titulo)
-            code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv)
+            if red == "youtube":  # título corto + descripción con el texto completo de la campaña
+                code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto)
+            else:
+                code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv)
             ok = code < 300 and resp.get("success", True)
             sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
                json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
-                     "remote_id": str(resp.get("post_id") or resp.get("request_id") or ""), "error": None if ok else json.dumps(resp)[:300],
+                     "remote_id": f"clip-{c['id']}-{red}", "error": None if ok else json.dumps(resp)[:300],
                      "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
 if __name__ == "__main__": main()
