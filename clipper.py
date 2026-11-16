@@ -3,19 +3,22 @@ Klap v2 (docs klap.app/api): POST /tasks/video-to-shorts, GET /tasks/{id}, GET /
 POST /projects/{folder}/{project}/exports, GET .../exports/{export} -> src_url.
 Precios Klap: 0,44 $ por vídeo, 0,32 $ por short generado, 0,48 $ por export."""
 import os, sys, time, requests
+def _auth(k):  # claves nuevas (sb_secret_…) van solo en «apikey»; las antiguas (JWT) también en Authorization
+    return {"apikey": k} if k.startswith("sb_") else {"apikey": k, "Authorization": f"Bearer {k}"}
 if not os.environ.get("SUPABASE_URL") or not os.environ.get("SUPABASE_SERVICE_KEY"):
     print("Sin configurar (faltan secrets de Supabase): no se hace nada."); sys.exit(0)
 def _latido():  # deja constancia de que GitHub conecta con Supabase (sin datos sensibles)
     import requests as _r
     u, k = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"]
-    _r.post(f"{u}/rest/v1/ajustes?on_conflict=clave", timeout=30,
-            headers={"apikey": k, "Authorization": f"Bearer {k}", "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"},
-            json={"clave": "ultimo_latido_github", "valor": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()) + (" | klap=si" if os.environ.get("KLAP_API_KEY") else " | klap=no")}).raise_for_status()
+    r = _r.post(f"{u.rstrip('/')}/rest/v1/ajustes?on_conflict=clave", timeout=30,
+            headers={**_auth(k), "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"},
+            json={"clave": "ultimo_latido_github", "valor": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()) + (" | klap=si" if os.environ.get("KLAP_API_KEY") else " | klap=no")})
+    if r.status_code >= 300: print(f"Supabase respondió {r.status_code}: {r.text[:200]}"); sys.exit(1)
 _latido()
 if not os.environ.get("KLAP_API_KEY"):
     print("Sin KLAP_API_KEY: no se hace nada."); sys.exit(0)
 SB, KEY, KLAP = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"], os.environ["KLAP_API_KEY"]
-H = {"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "Prefer": "return=representation"}
+H = {**_auth(KEY), "Content-Type": "application/json", "Prefer": "return=representation"}
 K = {"Authorization": f"Bearer {KLAP}", "Content-Type": "application/json"}
 API = "https://api.klap.app/v2"
 def sb(method, path, **kw):
