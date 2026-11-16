@@ -27,7 +27,7 @@ jobs:
           git -C /tmp/autoclip checkout -q cd8e6bed18d87a81273d48bcd165751708ac715c
           cd /tmp/autoclip
           # Las plantillas de AutoClip están en chino: obligamos a responder en el idioma del vídeo
-          find backend/prompt -name '*.txt' -exec sh -c 'printf "\n\n【输出语言 / IDIOMA DE SALIDA】所有标题、推荐理由和文字必须使用与视频原文相同的语言（西班牙语或英语），绝对不要使用中文。Write every title, reason and text in the SAME language as the video transcript (Spanish or English). Never write in Chinese.\n" >> "$1"' _ {} \;
+          find backend/prompt -name '*.txt' -exec sh -c 'printf "\n\n【输出语言 / OUTPUT LANGUAGE】所有标题、推荐理由和文字必须使用英语，绝对不要使用中文。Write every title, reason and text in natural, factual ENGLISH (the campaigns require English). No exaggerated hooks, no made-up facts. Never write in Chinese or Spanish.\n" >> "$1"' _ {} \;
           pip install -q -r requirements.txt && pip install -q --no-deps . && pip install -q faster-whisper
       - uses: actions/cache@v4
         if: steps.hay.outputs.autoclip == 'si'
