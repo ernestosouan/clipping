@@ -23,7 +23,7 @@ PRIVACIDAD = {  # 'privado' hasta que Ernesto diga lo contrario
     "publico": {"tiktok": {"privacy_level": "PUBLIC_TO_EVERYONE"}, "youtube": {"privacyStatus": "public"}},
 }
 def subir(perfil, redes, video, titulo, clave, privacidad="privado"):
-    datos = [("user", perfil), ("title", titulo[:95]), ("async_upload", "true"), ("request_id", clave)]
+    datos = [("user", perfil), ("title", titulo[:95] if redes == ["youtube"] else titulo[:2200]), ("async_upload", "true"), ("request_id", clave)]
     datos += [("platform[]", r) for r in redes]
     for r in redes:
         datos += list(PRIVACIDAD[privacidad].get(r, {}).items())
@@ -60,11 +60,13 @@ def main():
     for red in redes:
         hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&publicado_at=gte.{hoy}&select=id"))
         if hechas >= tope: continue
-        for c in sb("GET", f"clips?estado=eq.LISTO&order=viralidad.desc&limit={tope - hechas}&select=*,videos(creadores(activo,permiso_caduca,reglas))"):
+        for c in sb("GET", f"clips?estado=eq.LISTO&order=viralidad.desc&limit={tope - hechas}&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption))"):
             cr = ((c.get("videos") or {}).get("creadores") or {})
             if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
             if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
-            code, resp = subir(perfil, [red], bajar(c["mp4_url"]), c.get("titulo") or "Clip", f"clip-{c['id']}-{red}", priv)
+            titulo = (c.get("titulo") or "Clip").strip()
+            texto = (cr.get("plantilla_caption") or "{titulo}").replace("{titulo}", titulo)
+            code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv)
             ok = code < 300 and resp.get("success", True)
             sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
                json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
