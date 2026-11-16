@@ -47,6 +47,10 @@ def actualizar_estados():  # recoge la URL pública de lo ya enviado
         else: sb("PATCH", f"publicaciones?id=eq.{p['id']}", json={"error": json.dumps(j)[:300]})
 
 def main():
+    try:  # latido: Vigía comprueba que GitHub sigue funcionando
+        sb("POST", "ajustes?on_conflict=clave", headers={"Prefer": "resolution=merge-duplicates"},
+           json={"clave": "ultimo_latido_github", "valor": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())})
+    except Exception: pass
     if ajuste("stop") == "true": print("STOP activo"); return
     if not UP: print("Upload-Post sin clave."); return
     perfil = ajuste("uploadpost_perfil")

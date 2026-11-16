@@ -1,6 +1,6 @@
 name: gta-factory
 on:
-  schedule: [{cron: "17 * * * *"}]   # cada hora
+  schedule: [{cron: "17 */6 * * *"}]   # cada 6 h de respaldo (Radar y ENVIADOR la lanzan cuando hace falta)
   workflow_dispatch:
     inputs:
       publicar_ahora: {description: "Publicar ya (lo lanza el agente ENVIADOR)", default: "no"}
@@ -42,9 +42,6 @@ jobs:
         if: steps.hay.outputs.autoclip == 'si'
         run: python clipper_autoclip.py
         env: {AUTOCLIP_API_KEY: "${{ secrets.LLM_API_KEY }}", AUTOCLIP_DATA_DIR: "${{ github.workspace }}/ac-data"}
-      - name: CLIPPER (Klap)
-        run: python clipper.py
-        env: {KLAP_API_KEY: "${{ secrets.KLAP_API_KEY }}"}
       - name: PUBLICADOR
         run: python publicador.py
         env: {UPLOADPOST_API_KEY: "${{ secrets.UPLOADPOST_API_KEY }}", PUBLICAR_AHORA: "${{ github.event.inputs.publicar_ahora || 'no' }}"}
