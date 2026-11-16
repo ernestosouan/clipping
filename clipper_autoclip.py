@@ -30,7 +30,7 @@ def subir(local, remoto):
     return f"clips/{remoto}"
 
 def autoclip(*args):
-    base = ["autoclip", *args, "--data-dir", str(DATA)]
+    base = ["autoclip", "--data-dir", str(DATA), *args]
     r = subprocess.run(base, capture_output=True, text=True, timeout=3000)
     if r.returncode != 0: raise RuntimeError(f"autoclip {args[0]} falló ({r.returncode}): {r.stderr[-800:]}")
     return json.loads(r.stdout)
