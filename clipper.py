@@ -5,6 +5,13 @@ Precios Klap: 0,44 $ por vídeo, 0,32 $ por short generado, 0,48 $ por export.""
 import os, sys, time, requests
 if not os.environ.get("SUPABASE_URL") or not os.environ.get("SUPABASE_SERVICE_KEY"):
     print("Sin configurar (faltan secrets de Supabase): no se hace nada."); sys.exit(0)
+def _latido():  # deja constancia de que GitHub conecta con Supabase (sin datos sensibles)
+    import requests as _r
+    u, k = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"]
+    _r.post(f"{u}/rest/v1/ajustes?on_conflict=clave", timeout=30,
+            headers={"apikey": k, "Authorization": f"Bearer {k}", "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"},
+            json={"clave": "ultimo_latido_github", "valor": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()) + (" | klap=si" if os.environ.get("KLAP_API_KEY") else " | klap=no")}).raise_for_status()
+_latido()
 if not os.environ.get("KLAP_API_KEY"):
     print("Sin KLAP_API_KEY: no se hace nada."); sys.exit(0)
 SB, KEY, KLAP = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"], os.environ["KLAP_API_KEY"]
