@@ -74,7 +74,8 @@ def main():
     for red in redes:
         hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&publicado_at=gte.{hoy}&select=id"))
         if hechas >= tope: continue
-        for c in sb("GET", f"clips?estado=eq.LISTO&order=viralidad.desc&limit={tope - hechas}&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption))"):
+        for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption))"):
+            if hechas >= tope: break
             cr = ((c.get("videos") or {}).get("creadores") or {})
             if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
             if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
@@ -84,7 +85,7 @@ def main():
                 code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto)
             else:
                 code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv)
-            ok = code < 300 and resp.get("success", True)
+            ok = code < 300 and resp.get("success", True); hechas += 1
             sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
                json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
                      "remote_id": f"clip-{c['id']}-{red}", "error": None if ok else json.dumps(resp)[:300],
