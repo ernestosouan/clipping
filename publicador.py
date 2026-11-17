@@ -115,5 +115,21 @@ def revisar_cupo():
             if ajuste("cupo_lleno") != hoy: poner("cupo_lleno", hoy); print(f"Cupo diario lleno en {sorted(llenas)}")
     except Exception as e: print("revisar_cupo:", e)
 
+def limpiar_almacen():
+    """El plan gratuito de Supabase da 1 GB de almacenamiento (~110 clips). Los clips de más de N días (ajustes.dias_guardar_clips, 7 por
+    defecto) ya están publicados o se han quedado viejos para su campaña: se borra el archivo y el clip queda como PUBLICADO (archivado)."""
+    try:
+        dias = int(ajuste("dias_guardar_clips", "7"))
+        limite = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - dias * 86400))
+        viejos = sb("GET", f"clips?creado=lt.{limite}&mp4_url=not.is.null&select=id,mp4_url,estado,motivo&limit=100")
+        for c in viejos:
+            ruta = c["mp4_url"]; bucket, _, obj = ruta.partition("/")
+            requests.delete(f"{SB}/storage/v1/object/{bucket}", headers={**_auth(KEY), "Content-Type": "application/json"},
+                            json={"prefixes": [obj]}, timeout=60)
+            sb("PATCH", f"clips?id=eq.{c['id']}", json={"mp4_url": None, "vista_url": None, "estado": "PUBLICADO" if c["estado"] == "LISTO" else c["estado"],
+                                                       "motivo": ((c.get("motivo") or "") + f" · archivo borrado a los {dias} días")[:300]})
+        if viejos: print(f"Almacén: borrados {len(viejos)} clips de más de {dias} días")
+    except Exception as e: print("limpiar_almacen:", e)
+
 if __name__ == "__main__":
-    main(); revisar_cupo()
+    main(); revisar_cupo(); limpiar_almacen()
