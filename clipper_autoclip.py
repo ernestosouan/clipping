@@ -3,7 +3,7 @@ vídeo APROBADO (material oficial de la campaña) -> transcripción local (faste
 con un modelo barato (Gemini vía API compatible con OpenAI) -> export 9:16 con subtítulos -> Supabase Storage (bucket privado «clips»).
 Nunca descarga de YouTube: solo enlaces directos o de Google Drive que da la campaña.
 Modo prueba: si ajustes.prueba_pendiente = 'true', procesa prueba/prueba.mp4 (vídeo propio) y deja el resultado en ajustes.prueba_resultado."""
-import os, sys, json, time, subprocess, re, pathlib, requests
+import os, sys, json, time, subprocess, re, pathlib, textwrap, requests
 
 SB, KEY = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", "")
 if not SB or not KEY:
@@ -68,7 +68,54 @@ def elegir_modelo():
     poner("llm_pruebas", json.dumps(pruebas, ensure_ascii=False)[:2500])
     return base, modelo
 
-def procesar(video_path, etiqueta, max_clips):
+LLM = {}
+def llm(prompt, max_tokens=60):
+    """Llamada corta al modelo barato (Gemini). Si falla, devuelve '' y el clip sale sin gancho."""
+    try:
+        if "base" not in LLM: LLM["base"], LLM["modelo"] = elegir_modelo()
+        r = requests.post(LLM["base"].rstrip("/") + "/chat/completions", timeout=60,
+                          headers={"Authorization": f"Bearer {os.environ['AUTOCLIP_API_KEY']}"},
+                          json={"model": LLM["modelo"], "max_tokens": max_tokens, "temperature": 0.7,
+                                "messages": [{"role": "user", "content": prompt}]})
+        return r.json()["choices"][0]["message"]["content"].strip() if r.ok else ""
+    except Exception: return ""
+
+def patrones():
+    """Manual de patrones virales que el agente Analista va mejorando (tabla patrones)."""
+    try: return sb("GET", "patrones?activo=eq.true&order=peso.desc&limit=25&select=categoria,patron,ejemplo")
+    except Exception: return []
+
+def generar_gancho(titulo, contexto, idioma="en"):
+    if ajuste("gancho_activo", "true") != "true": return ""
+    guia = "\n".join(f"- [{p['categoria']}] {p['patron']}" + (f" (ej.: {p['ejemplo']})" if p.get("ejemplo") else "") for p in patrones())
+    t = llm(f"""Write ONE short on-screen hook text for a vertical short clip (TikTok / Reels / Shorts).
+Language: {'Spanish' if idioma == 'es' else 'English'}. Max 7 words. No hashtags, no emojis, no quotes.
+It must be true to what the clip shows: no invented facts, no fake promises.
+Clip title: {titulo}
+What happens: {contexto}
+Viral patterns that work best right now (follow them):
+{guia or '- Start with tension or curiosity; say what is at stake.'}
+Answer with only the hook text.""")
+    t = re.sub(r'["“”#*]', "", t).strip().split("\n")[0].strip()
+    return t[:60]
+
+def poner_gancho(src, texto, salida):
+    """Texto gancho arriba del vídeo (como los clips que más ven). Si algo falla, devuelve el vídeo sin tocar."""
+    if not texto: return src
+    try:
+        tf = salida + ".txt"
+        with open(tf, "w") as f: f.write(textwrap.fill(texto.upper(), 18))
+        seg = int(ajuste("gancho_segundos", "0") or 0)  # 0 = todo el clip
+        vf = (f"drawtext=textfile={tf}:fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:fontsize=62:fontcolor=white"
+              f":borderw=6:bordercolor=black:line_spacing=12:x=(w-text_w)/2:y=h*0.11" + (f":enable='lt(t,{seg})'" if seg > 0 else ""))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                        "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", salida],
+                       check=True, timeout=1200)
+        return salida
+    except Exception as e:
+        poner("gancho_error", str(e)[:300]); return src
+
+def procesar(video_path, etiqueta, max_clips, idioma="en"):
     base, modelo = elegir_modelo()
     llm = ["--provider", "openai", "--base-url", base, "--model", modelo]
     res = autoclip("run", str(video_path), "--category", "entertainment", "--min-score", ajuste("min_puntuacion_autoclip", "0.6"),
@@ -93,7 +140,9 @@ def procesar(video_path, etiqueta, max_clips):
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, *vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
                             "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
                             "-movflags", "+faststart", ligero], check=True, timeout=1200)
-            salida.append({**c, "storage": subir(ligero, f"{etiqueta}/{c['id']}.mp4")})
+            gancho = generar_gancho(c.get("title") or "", c.get("reason") or "", idioma)
+            final = poner_gancho(ligero, gancho, f"{p}.gancho.mp4")
+            salida.append({**c, "gancho": gancho if final != ligero else None, "storage": subir(final, f"{etiqueta}/{c['id']}.mp4")})
     return res, salida
 
 def corte_manual(src, inicio, fin, salida):
@@ -151,10 +200,14 @@ def main():
                 src = pathlib.Path(f"src_{v['id']}.mp4")
                 if not src.exists(): descargar(v["url"], src)
                 out = corte_manual(str(src), c["inicio"], c["fin"], f"corte_{v['id']}_{c['clave']}.mp4")
-                ruta = subir(out, f"v{v['id']}/{c['clave']}.mp4")
+                idioma = ((sb("GET", f"creadores?id=eq.{v.get('creador_id')}&select=idioma") or [{}])[0].get("idioma") or "en")
+                gancho = c.get("gancho") or generar_gancho(c["titulo"], c.get("contexto", ""), idioma)
+                out2 = poner_gancho(out, gancho, f"corte_{v['id']}_{c['clave']}.gancho.mp4")
+                ruta = subir(out2, f"v{v['id']}/{c['clave']}.mp4")
                 nuevo = sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates,return=representation"},
                    json={"video_id": v["id"], "klap_project_id": f"manual:v{v['id']}:{c['clave']}", "titulo": c["titulo"], "viralidad": c.get("prioridad", 70),
-                         "mp4_url": ruta, "estado": "LISTO", "vista_url": firmar(ruta), "motivo": f"corte manual {c['inicio']}–{c['fin']} s"})
+                         "mp4_url": ruta, "estado": "LISTO", "vista_url": firmar(ruta), "motivo": f"corte manual {c['inicio']}–{c['fin']} s",
+                         "gancho": gancho if out2 != out else None})
                 if nuevo and c.get("solo_redes"):  # p. ej. rehacer solo en YouTube: las demás redes quedan marcadas como OMITIDO
                     perfil = ajuste("uploadpost_perfil", "default")
                     for red in [r.strip() for r in ajuste("redes", "").split(",") if r.strip() and r.strip() not in c["solo_redes"]]:
@@ -167,7 +220,7 @@ def main():
     if ajuste("motor_clips", "autoclip") != "autoclip": print("Motor configurado: Klap (clipper.py)."); return
     hoy = time.strftime("%Y-%m-%d"); maxv = int(ajuste("max_videos_dia", "3")); nexp = int(ajuste("max_exports_por_video", "2"))
     hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&select=id"))
-    for v in sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=2&select=*,creadores(activo,permiso_caduca)"):
+    for v in sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=2&select=*,creadores(activo,permiso_caduca,idioma)"):
         c = v.get("creadores") or {}
         if not c.get("activo") or (c.get("permiso_caduca") and c["permiso_caduca"] < hoy):
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "DESCARTADO", "motivo": "permiso inactivo o caducado"}); continue
@@ -175,12 +228,13 @@ def main():
         sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "EN_KLAP", "motivo": "procesando con AutoClip", "intentos": (v.get("intentos") or 0) + 1})
         try:
             src = pathlib.Path(f"src_{v['id']}.mp4"); descargar(v["url"], src)
-            _, clips = procesar(src, f"v{v['id']}", nexp)
+            _, clips = procesar(src, f"v{v['id']}", nexp, (c.get("idioma") or "en"))
             for cl in clips:
                 sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
                    json={"video_id": v["id"], "klap_project_id": f"autoclip:v{v['id']}:{cl['id']}", "titulo": cl.get("title"),
                          "viralidad": cl.get("score_100"), "mp4_url": cl["storage"], "estado": "LISTO",
-                         "vista_url": firmar(cl["storage"]), "motivo": f"{cl.get('start_time')}–{cl.get('end_time')} · {cl.get('reason', '')}"[:300]})
+                         "vista_url": firmar(cl["storage"]), "motivo": f"{cl.get('start_time')}–{cl.get('end_time')} · {cl.get('reason', '')}"[:300],
+                         "gancho": cl.get("gancho")})
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": f"{len(clips)} clips"}); hechos += 1
         except Exception as e:
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if (v.get("intentos") or 0) >= 2 else "APROBADO", "motivo": str(e)[:300]})
