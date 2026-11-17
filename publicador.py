@@ -99,4 +99,21 @@ def main():
                json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
                      "remote_id": f"clip-{c['id']}-{red}", "error": None if ok else json.dumps(resp)[:300],
                      "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-if __name__ == "__main__": main()
+def revisar_cupo():
+    """Si todas las redes en las que pagan nuestras campañas activas ya llegaron al tope diario, marca ajustes.cupo_lleno = hoy.
+    Radar y la fábrica lo leen y dejan de buscar y de hacer clips hasta el día siguiente (el Enviador sigue, para enviar lo publicado)."""
+    try:
+        hoy = time.strftime("%Y-%m-%d"); tope = int(ajuste("max_publicaciones_dia_por_red", "3"))
+        redes = [r.strip() for r in (ajuste("redes", "youtube") or "").split(",") if r.strip()]
+        activas = set()
+        for cr in sb("GET", "creadores?activo=eq.true&select=redes_aceptadas"):
+            ra = cr.get("redes_aceptadas")
+            activas |= set(redes) if not ra else {x.strip() for x in ra.split(",")} & set(redes)
+        if not activas: return
+        llenas = [r for r in activas if len(sb("GET", f"publicaciones?plataforma=eq.{r}&publicado_at=gte.{hoy}&select=id")) >= tope]
+        if len(llenas) == len(activas):
+            if ajuste("cupo_lleno") != hoy: poner("cupo_lleno", hoy); print(f"Cupo diario lleno en {sorted(llenas)}")
+    except Exception as e: print("revisar_cupo:", e)
+
+if __name__ == "__main__":
+    main(); revisar_cupo()

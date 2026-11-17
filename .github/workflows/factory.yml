@@ -5,6 +5,7 @@ on:
     inputs:
       publicar_ahora: {description: "Publicar ya (lo lanza el agente ENVIADOR)", default: "no"}
   push: {branches: [main]}
+permissions: {contents: read, actions: read}
 concurrency: {group: gta-factory, cancel-in-progress: false}   # nunca dos a la vez
 jobs:
   run:
@@ -46,3 +47,7 @@ jobs:
       - name: PUBLICADOR
         run: python publicador.py
         env: {UPLOADPOST_API_KEY: "${{ secrets.UPLOADPOST_API_KEY }}", PUBLICAR_AHORA: "${{ github.event.inputs.publicar_ahora || 'no' }}"}
+      - name: Minutos de GitHub del mes
+        if: always()
+        run: python minutos.py || true
+        env: {GITHUB_TOKEN: "${{ github.token }}"}

@@ -265,6 +265,8 @@ def main():
             except Exception as e:
                 poner("cortes_error", f"{c.get('clave')}: {str(e)[:500]}")
         poner("cortes_pendientes", json.dumps([c for c in cortes if c["clave"] not in hechos_c], ensure_ascii=False))
+    if ajuste("cupo_lleno") == time.strftime("%Y-%m-%d"):
+        print("Cupo diario de publicaciones lleno: no hago clips nuevos hasta mañana."); return
     if ajuste("motor_clips", "autoclip") != "autoclip": print("Motor configurado: Klap (clipper.py)."); return
     hoy = time.strftime("%Y-%m-%d"); maxv = int(ajuste("max_videos_dia", "3")); nexp = int(ajuste("max_exports_por_video", "2"))
     hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&select=id"))
