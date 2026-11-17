@@ -146,13 +146,13 @@ def procesar(video_path, etiqueta, max_clips, idioma="en"):
             salida.append({**c, "gancho": gancho if final != ligero else None, "storage": subir(final, f"{etiqueta}/{c['id']}.mp4")})
     return res, salida
 
-def corte_manual(src, inicio, fin, salida):
+def corte_manual(src, inicio, fin, salida, idioma=None):
     """Corte vertical 1080x1920 con fondo desenfocado, vídeo centrado y subtítulos del propio audio (Whisper local)."""
     tramo = salida + ".tramo.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(inicio), "-to", str(fin), "-i", src, "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "18", "-c:a", "aac", "-b:a", "160k", tramo], check=True, timeout=900)
     from faster_whisper import WhisperModel
-    segs, _ = WhisperModel("base", device="cpu", compute_type="int8", download_root=str(DATA / "whisper-models")).transcribe(tramo, language="en")
+    segs, _ = WhisperModel("base", device="cpu", compute_type="int8", download_root=str(DATA / "whisper-models")).transcribe(tramo, language=idioma if idioma in ("es", "en") else None)  # subtítulos en el idioma de la campaña (es/en)
     def ts(t): h, r = divmod(t, 3600); m, s_ = divmod(r, 60); return f"{int(h):02}:{int(m):02}:{int(s_):02},{int((s_ % 1) * 1000):03}"
     srt = salida + ".srt"
     with open(srt, "w", encoding="utf-8") as f:
@@ -247,7 +247,7 @@ def main():
                 v = sb("GET", f"videos?id=eq.{c['video_id']}&select=*")[0]
                 src = pathlib.Path(f"src_{v['id']}.mp4")
                 if not src.exists(): descargar(v["url"], src)
-                out = corte_manual(str(src), c["inicio"], c["fin"], f"corte_{v['id']}_{c['clave']}.mp4")
+                out = corte_manual(str(src), c["inicio"], c["fin"], f"corte_{v['id']}_{c['clave']}.mp4", (c.get("idioma") or None))
                 idioma = ((sb("GET", f"creadores?id=eq.{v.get('creador_id')}&select=idioma") or [{}])[0].get("idioma") or "en")
                 gancho = c.get("gancho") or generar_gancho(c["titulo"], c.get("contexto", ""), idioma)
                 out2 = poner_gancho(out, gancho, f"corte_{v['id']}_{c['clave']}.gancho.mp4")
@@ -283,7 +283,7 @@ def main():
             idioma = c.get("idioma") or "en"
             if duracion(src) < float(ajuste("duracion_clip_directo", "75")):
                 # el material ya es un clip corto: vertical + subtítulos + gancho, sin buscar momentos
-                out = corte_manual(str(src), 0, duracion(src), f"directo_{v['id']}.mp4")
+                out = corte_manual(str(src), 0, duracion(src), f"directo_{v['id']}.mp4", idioma)
                 try: dicho = " ".join(l for l in open(f"directo_{v['id']}.mp4.srt", encoding="utf-8").read().splitlines() if l and not l[0].isdigit())[:800]
                 except OSError: dicho = ""
                 gancho = generar_gancho(v.get("titulo") or "", "What is said in the clip: " + dicho, idioma)
