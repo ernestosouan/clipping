@@ -282,7 +282,9 @@ def main():
             if duracion(src) < float(ajuste("duracion_clip_directo", "75")):
                 # el material ya es un clip corto: vertical + subtítulos + gancho, sin buscar momentos
                 out = corte_manual(str(src), 0, duracion(src), f"directo_{v['id']}.mp4")
-                gancho = generar_gancho(v.get("titulo") or "", v.get("motivo") or "", idioma)
+                try: dicho = " ".join(l for l in open(f"directo_{v['id']}.mp4.srt", encoding="utf-8").read().splitlines() if l and not l[0].isdigit())[:800]
+                except OSError: dicho = ""
+                gancho = generar_gancho(v.get("titulo") or "", "What is said in the clip: " + dicho, idioma)
                 out2 = poner_gancho(out, gancho, f"directo_{v['id']}.gancho.mp4")
                 clips = [{"id": "directo", "title": v.get("titulo") or "Clip", "score_100": 70, "reason": "material corto publicado entero",
                           "storage": subir(out2, f"v{v['id']}/directo.mp4"), "gancho": gancho if out2 != out else None}]
