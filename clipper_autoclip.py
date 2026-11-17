@@ -91,6 +91,7 @@ def generar_gancho(titulo, contexto, idioma="en"):
     t = llm(f"""Write ONE short on-screen hook text for a vertical short clip (TikTok / Reels / Shorts).
 Language: {'Spanish' if idioma == 'es' else 'English'}. Max 7 words. No hashtags, no emojis, no quotes.
 It must be true to what the clip shows: no invented facts, no fake promises.
+Do NOT just describe the clip: make the viewer need to keep watching (curiosity, tension, what is at stake, a bold claim the clip proves).
 Clip title: {titulo}
 What happens: {contexto}
 Viral patterns that work best right now (follow them):
