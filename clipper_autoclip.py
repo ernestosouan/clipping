@@ -165,20 +165,67 @@ def corte_manual(src, inicio, fin, salida):
                    check=True, timeout=1200)
     return salida
 
+PLATAFORMAS = r"(youtube\.com|youtu\.be|twitch\.tv|kick\.com|tiktok\.com|instagram\.com|x\.com|twitter\.com|facebook\.com|rumble\.com)"
+VIDEO_EXT = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi", ".mxf")
+
+def duracion(p):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True)
+    try: return float(r.stdout.strip())
+    except ValueError: return 0.0
+
+def _mayor_video(carpeta):
+    vids = [f for f in pathlib.Path(carpeta).rglob("*") if f.is_file() and f.suffix.lower() in VIDEO_EXT]
+    if not vids: raise RuntimeError("el material no contiene ningún vídeo")
+    return max(vids, key=lambda f: f.stat().st_size)
+
 def descargar(url, destino):
-    if re.search(r"(youtube\.com|youtu\.be)", url): raise RuntimeError("no se descarga de YouTube: hace falta el archivo oficial de la campaña")
+    """Descarga el material oficial, venga como venga. Formatos automáticos: archivo o carpeta de Google Drive, Dropbox,
+    OneDrive/SharePoint con enlace de descarga, enlace directo a .mp4/.mov, y .zip con vídeos dentro.
+    Webs de vídeo (YouTube, Twitch, Kick, TikTok, Instagram, X…) NO se descargan: sus normas lo prohíben."""
+    destino = pathlib.Path(destino)
+    if re.search(PLATAFORMAS, url):
+        raise RuntimeError("NECESITA_ARCHIVO: el material es un enlace a una web de vídeo; hace falta el archivo original (Drive, Dropbox, Frame.io…)")
+    tmp = pathlib.Path(f"dl_{destino.stem}"); tmp.mkdir(exist_ok=True)
     if "drive.google.com" in url:
         import gdown
-        m = re.search(r"/d/([A-Za-z0-9_-]{20,})|[?&]id=([A-Za-z0-9_-]{20,})", url)
-        fid = next(g for g in m.groups() if g) if m else None
-        out = gdown.download(id=fid, output=str(destino), quiet=True) if fid else gdown.download(url=url, output=str(destino), quiet=True, fuzzy=True)
-        if not out or not os.path.exists(destino) or os.path.getsize(destino) < 100_000:
-            raise RuntimeError("no se pudo descargar de Google Drive (¿está compartido como «cualquier persona con el enlace»?)")
+        if "/folders/" in url:  # carpeta compartida: baja todo y se queda con el vídeo más grande
+            gdown.download_folder(url=url, output=str(tmp), quiet=True, use_cookies=False)
+            bajado = _mayor_video(tmp)
+        else:
+            m = re.search(r"/d/([A-Za-z0-9_-]{20,})|[?&]id=([A-Za-z0-9_-]{20,})", url)
+            fid = next(g for g in m.groups() if g) if m else None
+            out = gdown.download(id=fid, output=str(tmp) + "/", quiet=True) if fid else gdown.download(url=url, output=str(tmp) + "/", quiet=True, fuzzy=True)
+            if not out: raise RuntimeError("no se pudo descargar de Google Drive (¿está compartido como «cualquier persona con el enlace»?)")
+            bajado = pathlib.Path(out)
     else:
-        with requests.get(url, stream=True, timeout=600) as r:
+        if "dropbox.com" in url: url = re.sub(r"([?&])dl=0", r"\1dl=1", url) if "dl=0" in url else url + ("&" if "?" in url else "?") + "dl=1"
+        if ("1drv.ms" in url or "sharepoint.com" in url or "onedrive.live.com" in url) and "download=1" not in url:
+            url += ("&" if "?" in url else "?") + "download=1"
+        with requests.get(url, stream=True, timeout=600, allow_redirects=True) as r:
             r.raise_for_status()
-            with open(destino, "wb") as f:
+            tipo = r.headers.get("content-type", "")
+            if "text/html" in tipo:
+                raise RuntimeError("NECESITA_NAVEGADOR: el enlace abre una página web (Frame.io, MediaSilo, WeTransfer, Box, Mega…); Radar debe descargarlo en Chrome a la carpeta de Drive")
+            nombre = re.search(r'filename="?([^";]+)', r.headers.get("content-disposition", ""))
+            bajado = tmp / (nombre.group(1) if nombre else "material" + (".zip" if "zip" in tipo else ".mp4"))
+            with open(bajado, "wb") as f:
                 for b in r.iter_content(1 << 20): f.write(b)
+    if bajado.suffix.lower() == ".zip" or zipfile_es(bajado):
+        import zipfile
+        with zipfile.ZipFile(bajado) as z: z.extractall(tmp / "zip")
+        bajado = _mayor_video(tmp / "zip")
+    if duracion(bajado) <= 0: raise RuntimeError("lo descargado no es un vídeo válido")
+    bajado.replace(destino)
+
+def zipfile_es(p):
+    try:
+        with open(p, "rb") as f: return f.read(4) == b"PK\x03\x04"
+    except OSError: return False
+
+def recortar(src, inicio, fin, salida):
+    """Si la campaña solo permite un tramo (p. ej. «desde 2:56:29»), recorta antes de buscar momentos (sin recodificar)."""
+    args = ["ffmpeg", "-y", "-loglevel", "error"] + (["-ss", str(inicio)] if inicio else []) + ["-i", str(src)] + (["-t", str(fin - (inicio or 0))] if fin else []) + ["-c", "copy", str(salida)]
+    subprocess.run(args, check=True, timeout=1800); return pathlib.Path(salida)
 
 def main():
     if ajuste("stop") == "true": print("STOP activo"); return
@@ -229,7 +276,18 @@ def main():
         sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "EN_KLAP", "motivo": "procesando con AutoClip", "intentos": (v.get("intentos") or 0) + 1})
         try:
             src = pathlib.Path(f"src_{v['id']}.mp4"); descargar(v["url"], src)
-            _, clips = procesar(src, f"v{v['id']}", nexp, (c.get("idioma") or "en"))
+            if v.get("inicio_s") or v.get("fin_s"):
+                src = recortar(src, v.get("inicio_s"), v.get("fin_s"), f"src_{v['id']}_tramo.mp4")
+            idioma = c.get("idioma") or "en"
+            if duracion(src) < float(ajuste("duracion_clip_directo", "75")):
+                # el material ya es un clip corto: vertical + subtítulos + gancho, sin buscar momentos
+                out = corte_manual(str(src), 0, duracion(src), f"directo_{v['id']}.mp4")
+                gancho = generar_gancho(v.get("titulo") or "", v.get("motivo") or "", idioma)
+                out2 = poner_gancho(out, gancho, f"directo_{v['id']}.gancho.mp4")
+                clips = [{"id": "directo", "title": v.get("titulo") or "Clip", "score_100": 70, "reason": "material corto publicado entero",
+                          "storage": subir(out2, f"v{v['id']}/directo.mp4"), "gancho": gancho if out2 != out else None}]
+            else:
+                _, clips = procesar(src, f"v{v['id']}", nexp, idioma)
             for cl in clips:
                 sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
                    json={"video_id": v["id"], "klap_project_id": f"autoclip:v{v['id']}:{cl['id']}", "titulo": cl.get("title"),
@@ -238,6 +296,7 @@ def main():
                          "gancho": cl.get("gancho")})
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": f"{len(clips)} clips"}); hechos += 1
         except Exception as e:
-            sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if (v.get("intentos") or 0) >= 2 else "APROBADO", "motivo": str(e)[:300]})
+            fatal = str(e).startswith(("NECESITA_ARCHIVO", "NECESITA_NAVEGADOR")) or (v.get("intentos") or 0) >= 2
+            sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if fatal else "APROBADO", "motivo": str(e)[:300]})
 
 if __name__ == "__main__": main()
