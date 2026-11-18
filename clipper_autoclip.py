@@ -359,16 +359,20 @@ def main():
             except Exception as e:
                 poner("cortes_error", f"{c.get('clave')}: {str(e)[:500]}")
         poner("cortes_pendientes", json.dumps([c for c in cortes if c["clave"] not in hechos_c], ensure_ascii=False))
-    if ajuste("cupo_lleno") == time.strftime("%Y-%m-%d"):
-        print("Cupo diario de publicaciones lleno: no hago clips nuevos hasta mañana."); return
+    lleno = ajuste("cupo_lleno") == time.strftime("%Y-%m-%d")  # con el cupo lleno solo se procesan campañas IMPRESCINDIBLES
     if ajuste("motor_clips", "autoclip") != "autoclip": print("Motor configurado: Klap (clipper.py)."); return
     hoy = time.strftime("%Y-%m-%d"); maxv = int(ajuste("max_videos_dia", "3")); nexp = int(ajuste("max_exports_por_video", "2"))
     hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&select=id"))
-    for v in sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=2&select=*,creadores(activo,permiso_caduca,idioma,version_idioma)"):
+    cola = sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=20&select=*,creadores(activo,permiso_caduca,idioma,version_idioma,prioritaria_hasta)")
+    es_imp = lambda v: bool((v.get("creadores") or {}).get("prioritaria_hasta") and v["creadores"]["prioritaria_hasta"] >= hoy)
+    cola = sorted(cola, key=lambda v: not es_imp(v))[:2]  # las IMPRESCINDIBLES primero; 2 vídeos por ejecución
+    for v in cola:
         c = v.get("creadores") or {}
+        if lleno and not es_imp(v):
+            print(f"Cupo lleno: el vídeo {v['id']} espera a mañana."); continue
         if not c.get("activo") or (c.get("permiso_caduca") and c["permiso_caduca"] < hoy):
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "DESCARTADO", "motivo": "permiso inactivo o caducado"}); continue
-        if hechos >= maxv: print("límite diario alcanzado"); break
+        if hechos >= maxv and not es_imp(v): print("límite diario alcanzado"); continue
         sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "EN_KLAP", "motivo": "procesando con AutoClip", "intentos": (v.get("intentos") or 0) + 1})
         try:
             src = pathlib.Path(f"src_{v['id']}.mp4"); ya_tramo = descargar(v["url"], src, v.get("inicio_s"), v.get("fin_s"))

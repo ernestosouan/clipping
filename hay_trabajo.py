@@ -7,5 +7,7 @@ g = lambda p: requests.get(f"{SB}/rest/v1/{p}", headers=h, timeout=30).json()
 aj = {r["clave"]: r["valor"] for r in g("ajustes?select=clave,valor")}
 pend = aj.get("prueba_pendiente") == "true" or ":" in (aj.get("prueba_version") or "") or aj.get("cortes_pendientes", "[]") not in ("", "[]") or (aj.get("motor_clips", "autoclip") == "autoclip" and g("videos?estado=eq.APROBADO&select=id&limit=1"))
 import time
-lleno = aj.get("cupo_lleno") == time.strftime("%Y-%m-%d") and aj.get("cortes_pendientes", "[]") in ("", "[]")
+hoy = time.strftime("%Y-%m-%d")
+imprescindible = bool(g(f"videos?estado=eq.APROBADO&select=id,creadores!inner(prioritaria_hasta)&creadores.prioritaria_hasta=gte.{hoy}&limit=1"))
+lleno = aj.get("cupo_lleno") == hoy and aj.get("cortes_pendientes", "[]") in ("", "[]") and not imprescindible and ":" not in (aj.get("prueba_version") or "")
 print("autoclip=" + ("si" if pend and aj.get("stop") != "true" and not lleno else "no"))

@@ -100,16 +100,23 @@ def main():
         for red in redes:
             if redes_de and red not in redes_de.get(perfil, set()): continue  # esa cuenta no está conectada en esa red
             hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&cuenta=eq.{perfil}&publicado_at=gte.{hoy}&estado=neq.OMITIDO&select=id"))
-            if hechas >= tope: continue
+            # Campañas IMPRESCINDIBLES (creadores.prioritaria_hasta >= hoy): cupo extra y hueco más corto, solo para sus clips
+            extra = int(ajuste("cupo_extra_imprescindible", "2")); hueco_imp = int(ajuste("minutos_entre_publicaciones_imprescindible", "30"))
+            if hechas >= tope + extra: continue
+            hace_min = 10 ** 6
             ultima = sb("GET", f"publicaciones?plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&publicado_at=not.is.null&order=publicado_at.desc&limit=1&select=publicado_at")
             if ultima:
                 t0 = _dt2.datetime.fromisoformat(ultima[0]["publicado_at"].replace("Z", "+00:00"))
-                if (_dt2.datetime.now(_dt2.timezone.utc) - t0).total_seconds() < hueco * 60: print(f"{perfil}/{red}: última publicación hace menos de {hueco} min."); continue
+                hace_min = (_dt2.datetime.now(_dt2.timezone.utc) - t0).total_seconds() / 60
+                if hace_min < min(hueco, hueco_imp): print(f"{perfil}/{red}: última publicación hace menos de {min(hueco, hueco_imp)} min."); continue
             en_pasada = 0
-            for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma))"):
-                if hechas >= tope or en_pasada >= por_pasada: break
+            for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta))"):
+                if en_pasada >= por_pasada: break
                 cr = ((c.get("videos") or {}).get("creadores") or {})
                 if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
+                imp = bool(cr.get("prioritaria_hasta") and cr["prioritaria_hasta"] >= hoy)
+                if hechas >= (tope + extra if imp else tope): continue  # cupo normal lleno: solo pasan las imprescindibles
+                if hace_min < (hueco_imp if imp else hueco): continue
                 lang = c.get("idioma") or cr.get("idioma") or "es"  # el idioma del clip manda (versiones traducidas)
                 if c.get("original_id") and lang not in por_idioma: continue  # versión traducida sin cuenta de ese idioma
                 destino = por_idioma.get(lang) or por_idioma.get("es") or perfil
