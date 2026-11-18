@@ -22,7 +22,21 @@ def sb(m, p, **kw):
 def ajuste(c, defecto=None):
     v = sb("GET", f"ajustes?clave=eq.{c}"); return v[0]["valor"] if v else defecto
 def poner(c, v): sb("POST", "ajustes?on_conflict=clave", json={"clave": c, "valor": v}, headers={"Prefer": "resolution=merge-duplicates"})
+def ajustar_peso(local, limite_mb=45):
+    """El plan gratuito de Supabase no admite archivos de más de 50 MB: si el clip pesa más, se recodifica con el bitrate justo."""
+    if os.path.getsize(local) <= limite_mb * 1024 * 1024: return local
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", local],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    if dur <= 0: return local
+    kbps = max(800, int(limite_mb * 8 * 1024 / dur * 0.92) - 128)
+    salida = local + ".ligero.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", local, "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{kbps}k",
+                    "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart", salida], check=True, timeout=1500)
+    return salida
+
 def subir(local, remoto):
+    local = ajustar_peso(local)
     with open(local, "rb") as f:
         r = requests.post(f"{SB}/storage/v1/object/clips/{remoto}", data=f, timeout=300,
                           headers={**_auth(KEY), "Content-Type": "video/mp4", "x-upsert": "true"})
@@ -137,21 +151,24 @@ def procesar(video_path, etiqueta, max_clips, idioma="en"):
     salida = []
     for c in clips:
         p = rutas.get(str(c["id"])) or c.get("file")
-        if p and os.path.exists(p):
-            ligero = f"{p}.web.mp4"  # el plan gratuito de Supabase admite hasta 50 MB por archivo
-            # Siempre vertical 9:16: si llega horizontal, fondo desenfocado + vídeo centrado (YouTube solo lo trata como Short así)
-            wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-                                 "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip().split(",")
-            vert = len(wh) == 2 and int(wh[1]) > int(wh[0])
-            vf = ["-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"] if vert else \
-                 ["-filter_complex", "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,"
-                  "eq=brightness=-0.08[f];[b]scale=1080:-2[v];[f][v]overlay=(W-w)/2:(H-h)/2"]
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, *vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-                            "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
-                            "-movflags", "+faststart", ligero], check=True, timeout=1200)
-            gancho = generar_gancho(c.get("title") or "", c.get("reason") or "", idioma)
-            final = poner_gancho(ligero, gancho, f"{p}.gancho.mp4")
-            salida.append({**c, "gancho": gancho if final != ligero else None, "storage": subir(final, f"{etiqueta}/{c['id']}.mp4")})
+        try:
+            if p and os.path.exists(p):
+                ligero = f"{p}.web.mp4"  # el plan gratuito de Supabase admite hasta 50 MB por archivo
+                # Siempre vertical 9:16: si llega horizontal, fondo desenfocado + vídeo centrado (YouTube solo lo trata como Short así)
+                wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                     "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip().split(",")
+                vert = len(wh) == 2 and int(wh[1]) > int(wh[0])
+                vf = ["-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"] if vert else \
+                     ["-filter_complex", "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,"
+                      "eq=brightness=-0.08[f];[b]scale=1080:-2[v];[f][v]overlay=(W-w)/2:(H-h)/2"]
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, *vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                                "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                                "-movflags", "+faststart", ligero], check=True, timeout=1200)
+                gancho = generar_gancho(c.get("title") or "", c.get("reason") or "", idioma)
+                final = poner_gancho(ligero, gancho, f"{p}.gancho.mp4")
+                salida.append({**c, "gancho": gancho if final != ligero else None, "storage": subir(final, f"{etiqueta}/{c['id']}.mp4")})
+        except Exception as e:  # un clip que falla no tumba a los demás
+            poner("clip_error", f"{etiqueta}:{c.get('id')}: {str(e)[:300]}")
     return res, salida
 
 def segundos(t):
