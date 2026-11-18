@@ -24,13 +24,13 @@ for cr in sb("GET", "creadores?activo=eq.true&feed_url=not.is.null&select=id,nom
     except Exception as e:
         print(cr["nombre"], "feed:", e); continue
     desde = datetime.datetime.fromisoformat(cr["creado"].replace("Z", "+00:00")).timestamp() - 2 * 86400
-    exige_gta = "gta" in (cr.get("reglas") or "").lower()
+    exige_gta6 = bool(re.search(r"gta ?(6|vi)\b", (cr.get("reglas") or ""), re.I))
     for e in entradas:
         vid, titulo = re.sub(r"^v(?=\d+$)", "", str(e.get("id") or "")), e.get("title") or ""  # Twitch: «v123» = «123»
         url = e.get("url") or e.get("webpage_url") or ""
         if not vid or not url.startswith("http"): continue
         if e.get("timestamp") and e["timestamp"] < desde: continue  # anterior a unirnos a la campaña
-        if exige_gta and not re.search(r"gta|grand theft auto", titulo, re.I): continue
+        if exige_gta6 and not re.search(r"gta ?(6|vi)\b|grand theft auto (6|vi)\b", titulo, re.I): continue  # solo GTA 6, no los GTA antiguos
         plataforma = "twitch" if "twitch.tv" in url else "youtube" if "youtu" in url else "kick" if "kick.com" in url else "web"
         nuevo = sb("POST", "videos?on_conflict=plataforma,source_id", headers={"Prefer": "resolution=ignore-duplicates,return=representation"},
                    json={"creador_id": cr["id"], "plataforma": plataforma, "source_id": vid, "url": url, "titulo": titulo[:300],
