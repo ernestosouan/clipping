@@ -178,13 +178,30 @@ def _mayor_video(carpeta):
     if not vids: raise RuntimeError("el material no contiene ningún vídeo")
     return max(vids, key=lambda f: f.stat().st_size)
 
-def descargar(url, destino):
+def bajar_enlace(url, destino, inicio=None, fin=None):
+    """Material que la campaña da como enlace (directo o vídeo de YouTube, Twitch, Kick…): lo baja con yt-dlp, como máximo 1080p.
+    Si las reglas solo permiten un tramo, baja solo ese tramo (un directo de 8 horas no se baja entero)."""
+    import subprocess
+    destino = pathlib.Path(destino); destino.unlink(missing_ok=True)
+    cmd = ["yt-dlp", "--no-playlist", "--no-progress", "-f", "bv*[height<=1080]+ba/b[height<=1080]/b", "--merge-output-format", "mp4",
+           "-o", str(destino), "--retries", "3", "--socket-timeout", "30", "--js-runtimes", "node"]
+    if inicio or fin:
+        cmd += ["--download-sections", f"*{float(inicio or 0)}-{float(fin) if fin else 'inf'}", "--force-keyframes-at-cuts"]
+    r = subprocess.run(cmd + [url], capture_output=True, text=True, timeout=5400)
+    if r.returncode != 0 or not destino.exists() or destino.stat().st_size < 100_000:
+        err = (r.stderr or r.stdout)[-400:]
+        if re.search(r"Sign in to confirm|not a bot|429|HTTP Error 403", err):
+            raise RuntimeError("BLOQUEO_PLATAFORMA: la web bloqueó la descarga desde GitHub (" + err.strip().splitlines()[-1][:200] + "). Radar puede descargarlo en Chrome a la carpeta de Drive si la campaña lo permite.")
+        raise RuntimeError("no se pudo bajar el enlace con yt-dlp: " + err.strip()[-300:])
+    return destino
+
+def descargar(url, destino, inicio=None, fin=None):
     """Descarga el material oficial, venga como venga. Formatos automáticos: archivo o carpeta de Google Drive, Dropbox,
-    OneDrive/SharePoint con enlace de descarga, enlace directo a .mp4/.mov, y .zip con vídeos dentro.
-    Webs de vídeo (YouTube, Twitch, Kick, TikTok, Instagram, X…) NO se descargan: sus normas lo prohíben."""
+    OneDrive/SharePoint con enlace de descarga, enlace directo a .mp4/.mov, .zip con vídeos dentro, y vídeos de YouTube, Twitch,
+    Kick y demás webs (con yt-dlp, solo el material que la campaña da y autoriza a clipear). Devuelve True si ya bajó solo el tramo."""
     destino = pathlib.Path(destino)
     if re.search(PLATAFORMAS, url):
-        raise RuntimeError("NECESITA_ARCHIVO: el material es un enlace a una web de vídeo; hace falta el archivo original (Drive, Dropbox, Frame.io…)")
+        bajar_enlace(url, destino, inicio, fin); return bool(inicio or fin)
     tmp = pathlib.Path(f"dl_{destino.stem}"); tmp.mkdir(exist_ok=True)
     if "drive.google.com" in url:
         import gdown
@@ -277,8 +294,8 @@ def main():
         if hechos >= maxv: print("límite diario alcanzado"); break
         sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "EN_KLAP", "motivo": "procesando con AutoClip", "intentos": (v.get("intentos") or 0) + 1})
         try:
-            src = pathlib.Path(f"src_{v['id']}.mp4"); descargar(v["url"], src)
-            if v.get("inicio_s") or v.get("fin_s"):
+            src = pathlib.Path(f"src_{v['id']}.mp4"); ya_tramo = descargar(v["url"], src, v.get("inicio_s"), v.get("fin_s"))
+            if (v.get("inicio_s") or v.get("fin_s")) and not ya_tramo:
                 src = recortar(src, v.get("inicio_s"), v.get("fin_s"), f"src_{v['id']}_tramo.mp4")
             idioma = c.get("idioma") or "en"
             if duracion(src) < float(ajuste("duracion_clip_directo", "75")):
@@ -300,7 +317,7 @@ def main():
                          "gancho": cl.get("gancho")})
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": f"{len(clips)} clips"}); hechos += 1
         except Exception as e:
-            fatal = str(e).startswith(("NECESITA_ARCHIVO", "NECESITA_NAVEGADOR")) or (v.get("intentos") or 0) >= 2
+            fatal = str(e).startswith(("NECESITA_ARCHIVO", "NECESITA_NAVEGADOR", "BLOQUEO_PLATAFORMA")) or (v.get("intentos") or 0) >= 2
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if fatal else "APROBADO", "motivo": str(e)[:300]})
 
 if __name__ == "__main__": main()
