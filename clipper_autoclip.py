@@ -121,7 +121,15 @@ def procesar(video_path, etiqueta, max_clips, idioma="en"):
     llm = ["--provider", "openai", "--base-url", base, "--model", modelo]
     res = autoclip("run", str(video_path), "--category", "entertainment", "--min-score", ajuste("min_puntuacion_autoclip", "0.6"),
                    "--no-db", "--json", *llm)
-    clips = sorted(res.get("clips", []), key=lambda c: c.get("score", 0), reverse=True)[:max_clips]
+    todos = sorted(res.get("clips", []), key=lambda c: c.get("score", 0), reverse=True)
+    # Nº de clips VARIABLE según la viralidad: siempre los clips_min mejores; además todos los que pasen
+    # umbral_viral (0-100), hasta clips_max. Vídeo flojo → 1-2 clips; vídeo con muchos momentos buenos → hasta 5.
+    p100 = lambda c: c.get("score_100") if c.get("score_100") is not None else round(100 * float(c.get("score") or 0))
+    cmin, cmax = int(ajuste("clips_min_por_video", "1")), int(ajuste("clips_max_por_video", "5"))
+    umbral = float(ajuste("umbral_viral", "75"))
+    clips = todos[:cmin] + [c for c in todos[cmin:cmax] if p100(c) >= umbral]
+    poner("clips_ultimo_video", json.dumps({"etiqueta": etiqueta, "candidatos": len(todos), "hechos": len(clips),
+          "puntuaciones": [p100(c) for c in todos[:10]], "umbral": umbral}))
     if not clips: return res, []
     ex = autoclip("export", res["project_id"], "--preset", "shorts", "--no-title", *sum([["--clip", str(c["id"])] for c in clips], []), "--json")
     filas = ex if isinstance(ex, list) else ex.get("results") or ex.get("clips") or []
