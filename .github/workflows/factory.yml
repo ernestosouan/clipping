@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -U requests gdown "yt-dlp[default]"
+      - name: Directos nuevos de las campañas
+        run: python vigilar_feeds.py || true
       - name: ¿Hay trabajo para AutoClip?
         id: hay
         run: python hay_trabajo.py >> "$GITHUB_OUTPUT"
