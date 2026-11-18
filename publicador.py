@@ -142,9 +142,12 @@ def revisar_cupo():
         try: por_idioma = json.loads(ajuste("perfiles_idioma_activos", "{}") or "{}")
         except ValueError: por_idioma = {}
         activas = set()
-        for cr in sb("GET", "creadores?activo=eq.true&select=redes_aceptadas,idioma"):
-            ra = cr.get("redes_aceptadas"); cuenta = por_idioma.get(cr.get("idioma") or "es") or por_idioma.get("es") or ""
-            for red in (set(redes) if not ra else {x.strip() for x in ra.split(",")} & set(redes)): activas.add((cuenta, red))
+        for cr in sb("GET", "creadores?activo=eq.true&select=redes_aceptadas,idioma,version_idioma"):
+            ra = cr.get("redes_aceptadas")
+            cuentas = {por_idioma.get(cr.get("idioma") or "es") or por_idioma.get("es") or ""}
+            if cr.get("version_idioma") and por_idioma.get(cr["version_idioma"]): cuentas.add(por_idioma[cr["version_idioma"]])  # su versión traducida
+            for red in (set(redes) if not ra else {x.strip() for x in ra.split(",")} & set(redes)):
+                for cuenta in cuentas: activas.add((cuenta, red))
         if not activas: return
         def hechas(cuenta, red):
             filtro = f"&cuenta=eq.{cuenta}" if cuenta else ""
