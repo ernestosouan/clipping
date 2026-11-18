@@ -278,7 +278,7 @@ def recortar(src, inicio, fin, salida):
     args = ["ffmpeg", "-y", "-loglevel", "error"] + (["-ss", str(inicio)] if inicio else []) + ["-i", str(src)] + (["-t", str(fin - (inicio or 0))] if fin else []) + ["-c", "copy", str(salida)]
     subprocess.run(args, check=True, timeout=1800); return pathlib.Path(salida)
 
-def version_traducida(v, src, cl, original, idioma, otra):
+def version_traducida(v, src, cl, original, idioma, otra, estado="LISTO"):
     """Segunda versión del mismo clip: misma imagen y voz original, subtítulos y gancho traducidos (sin doblaje).
     Se publica solo en la cuenta de ese idioma (perfiles_idioma); el original va a la suya."""
     ini, fin = segundos(cl.get("start_time")), segundos(cl.get("end_time"))
@@ -291,14 +291,30 @@ def version_traducida(v, src, cl, original, idioma, otra):
     out2 = poner_gancho(out, gancho, base + ".gancho.mp4")
     ruta = subir(out2, f"v{v['id']}/{cl['id']}-{otra}.mp4")
     sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
-       json={"video_id": v["id"], "klap_project_id": f"autoclip:v{v['id']}:{cl['id']}:{otra}", "titulo": cl.get("title"),
-             "viralidad": cl.get("score_100"), "mp4_url": ruta, "estado": "LISTO", "idioma": otra, "original_id": original["id"],
+       json={"video_id": v["id"], "klap_project_id": f"autoclip:v{v['id']}:{cl['id']}:{otra}" + ("" if estado == "LISTO" else f":{estado.lower()}{int(time.time())}"), "titulo": cl.get("title"),
+             "viralidad": cl.get("score_100"), "mp4_url": ruta, "estado": estado, "idioma": otra, "original_id": original["id"],
              "vista_url": firmar(ruta), "motivo": f"versión {otra} (subtítulos traducidos) de #{original['id']}"[:300],
              "gancho": gancho if out2 != out else None})
     return 1
 
 def main():
     if ajuste("stop") == "true": print("STOP activo"); return
+    pv = ajuste("prueba_version")  # «<clip_id>:<idioma>»: genera la versión traducida de un clip ya hecho como BLOQUEADO (prueba: no se publica)
+    if pv and ":" in pv:
+        poner("prueba_version", "")
+        try:
+            cid, otra = pv.split(":", 1)
+            o = sb("GET", f"clips?id=eq.{cid}&select=*,videos(*,creadores(idioma))")[0]; v = o["videos"]
+            ini, fin = re.search(r"([\d:.]+)\s*–\s*([\d:.]+)", o.get("motivo") or "").groups()
+            src = pathlib.Path(f"src_{v['id']}.mp4"); ya = descargar(v["url"], src, v.get("inicio_s"), v.get("fin_s"))
+            if (v.get("inicio_s") or v.get("fin_s")) and not ya: src = recortar(src, v.get("inicio_s"), v.get("fin_s"), f"src_{v['id']}_tramo.mp4")
+            t0 = time.time()
+            version_traducida(v, src, {"id": f"prueba{cid}", "title": o.get("titulo"), "score_100": 0, "start_time": ini, "end_time": fin},
+                              o, (v.get("creadores") or {}).get("idioma") or "en", otra, estado="BLOQUEADO")
+            n = sb("GET", f"clips?original_id=eq.{cid}&estado=eq.BLOQUEADO&order=id.desc&limit=1&select=id,vista_url,gancho")
+            poner("prueba_version_resultado", json.dumps({"ok": True, "segundos": round(time.time() - t0), "clip": n[0] if n else None}, ensure_ascii=False)[:2000])
+        except Exception as e:
+            poner("prueba_version_resultado", json.dumps({"ok": False, "error": str(e)[:800]}, ensure_ascii=False))
     if ajuste("prueba_pendiente") == "true":
         t0 = time.time()
         try:
