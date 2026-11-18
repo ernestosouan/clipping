@@ -132,9 +132,9 @@ def poner_gancho(src, texto, salida):
 
 def procesar(video_path, etiqueta, max_clips, idioma="en", foco=None):
     base, modelo = elegir_modelo()
-    llm = ["--provider", "openai", "--base-url", base, "--model", modelo]
+    prov = ["--provider", "openai", "--base-url", base, "--model", modelo]  # (no llamarlo llm: tapa la función llm)
     res = autoclip("run", str(video_path), "--category", "entertainment", "--min-score", ajuste("min_puntuacion_autoclip", "0.6"),
-                   "--no-db", "--json", *llm)
+                   "--no-db", "--json", *prov)
     todos = sorted(res.get("clips", []), key=lambda c: c.get("score", 0), reverse=True)
     # Nº de clips VARIABLE según la viralidad: siempre los clips_min mejores; además todos los que pasen
     # umbral_viral (0-100), hasta clips_max. Vídeo flojo → 1-2 clips; vídeo con muchos momentos buenos → hasta 5.
