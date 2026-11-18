@@ -1,6 +1,6 @@
 name: gta-factory
 on:
-  schedule: [{cron: "17 */6 * * *"}]   # cada 6 h de respaldo (Radar y ENVIADOR la lanzan cuando hace falta)
+  schedule: [{cron: "17 */2 * * *"}]   # cada 2 h de respaldo (sale en segundos si no hay trabajo; sigue los tramos de los directos) (Radar y ENVIADOR la lanzan cuando hace falta)
   workflow_dispatch:
     inputs:
       publicar_ahora: {description: "Publicar ya (lo lanza el agente ENVIADOR)", default: "no"}

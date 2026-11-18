@@ -130,7 +130,7 @@ def poner_gancho(src, texto, salida):
     except Exception as e:
         poner("gancho_error", str(e)[:300]); return src
 
-def procesar(video_path, etiqueta, max_clips, idioma="en"):
+def procesar(video_path, etiqueta, max_clips, idioma="en", foco=None):
     base, modelo = elegir_modelo()
     llm = ["--provider", "openai", "--base-url", base, "--model", modelo]
     res = autoclip("run", str(video_path), "--category", "entertainment", "--min-score", ajuste("min_puntuacion_autoclip", "0.6"),
@@ -139,6 +139,18 @@ def procesar(video_path, etiqueta, max_clips, idioma="en"):
     # Nº de clips VARIABLE según la viralidad: siempre los clips_min mejores; además todos los que pasen
     # umbral_viral (0-100), hasta clips_max. Vídeo flojo → 1-2 clips; vídeo con muchos momentos buenos → hasta 5.
     p100 = lambda c: c.get("score_100") if c.get("score_100") is not None else round(100 * float(c.get("score") or 0))
+    if foco:  # solo momentos que cumplan el foco de la campaña (p. ej. «solo GTA 6»), salvo algo MUY viral
+        fuera = float(ajuste("umbral_fuera_foco", "90")); ok = []
+        for c in todos[:12]:
+            if p100(c) >= fuera: ok.append(c); continue
+            dicho = str(c.get("transcript") or c.get("text") or c.get("transcription") or "")[:700]
+            r = llm(f"""Campaign rules for clips: {foco[:600]}
+Candidate clip title: {c.get('title')}
+Why it was picked: {c.get('reason')}
+What is said: {dicho}
+Does this clip clearly meet the campaign focus (e.g. it shows/talks about the game the campaign requires)? Answer only YES or NO.""", max_tokens=5)
+            if not r or r.strip().upper().startswith("Y"): ok.append(c)  # si el modelo no responde, no se descarta
+        todos = ok
     cmin, cmax = int(ajuste("clips_min_por_video", "1")), int(ajuste("clips_max_por_video", "5"))
     umbral = float(ajuste("umbral_viral", "75"))
     clips = todos[:cmin] + [c for c in todos[cmin:cmax] if p100(c) >= umbral]
@@ -389,7 +401,7 @@ def main():
     if ajuste("motor_clips", "autoclip") != "autoclip": print("Motor configurado: Klap (clipper.py)."); return
     hoy = time.strftime("%Y-%m-%d"); maxv = int(ajuste("max_videos_dia", "3")); nexp = int(ajuste("max_exports_por_video", "2"))
     hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&select=id"))
-    cola = sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=20&select=*,creadores(activo,permiso_caduca,idioma,version_idioma,prioritaria_hasta)")
+    cola = sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=20&select=*,creadores(activo,permiso_caduca,idioma,version_idioma,prioritaria_hasta,reglas)")
     es_imp = lambda v: bool((v.get("creadores") or {}).get("prioritaria_hasta") and v["creadores"]["prioritaria_hasta"] >= hoy)
     cola = sorted(cola, key=lambda v: not es_imp(v))[:2]  # las IMPRESCINDIBLES primero; 2 vídeos por ejecución
     for v in cola:
@@ -410,6 +422,8 @@ def main():
                 ini0 = float(v.get("inicio_s") or 0)
                 total = float(v["fin_s"]) if v.get("fin_s") else duracion_remota(v["url"])
                 desde = max(ini0, float(v.get("progreso_s") or 0))
+                if not v.get("progreso_s") and not v.get("inicio_s") and total and total > 7200:
+                    desde = float(ajuste("saltar_inicio_directo_min", "60")) * 60  # la primera hora de un directo largo suele ser charla
                 if total is None or total - desde > tmax * 1.2:
                     hasta = desde + tmax
                     hecho_tramos = int(round((desde - ini0) / tmax)) + 1
@@ -433,7 +447,7 @@ def main():
                           "start_time": 0, "end_time": duracion(src),
                           "storage": subir(out2, f"v{v['id']}/directo.mp4"), "gancho": gancho if out2 != out else None}]
             else:
-                _, clips = procesar(src, f"v{v['id']}" + (f"t{int(desde)}" if desde is not None else ""), nexp, idioma)
+                _, clips = procesar(src, f"v{v['id']}" + (f"t{int(desde)}" if desde is not None else ""), nexp, idioma, c.get("reglas"))
                 if desde is not None:
                     clips = [{**cl, "id": f"t{int(desde)}-{cl['id']}"} for cl in clips]  # claves únicas por tramo
             otra = (c.get("version_idioma") or "").strip().lower()
