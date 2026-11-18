@@ -415,23 +415,28 @@ def main():
         try:
             src = pathlib.Path(f"src_{v['id']}.mp4")
             # Directos y vídeos largos por enlace (p. ej. un maratón de 10 h en Twitch): se procesan POR TRAMOS de
-            # minutos_por_tramo, uno por ejecución, hasta max_tramos_por_video (no caben enteros en una ejecución de GitHub).
+            # minutos_por_tramo, uno por ejecución, siempre el tramo MÁS RECIENTE aún no hecho (lo fresco es lo que más rinde
+            # en las campañas y, en un directo en curso, lo que acaba de pasar), hasta max_tramos_por_video.
             tramo_txt, quedan, desde = "", False, None
             if re.search(PLATAFORMAS, v["url"]):
                 tmax = float(ajuste("minutos_por_tramo", "30")) * 60
                 ini0 = float(v.get("inicio_s") or 0)
                 total = float(v["fin_s"]) if v.get("fin_s") else duracion_remota(v["url"])
-                desde = max(ini0, float(v.get("progreso_s") or 0))
-                if not v.get("progreso_s") and not v.get("inicio_s") and total and total > 7200:
-                    desde = float(ajuste("saltar_inicio_directo_min", "60")) * 60  # la primera hora de un directo largo suele ser charla
-                if total is None or total - desde > tmax * 1.2:
-                    hasta = desde + tmax
-                    hecho_tramos = int(round((desde - ini0) / tmax)) + 1
-                    quedan = (total is None or hasta < total - 60) and hecho_tramos < int(ajuste("max_tramos_por_video", "6"))
+                hecho = float(v.get("progreso_s") or 0)
+                n_hechos = len(re.findall(r"\[t\]", v.get("motivo") or "")) if v.get("progreso_s") else 0
+                if total and total - ini0 > tmax * 1.2:
+                    if total - max(hecho, ini0) < tmax * 0.5:  # aún no hay material nuevo suficiente
+                        joven = (time.time() - time.mktime(time.strptime(v["creado"][:19], "%Y-%m-%dT%H:%M:%S"))) < 12 * 3600
+                        sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "APROBADO" if joven else "CLIPS_LISTOS", "intentos": 0,
+                                                                       "motivo": (v.get("motivo") or "")[:250] + " · esperando material nuevo"})
+                        continue
+                    desde = max(ini0, hecho, total - tmax); hasta = total
+                    quedan = n_hechos + 1 < int(ajuste("max_tramos_por_video", "6"))
                     v = {**v, "inicio_s": desde, "fin_s": hasta}
-                    tramo_txt = f"tramo {int(desde // 60)}-{int(hasta // 60)} min" + (f" de {int(total // 60)}" if total else "")
-                else:
-                    desde = None
+                    tramo_txt = f"[t] tramo {int(desde // 60)}-{int(hasta // 60)} min de {int(total // 60)}"
+                elif total is None and not v.get("fin_s"):
+                    desde = ini0; hasta = ini0 + tmax; v = {**v, "inicio_s": desde, "fin_s": hasta}
+                    tramo_txt = f"[t] tramo {int(desde // 60)}-{int(hasta // 60)} min"; quedan = False
             ya_tramo = descargar(v["url"], src, v.get("inicio_s"), v.get("fin_s"))
             if (v.get("inicio_s") or v.get("fin_s")) and not ya_tramo:
                 src = recortar(src, v.get("inicio_s"), v.get("fin_s"), f"src_{v['id']}_tramo.mp4")
@@ -463,8 +468,9 @@ def main():
                     except Exception as e: poner("version_error", f"v{v['id']}:{cl['id']}: {str(e)[:300]}")
             resumen = f"{len(clips)} clips" + (f" + {versiones} en {otra}" if versiones else "") + (f" ({tramo_txt})" if tramo_txt else "")
             if quedan:  # queda directo por recorrer: vuelve a la cola y la siguiente ejecución hace el tramo siguiente
+                previo = re.findall(r"\[t\]", v.get("motivo") or "") if v.get("progreso_s") else []
                 sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "APROBADO", "progreso_s": v["fin_s"], "intentos": 0,
-                                                               "motivo": f"{resumen}; sigue con el tramo siguiente"[:300]})
+                                                               "motivo": ("[t]" * len(previo) + f" {resumen}; sigue con el tramo más reciente")[:300]})
             else:
                 sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": resumen[:300]}); hechos += 1
         except Exception as e:
