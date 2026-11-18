@@ -233,6 +233,15 @@ def bajar_enlace(url, destino, inicio=None, fin=None):
         raise RuntimeError("no se pudo bajar el enlace con yt-dlp: " + err.strip()[-300:])
     return destino
 
+def duracion_remota(url):
+    """Duración en segundos de un vídeo por enlace (sin bajarlo), o None si no se sabe."""
+    import subprocess
+    try:
+        r = subprocess.run(["yt-dlp", "--no-playlist", "--skip-download", "--print", "duration", "--js-runtimes", "node", url],
+                           capture_output=True, text=True, timeout=120)
+        return float(r.stdout.strip().splitlines()[-1])
+    except Exception: return None
+
 def descargar(url, destino, inicio=None, fin=None):
     """Descarga el material oficial, venga como venga. Formatos automáticos: archivo o carpeta de Google Drive, Dropbox,
     OneDrive/SharePoint con enlace de descarga, enlace directo a .mp4/.mov, .zip con vídeos dentro, y vídeos de YouTube, Twitch,
@@ -375,7 +384,24 @@ def main():
         if hechos >= maxv and not es_imp(v): print("límite diario alcanzado"); continue
         sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "EN_KLAP", "motivo": "procesando con AutoClip", "intentos": (v.get("intentos") or 0) + 1})
         try:
-            src = pathlib.Path(f"src_{v['id']}.mp4"); ya_tramo = descargar(v["url"], src, v.get("inicio_s"), v.get("fin_s"))
+            src = pathlib.Path(f"src_{v['id']}.mp4")
+            # Directos y vídeos largos por enlace (p. ej. un maratón de 10 h en Twitch): se procesan POR TRAMOS de
+            # minutos_por_tramo, uno por ejecución, hasta max_tramos_por_video (no caben enteros en una ejecución de GitHub).
+            tramo_txt, quedan, desde = "", False, None
+            if re.search(PLATAFORMAS, v["url"]):
+                tmax = float(ajuste("minutos_por_tramo", "30")) * 60
+                ini0 = float(v.get("inicio_s") or 0)
+                total = float(v["fin_s"]) if v.get("fin_s") else duracion_remota(v["url"])
+                desde = max(ini0, float(v.get("progreso_s") or 0))
+                if total is None or total - desde > tmax * 1.2:
+                    hasta = desde + tmax
+                    hecho_tramos = int(round((desde - ini0) / tmax)) + 1
+                    quedan = (total is None or hasta < total - 60) and hecho_tramos < int(ajuste("max_tramos_por_video", "6"))
+                    v = {**v, "inicio_s": desde, "fin_s": hasta}
+                    tramo_txt = f"tramo {int(desde // 60)}-{int(hasta // 60)} min" + (f" de {int(total // 60)}" if total else "")
+                else:
+                    desde = None
+            ya_tramo = descargar(v["url"], src, v.get("inicio_s"), v.get("fin_s"))
             if (v.get("inicio_s") or v.get("fin_s")) and not ya_tramo:
                 src = recortar(src, v.get("inicio_s"), v.get("fin_s"), f"src_{v['id']}_tramo.mp4")
             idioma = c.get("idioma") or "en"
@@ -390,7 +416,9 @@ def main():
                           "start_time": 0, "end_time": duracion(src),
                           "storage": subir(out2, f"v{v['id']}/directo.mp4"), "gancho": gancho if out2 != out else None}]
             else:
-                _, clips = procesar(src, f"v{v['id']}", nexp, idioma)
+                _, clips = procesar(src, f"v{v['id']}" + (f"t{int(desde)}" if desde is not None else ""), nexp, idioma)
+                if desde is not None:
+                    clips = [{**cl, "id": f"t{int(desde)}-{cl['id']}"} for cl in clips]  # claves únicas por tramo
             otra = (c.get("version_idioma") or "").strip().lower()
             versiones = 0
             for cl in clips:
@@ -402,7 +430,12 @@ def main():
                 if otra and otra != idioma and fila and cl.get("end_time") is not None:
                     try: versiones += version_traducida(v, src, cl, fila[0], idioma, otra)
                     except Exception as e: poner("version_error", f"v{v['id']}:{cl['id']}: {str(e)[:300]}")
-            sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": f"{len(clips)} clips" + (f" + {versiones} en {otra}" if versiones else "")}); hechos += 1
+            resumen = f"{len(clips)} clips" + (f" + {versiones} en {otra}" if versiones else "") + (f" ({tramo_txt})" if tramo_txt else "")
+            if quedan:  # queda directo por recorrer: vuelve a la cola y la siguiente ejecución hace el tramo siguiente
+                sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "APROBADO", "progreso_s": v["fin_s"], "intentos": 0,
+                                                               "motivo": f"{resumen}; sigue con el tramo siguiente"[:300]})
+            else:
+                sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": resumen[:300]}); hechos += 1
         except Exception as e:
             fatal = str(e).startswith(("NECESITA_ARCHIVO", "NECESITA_NAVEGADOR", "BLOQUEO_PLATAFORMA")) or (v.get("intentos") or 0) >= 2
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if fatal else "APROBADO", "motivo": str(e)[:300]})
