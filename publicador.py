@@ -54,16 +54,21 @@ def main():
     except Exception: pass
     if ajuste("stop") == "true": print("STOP activo"); return
     if not UP: print("Upload-Post sin clave."); return
-    perfil = ajuste("uploadpost_perfil")
-    if not perfil:  # descubre los perfiles de la cuenta (sin exponer la clave)
-        r = requests.get("https://api.upload-post.com/api/uploadposts/users", headers={"Authorization": f"Apikey {UP}"}, timeout=60)
-        try: j = r.json()
-        except ValueError: j = {"texto": r.text[:300]}
-        perfiles = j.get("profiles") or j.get("users") or []
-        resumen = [{"perfil": p.get("username") or p.get("user"), "redes": [k for k, v in (p.get("social_accounts") or {}).items() if v]} for p in perfiles if isinstance(p, dict)]
-        poner("uploadpost_perfiles", json.dumps({"http": r.status_code, "perfiles": resumen} if resumen else {"http": r.status_code, "respuesta": j}, ensure_ascii=False)[:2000])
-        if len(resumen) == 1 and resumen[0]["perfil"]: perfil = resumen[0]["perfil"]; poner("uploadpost_perfil", perfil)
-        else: print("Perfil de Upload-Post sin elegir."); return
+    # Perfiles de Upload-Post: uno por idioma (cuentas en español y cuentas en inglés). Se refresca la lista en cada pasada.
+    r = requests.get("https://api.upload-post.com/api/uploadposts/users", headers={"Authorization": f"Apikey {UP}"}, timeout=60)
+    try: j = r.json()
+    except ValueError: j = {"texto": r.text[:300]}
+    lista = j.get("profiles") or j.get("users") or []
+    resumen = [{"perfil": p.get("username") or p.get("user"), "redes": [k for k, v in (p.get("social_accounts") or {}).items() if v]} for p in lista if isinstance(p, dict)]
+    poner("uploadpost_perfiles", json.dumps({"http": r.status_code, "perfiles": resumen} if resumen else {"http": r.status_code, "respuesta": j}, ensure_ascii=False)[:2000])
+    redes_de = {x["perfil"]: set(x["redes"]) for x in resumen if x["perfil"]}
+    try: por_idioma = json.loads(ajuste("perfiles_idioma", "{}") or "{}")
+    except ValueError: por_idioma = {}
+    if not por_idioma and ajuste("uploadpost_perfil"): por_idioma = {"es": ajuste("uploadpost_perfil")}
+    if not por_idioma and len(redes_de) == 1: por_idioma = {"es": next(iter(redes_de))}
+    por_idioma = {k: v for k, v in por_idioma.items() if not redes_de or v in redes_de}
+    if not por_idioma: print("Perfil de Upload-Post sin elegir (ajustes.perfiles_idioma)."); return
+    perfil = por_idioma.get("es") or next(iter(por_idioma.values()))
     if ajuste("prueba_publicacion") == "true":
         try:
             code, resp = subir(perfil, ["youtube"], bajar("clips/prueba/1.mp4"), "Prueba privada GTA Factory", f"prueba-yt-{int(time.time())}")
@@ -90,44 +95,55 @@ def main():
         if not (h_ini <= h_local <= h_fin): print(f"Fuera del horario de publicación ({h_ini}-{h_fin} h)."); return
     except Exception as e: print("horario:", e)
     marca = ajuste("tiktok_contenido_marca", "true") == "true" and priv == "publico"  # TikTok no deja marcar como colaboración un vídeo privado
-    for red in redes:
-        hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&publicado_at=gte.{hoy}&select=id"))
-        if hechas >= tope: continue
-        ultima = sb("GET", f"publicaciones?plataforma=eq.{red}&estado=neq.OMITIDO&publicado_at=not.is.null&order=publicado_at.desc&limit=1&select=publicado_at")
-        if ultima:
-            import datetime as _dt2
-            t0 = _dt2.datetime.fromisoformat(ultima[0]["publicado_at"].replace("Z", "+00:00"))
-            if (_dt2.datetime.now(_dt2.timezone.utc) - t0).total_seconds() < hueco * 60: print(f"{red}: última publicación hace menos de {hueco} min."); continue
-        en_pasada = 0
-        for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,redes_aceptadas))"):
-            if hechas >= tope or en_pasada >= por_pasada: break
-            cr = ((c.get("videos") or {}).get("creadores") or {})
-            if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
-            if cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
-            if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
-            titulo = (c.get("titulo") or "Clip").strip()
-            texto = (cr.get("plantilla_caption") or "{titulo}").replace("{titulo}", titulo)
-            if red == "youtube":  # título corto + descripción con el texto completo de la campaña
-                code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto)
-            else:
-                code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv, marca=marca)
-            ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
-            sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
-               json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
-                     "remote_id": f"clip-{c['id']}-{red}", "error": None if ok else json.dumps(resp)[:300],
-                     "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    import datetime as _dt2
+    for idioma, perfil in por_idioma.items():
+        for red in redes:
+            if redes_de and red not in redes_de.get(perfil, set()): continue  # esa cuenta no está conectada en esa red
+            hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&cuenta=eq.{perfil}&publicado_at=gte.{hoy}&estado=neq.OMITIDO&select=id"))
+            if hechas >= tope: continue
+            ultima = sb("GET", f"publicaciones?plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&publicado_at=not.is.null&order=publicado_at.desc&limit=1&select=publicado_at")
+            if ultima:
+                t0 = _dt2.datetime.fromisoformat(ultima[0]["publicado_at"].replace("Z", "+00:00"))
+                if (_dt2.datetime.now(_dt2.timezone.utc) - t0).total_seconds() < hueco * 60: print(f"{perfil}/{red}: última publicación hace menos de {hueco} min."); continue
+            en_pasada = 0
+            for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,redes_aceptadas,idioma))"):
+                if hechas >= tope or en_pasada >= por_pasada: break
+                cr = ((c.get("videos") or {}).get("creadores") or {})
+                if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
+                destino = por_idioma.get(cr.get("idioma") or "es") or por_idioma.get("es") or perfil
+                if destino != perfil: continue  # cada clip solo en las cuentas de su idioma
+                if cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
+                if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
+                titulo = (c.get("titulo") or "Clip").strip()
+                texto = (cr.get("plantilla_caption") or "{titulo}").replace("{titulo}", titulo)
+                if red == "youtube":  # título corto + descripción con el texto completo de la campaña
+                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto)
+                else:
+                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv, marca=marca)
+                ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
+                sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
+                   json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
+                         "remote_id": f"clip-{c['id']}-{red}", "error": None if ok else json.dumps(resp)[:300],
+                         "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    poner("perfiles_idioma_activos", json.dumps(por_idioma))
+
 def revisar_cupo():
-    """Si todas las redes en las que pagan nuestras campañas activas ya llegaron al tope diario, marca ajustes.cupo_lleno = hoy.
+    """Si todas las parejas (cuenta, red) en las que pagan nuestras campañas activas llegaron al tope diario, marca ajustes.cupo_lleno = hoy.
     Radar y la fábrica lo leen y dejan de buscar y de hacer clips hasta el día siguiente (el Enviador sigue, para enviar lo publicado)."""
     try:
         hoy = time.strftime("%Y-%m-%d"); tope = int(ajuste("max_publicaciones_dia_por_red", "3"))
         redes = [r.strip() for r in (ajuste("redes", "youtube") or "").split(",") if r.strip()]
+        try: por_idioma = json.loads(ajuste("perfiles_idioma_activos", "{}") or "{}")
+        except ValueError: por_idioma = {}
         activas = set()
-        for cr in sb("GET", "creadores?activo=eq.true&select=redes_aceptadas"):
-            ra = cr.get("redes_aceptadas")
-            activas |= set(redes) if not ra else {x.strip() for x in ra.split(",")} & set(redes)
+        for cr in sb("GET", "creadores?activo=eq.true&select=redes_aceptadas,idioma"):
+            ra = cr.get("redes_aceptadas"); cuenta = por_idioma.get(cr.get("idioma") or "es") or por_idioma.get("es") or ""
+            for red in (set(redes) if not ra else {x.strip() for x in ra.split(",")} & set(redes)): activas.add((cuenta, red))
         if not activas: return
-        llenas = [r for r in activas if len(sb("GET", f"publicaciones?plataforma=eq.{r}&publicado_at=gte.{hoy}&select=id")) >= tope]
+        def hechas(cuenta, red):
+            filtro = f"&cuenta=eq.{cuenta}" if cuenta else ""
+            return len(sb("GET", f"publicaciones?plataforma=eq.{red}{filtro}&publicado_at=gte.{hoy}&estado=neq.OMITIDO&select=id"))
+        llenas = [(c, r) for c, r in activas if hechas(c, r) >= tope]
         if len(llenas) == len(activas):
             if ajuste("cupo_lleno") != hoy: poner("cupo_lleno", hoy); print(f"Cupo diario lleno en {sorted(llenas)}")
     except Exception as e: print("revisar_cupo:", e)
