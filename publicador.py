@@ -22,13 +22,14 @@ PRIVACIDAD = {  # 'privado' hasta que Ernesto diga lo contrario
     "privado": {"tiktok": {"privacy_level": "SELF_ONLY"}, "youtube": {"privacyStatus": "private"}},
     "publico": {"tiktok": {"privacy_level": "PUBLIC_TO_EVERYONE"}, "youtube": {"privacyStatus": "public"}},
 }
-def subir(perfil, redes, video, titulo, clave, privacidad="privado", descripcion=None):
+def subir(perfil, redes, video, titulo, clave, privacidad="privado", descripcion=None, marca=False):
     datos = [("user", perfil), ("title", titulo[:95] if redes == ["youtube"] else titulo[:2200]), ("async_upload", "true"), ("request_id", clave)]
     if descripcion: datos.append(("description", descripcion[:4900]))
     datos += [("platform[]", r) for r in redes]
     for r in redes:
         datos += list(PRIVACIDAD[privacidad].get(r, {}).items())
     if "instagram" in redes: datos.append(("media_type", "REELS"))
+    if "tiktok" in redes and marca: datos.append(("brand_content_toggle", "true"))  # «Colaboración pagada»: obligatorio en campañas pagadas (TikTok y normas UE)
     r = requests.post("https://api.upload-post.com/api/upload", timeout=120, data=datos,
                       files={"video": ("clip.mp4", video, "video/mp4")},
                       headers={"Authorization": f"Apikey {UP}", "Idempotency-Key": clave})
@@ -79,11 +80,27 @@ def main():
     redes = [r.strip() for r in (ajuste("redes", "youtube") or "").split(",") if r.strip()]
     tope = int(ajuste("max_publicaciones_dia_por_red", "3")); priv = ajuste("privacidad", "privado")
     hoy = time.strftime("%Y-%m-%d")
+    # ANTI-SHADOWBAN: nada de ráfagas. Como mucho N por red en cada pasada, un hueco mínimo entre publicaciones de la misma red
+    # y solo dentro del horario de publicación (hora local de ajustes.zona_horaria).
+    por_pasada = int(ajuste("max_por_red_por_pasada", "1")); hueco = int(ajuste("minutos_entre_publicaciones", "90"))
+    try:
+        from zoneinfo import ZoneInfo; import datetime as _dt
+        h_local = _dt.datetime.now(ZoneInfo(ajuste("zona_horaria", "Europe/Madrid"))).hour
+        h_ini, h_fin = [int(x) for x in ajuste("horas_publicacion", "10-23").split("-")]
+        if not (h_ini <= h_local <= h_fin): print(f"Fuera del horario de publicación ({h_ini}-{h_fin} h)."); return
+    except Exception as e: print("horario:", e)
+    marca = ajuste("tiktok_contenido_marca", "true") == "true" and priv == "publico"  # TikTok no deja marcar como colaboración un vídeo privado
     for red in redes:
         hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&publicado_at=gte.{hoy}&select=id"))
         if hechas >= tope: continue
+        ultima = sb("GET", f"publicaciones?plataforma=eq.{red}&estado=neq.OMITIDO&publicado_at=not.is.null&order=publicado_at.desc&limit=1&select=publicado_at")
+        if ultima:
+            import datetime as _dt2
+            t0 = _dt2.datetime.fromisoformat(ultima[0]["publicado_at"].replace("Z", "+00:00"))
+            if (_dt2.datetime.now(_dt2.timezone.utc) - t0).total_seconds() < hueco * 60: print(f"{red}: última publicación hace menos de {hueco} min."); continue
+        en_pasada = 0
         for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,redes_aceptadas))"):
-            if hechas >= tope: break
+            if hechas >= tope or en_pasada >= por_pasada: break
             cr = ((c.get("videos") or {}).get("creadores") or {})
             if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
             if cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
@@ -93,8 +110,8 @@ def main():
             if red == "youtube":  # título corto + descripción con el texto completo de la campaña
                 code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto)
             else:
-                code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv)
-            ok = code < 300 and resp.get("success", True); hechas += 1
+                code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv, marca=marca)
+            ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
             sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
                json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
                      "remote_id": f"clip-{c['id']}-{red}", "error": None if ok else json.dumps(resp)[:300],
