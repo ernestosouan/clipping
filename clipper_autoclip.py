@@ -146,17 +146,47 @@ def procesar(video_path, etiqueta, max_clips, idioma="en"):
             salida.append({**c, "gancho": gancho if final != ligero else None, "storage": subir(final, f"{etiqueta}/{c['id']}.mp4")})
     return res, salida
 
-def corte_manual(src, inicio, fin, salida, idioma=None):
-    """Corte vertical 1080x1920 con fondo desenfocado, vídeo centrado y subtítulos del propio audio (Whisper local)."""
+def segundos(t):
+    """'83.5', 83.5 o '00:01:23.5' -> 83.5"""
+    if t is None: return None
+    if isinstance(t, (int, float)): return float(t)
+    partes = [float(x) for x in str(t).replace(",", ".").split(":")]
+    return sum(v * 60 ** i for i, v in enumerate(reversed(partes)))
+
+def traducir_lineas(lineas, idioma):
+    """Traduce subtítulos línea a línea (mismo número de líneas). Si algo no cuadra devuelve None y no se hace la versión."""
+    if not lineas: return None
+    nombre = {"es": "Spanish (Spain, natural and casual, like a Spanish gaming clipper)", "en": "English"}.get(idioma, idioma)
+    texto = "\n".join(f"{i}|{l}" for i, l in enumerate(lineas, 1))
+    r = llm(f"""Translate these video subtitles into {nombre}. Keep the meaning and the tone (jokes, slang, hype).
+Keep names of people, games and places as they are. Keep it short: they are on-screen subtitles.
+Answer ONLY with the same numbered lines in the format N|translation, one per line, same count ({len(lineas)}).
+{texto}""", max_tokens=min(4000, 80 + 60 * len(lineas)))
+    sal = {}
+    for l in r.splitlines():
+        m = re.match(r"\s*(\d+)\s*\|\s*(.*)", l)
+        if m: sal[int(m.group(1))] = m.group(2).strip()
+    if len(sal) < len(lineas) * 0.9: return None
+    return [sal.get(i) or lineas[i - 1] for i in range(1, len(lineas) + 1)]
+
+def corte_manual(src, inicio, fin, salida, idioma=None, traducir_a=None):
+    """Corte vertical 1080x1920 con fondo desenfocado, vídeo centrado y subtítulos del propio audio (Whisper local).
+    Con traducir_a ('es'), los subtítulos salen traducidos (misma voz, sin doblaje)."""
     tramo = salida + ".tramo.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(inicio), "-to", str(fin), "-i", src, "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "18", "-c:a", "aac", "-b:a", "160k", tramo], check=True, timeout=900)
     from faster_whisper import WhisperModel
     segs, _ = WhisperModel("base", device="cpu", compute_type="int8", download_root=str(DATA / "whisper-models")).transcribe(tramo, language=idioma if idioma in ("es", "en") else None)  # subtítulos en el idioma de la campaña (es/en)
     def ts(t): h, r = divmod(t, 3600); m, s_ = divmod(r, 60); return f"{int(h):02}:{int(m):02}:{int(s_):02},{int((s_ % 1) * 1000):03}"
+    segs = [(sg.start, sg.end, sg.text.strip()) for sg in segs]
+    if traducir_a:
+        tr = traducir_lineas([t for _, _, t in segs], traducir_a)
+        if not tr: raise RuntimeError("TRADUCCION_FALLIDA")
+        with open(salida + ".original.txt", "w", encoding="utf-8") as f: f.write(" ".join(t for _, _, t in segs))
+        segs = [(a, b, t) for (a, b, _), t in zip(segs, tr)]
     srt = salida + ".srt"
     with open(srt, "w", encoding="utf-8") as f:
-        for i, sg in enumerate(segs, 1): f.write(f"{i}\n{ts(sg.start)} --> {ts(sg.end)}\n{sg.text.strip()}\n\n")
+        for i, (a, b, t) in enumerate(segs, 1): f.write(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n\n")
     estilo = "FontName=DejaVu Sans,Fontsize=10,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=60"
     vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.08[f];"
           "[b]scale=1080:-2[v];[f][v]overlay=(W-w)/2:(H-h)/2,subtitles=" + srt.replace(":", "\\:") + ":force_style='" + estilo + "'")
@@ -248,6 +278,25 @@ def recortar(src, inicio, fin, salida):
     args = ["ffmpeg", "-y", "-loglevel", "error"] + (["-ss", str(inicio)] if inicio else []) + ["-i", str(src)] + (["-t", str(fin - (inicio or 0))] if fin else []) + ["-c", "copy", str(salida)]
     subprocess.run(args, check=True, timeout=1800); return pathlib.Path(salida)
 
+def version_traducida(v, src, cl, original, idioma, otra):
+    """Segunda versión del mismo clip: misma imagen y voz original, subtítulos y gancho traducidos (sin doblaje).
+    Se publica solo en la cuenta de ese idioma (perfiles_idioma); el original va a la suya."""
+    ini, fin = segundos(cl.get("start_time")), segundos(cl.get("end_time"))
+    if fin is None or fin <= (ini or 0): return 0
+    base = f"ver_{v['id']}_{cl['id']}_{otra}.mp4"
+    out = corte_manual(str(src), ini or 0, fin, base, idioma, traducir_a=otra)
+    try: dicho = " ".join(l for l in open(base + ".srt", encoding="utf-8").read().splitlines() if l and not l[0].isdigit() and "-->" not in l)[:800]
+    except OSError: dicho = ""
+    gancho = generar_gancho(cl.get("title") or "", "What is said in the clip: " + dicho, otra)
+    out2 = poner_gancho(out, gancho, base + ".gancho.mp4")
+    ruta = subir(out2, f"v{v['id']}/{cl['id']}-{otra}.mp4")
+    sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
+       json={"video_id": v["id"], "klap_project_id": f"autoclip:v{v['id']}:{cl['id']}:{otra}", "titulo": cl.get("title"),
+             "viralidad": cl.get("score_100"), "mp4_url": ruta, "estado": "LISTO", "idioma": otra, "original_id": original["id"],
+             "vista_url": firmar(ruta), "motivo": f"versión {otra} (subtítulos traducidos) de #{original['id']}"[:300],
+             "gancho": gancho if out2 != out else None})
+    return 1
+
 def main():
     if ajuste("stop") == "true": print("STOP activo"); return
     if ajuste("prueba_pendiente") == "true":
@@ -291,7 +340,7 @@ def main():
     if ajuste("motor_clips", "autoclip") != "autoclip": print("Motor configurado: Klap (clipper.py)."); return
     hoy = time.strftime("%Y-%m-%d"); maxv = int(ajuste("max_videos_dia", "3")); nexp = int(ajuste("max_exports_por_video", "2"))
     hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&select=id"))
-    for v in sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=2&select=*,creadores(activo,permiso_caduca,idioma)"):
+    for v in sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=2&select=*,creadores(activo,permiso_caduca,idioma,version_idioma)"):
         c = v.get("creadores") or {}
         if not c.get("activo") or (c.get("permiso_caduca") and c["permiso_caduca"] < hoy):
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "DESCARTADO", "motivo": "permiso inactivo o caducado"}); continue
@@ -310,16 +359,22 @@ def main():
                 gancho = generar_gancho(v.get("titulo") or "", "What is said in the clip: " + dicho, idioma)
                 out2 = poner_gancho(out, gancho, f"directo_{v['id']}.gancho.mp4")
                 clips = [{"id": "directo", "title": v.get("titulo") or "Clip", "score_100": 70, "reason": "material corto publicado entero",
+                          "start_time": 0, "end_time": duracion(src),
                           "storage": subir(out2, f"v{v['id']}/directo.mp4"), "gancho": gancho if out2 != out else None}]
             else:
                 _, clips = procesar(src, f"v{v['id']}", nexp, idioma)
+            otra = (c.get("version_idioma") or "").strip().lower()
+            versiones = 0
             for cl in clips:
-                sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates"},
+                fila = sb("POST", "clips?on_conflict=klap_project_id", headers={"Prefer": "resolution=ignore-duplicates,return=representation"},
                    json={"video_id": v["id"], "klap_project_id": f"autoclip:v{v['id']}:{cl['id']}", "titulo": cl.get("title"),
-                         "viralidad": cl.get("score_100"), "mp4_url": cl["storage"], "estado": "LISTO",
+                         "viralidad": cl.get("score_100"), "mp4_url": cl["storage"], "estado": "LISTO", "idioma": idioma,
                          "vista_url": firmar(cl["storage"]), "motivo": f"{cl.get('start_time')}–{cl.get('end_time')} · {cl.get('reason', '')}"[:300],
                          "gancho": cl.get("gancho")})
-            sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": f"{len(clips)} clips"}); hechos += 1
+                if otra and otra != idioma and fila and cl.get("end_time") is not None:
+                    try: versiones += version_traducida(v, src, cl, fila[0], idioma, otra)
+                    except Exception as e: poner("version_error", f"v{v['id']}:{cl['id']}: {str(e)[:300]}")
+            sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": f"{len(clips)} clips" + (f" + {versiones} en {otra}" if versiones else "")}); hechos += 1
         except Exception as e:
             fatal = str(e).startswith(("NECESITA_ARCHIVO", "NECESITA_NAVEGADOR", "BLOQUEO_PLATAFORMA")) or (v.get("intentos") or 0) >= 2
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if fatal else "APROBADO", "motivo": str(e)[:300]})

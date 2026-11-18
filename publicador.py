@@ -106,16 +106,22 @@ def main():
                 t0 = _dt2.datetime.fromisoformat(ultima[0]["publicado_at"].replace("Z", "+00:00"))
                 if (_dt2.datetime.now(_dt2.timezone.utc) - t0).total_seconds() < hueco * 60: print(f"{perfil}/{red}: última publicación hace menos de {hueco} min."); continue
             en_pasada = 0
-            for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,redes_aceptadas,idioma))"):
+            for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma))"):
                 if hechas >= tope or en_pasada >= por_pasada: break
                 cr = ((c.get("videos") or {}).get("creadores") or {})
                 if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
-                destino = por_idioma.get(cr.get("idioma") or "es") or por_idioma.get("es") or perfil
+                lang = c.get("idioma") or cr.get("idioma") or "es"  # el idioma del clip manda (versiones traducidas)
+                if c.get("original_id") and lang not in por_idioma: continue  # versión traducida sin cuenta de ese idioma
+                destino = por_idioma.get(lang) or por_idioma.get("es") or perfil
                 if destino != perfil: continue  # cada clip solo en las cuentas de su idioma
                 if cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
                 if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
                 titulo = (c.get("titulo") or "Clip").strip()
-                texto = (cr.get("plantilla_caption") or "{titulo}").replace("{titulo}", titulo)
+                plantilla = cr.get("plantilla_caption") or "{titulo}"
+                if c.get("original_id"):  # versión traducida: título = gancho en su idioma, texto de campaña de la versión si existe
+                    titulo = (c.get("gancho") or titulo).strip().capitalize()
+                    plantilla = cr.get("plantilla_caption_version") or plantilla
+                texto = plantilla.replace("{titulo}", titulo)
                 if red == "youtube":  # título corto + descripción con el texto completo de la campaña
                     code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto)
                 else:
