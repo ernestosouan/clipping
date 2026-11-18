@@ -8,6 +8,6 @@ aj = {r["clave"]: r["valor"] for r in g("ajustes?select=clave,valor")}
 pend = aj.get("prueba_pendiente") == "true" or ":" in (aj.get("prueba_version") or "") or aj.get("cortes_pendientes", "[]") not in ("", "[]") or (aj.get("motor_clips", "autoclip") == "autoclip" and g("videos?estado=eq.APROBADO&select=id&limit=1"))
 import time
 hoy = time.strftime("%Y-%m-%d")
-imprescindible = bool(g(f"videos?estado=eq.APROBADO&select=id,creadores!inner(prioritaria_hasta)&creadores.prioritaria_hasta=gte.{hoy}&limit=1"))
+_r = g(f"videos?estado=eq.APROBADO&select=id,creadores!inner(prioritaria_hasta)&creadores.prioritaria_hasta=gte.{hoy}&limit=1"); imprescindible = isinstance(_r, list) and bool(_r)
 lleno = aj.get("cupo_lleno") == hoy and aj.get("cortes_pendientes", "[]") in ("", "[]") and not imprescindible and ":" not in (aj.get("prueba_version") or "")
 print("autoclip=" + ("si" if pend and aj.get("stop") != "true" and not lleno else "no"))
