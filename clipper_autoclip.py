@@ -221,7 +221,11 @@ def descargar(url, destino, inicio=None, fin=None):
         with requests.get(url, stream=True, timeout=600, allow_redirects=True) as r:
             r.raise_for_status()
             tipo = r.headers.get("content-type", "")
-            if "text/html" in tipo:
+            if "text/html" in tipo:  # una página web: quizá es un reproductor que yt-dlp sabe leer (Vimeo, Dailymotion, Streamable…)
+                try:
+                    bajar_enlace(url, destino); return False
+                except RuntimeError as e:
+                    if str(e).startswith("BLOQUEO_PLATAFORMA"): raise
                 raise RuntimeError("NECESITA_NAVEGADOR: el enlace abre una página web (Frame.io, MediaSilo, WeTransfer, Box, Mega…); Radar debe descargarlo en Chrome a la carpeta de Drive")
             nombre = re.search(r'filename="?([^";]+)', r.headers.get("content-disposition", ""))
             bajado = tmp / (nombre.group(1) if nombre else "material" + (".zip" if "zip" in tipo else ".mp4"))
