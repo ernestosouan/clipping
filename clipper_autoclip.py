@@ -139,6 +139,7 @@ def procesar(video_path, etiqueta, max_clips, idioma="en", foco=None):
     # Nº de clips VARIABLE según la viralidad: siempre los clips_min mejores; además todos los que pasen
     # umbral_viral (0-100), hasta clips_max. Vídeo flojo → 1-2 clips; vídeo con muchos momentos buenos → hasta 5.
     p100 = lambda c: c.get("score_100") if c.get("score_100") is not None else round(100 * float(c.get("score") or 0))
+    bruto = [(p100(c), (c.get("title") or "")[:70]) for c in todos[:8]]; rechazados = []
     if foco:  # solo momentos que cumplan el foco de la campaña (p. ej. «solo GTA 6»), salvo algo MUY viral
         fuera = float(ajuste("umbral_fuera_foco", "90")); ok = []
         for c in todos[:12]:
@@ -150,11 +151,15 @@ Why it was picked: {c.get('reason')}
 What is said: {dicho}
 Does this clip clearly meet the campaign focus (e.g. it shows/talks about the game the campaign requires)? Answer only YES or NO.""", max_tokens=5)
             if not r or r.strip().upper().startswith("Y"): ok.append(c)  # si el modelo no responde, no se descarta
+            else: rechazados.append((c.get("title") or "")[:70])
         todos = ok
     cmin, cmax = int(ajuste("clips_min_por_video", "1")), int(ajuste("clips_max_por_video", "5"))
     umbral = float(ajuste("umbral_viral", "75"))
     clips = todos[:cmin] + [c for c in todos[cmin:cmax] if p100(c) >= umbral]
-    poner("clips_ultimo_video", json.dumps({"etiqueta": etiqueta, "candidatos": len(todos), "hechos": len(clips),
+    poner("clips_ultimo_video", json.dumps({"etiqueta": etiqueta, "autoclip": bruto, "fuera_de_foco": rechazados, "error_autoclip": str(res.get("error") or "")[:200], "claves": list(res.keys())[:10],
+          "audio": subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name", "-of", "csv=p=0", str(video_path)], capture_output=True, text=True).stdout.strip()[:40],
+          "segundos": round(duracion(video_path)),
+          "candidatos": len(todos), "hechos": len(clips),
           "puntuaciones": [p100(c) for c in todos[:10]], "umbral": umbral}))
     if not clips: return res, []
     ex = autoclip("export", res["project_id"], "--preset", "shorts", "--no-title", *sum([["--clip", str(c["id"])] for c in clips], []), "--json")
