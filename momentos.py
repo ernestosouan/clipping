@@ -14,6 +14,7 @@ DIAG = {}
 
 def _ventanas(picos, n, antes=45, despues=75, total=None):
     sal = []
+    if total and total > 7200: picos = [p for p in picos if p[0] > 600]  # en directos largos, fuera la intro
     for t, peso, fuente in sorted(picos, key=lambda x: -x[1]):
         ini, fin = max(0, t - antes), t + despues
         if total: fin = min(fin, total)
