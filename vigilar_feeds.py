@@ -43,7 +43,7 @@ if url_prueba.startswith("http"):
     try:
         import momentos
         t0 = time.time(); res = momentos.buscar(url_prueba, 5)
-        salida = {"ok": True, "segundos": round(time.time() - t0), "ventanas": res}
+        salida = {"ok": True, "segundos": round(time.time() - t0), "ventanas": res, "diag": momentos.DIAG}
     except Exception as e:
         salida = {"ok": False, "error": str(e)[:500]}
     for clave, valor in (("prueba_momentos_resultado", json.dumps(salida)[:3000]), ("prueba_momentos", "")):

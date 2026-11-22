@@ -9,6 +9,7 @@ Devuelve [{"inicio": s, "fin": s, "fuente": ..., "peso": ...}] ordenados por pes
 Uso: python momentos.py <url> [n]   → imprime JSON.
 """
 import json, os, re, subprocess, sys, statistics, pathlib
+DIAG = {}
 
 
 def _ventanas(picos, n, antes=45, despues=75, total=None):
@@ -66,9 +67,10 @@ def twitch_clips_helix(video_id):
 def audio_picos(url, ventana=30, max_horas=12):
     """Baja solo el audio y busca los tramos con más volumen respecto a la mediana (euforia, gritos, risas)."""
     a = pathlib.Path("momentos_audio.m4a")
-    subprocess.run(["yt-dlp", "--no-playlist", "-f", "bestaudio/audio_only/worst", "--js-runtimes", "node",
+    r = subprocess.run(["yt-dlp", "--no-playlist", "-f", "bestaudio/audio_only/worst", "--js-runtimes", "node",
                     "--download-sections", f"*0-{max_horas * 3600}", "-o", str(a), "--force-overwrites", url],
                    capture_output=True, text=True, timeout=2400)
+    DIAG["audio_dl"] = (r.stderr or r.stdout or "")[-500:]
     if not a.exists() or a.stat().st_size == 0: return [], None
     sr = 8000
     r = subprocess.run(["ffmpeg", "-nostats", "-i", str(a), "-af",
