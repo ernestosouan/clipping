@@ -42,10 +42,12 @@ def youtube_heatmap(url):
 def twitch_clips_helix(video_id):
     """API oficial de Twitch (requiere una app propia registrada por Ernesto). Sin credenciales, no hace nada."""
     cid, sec = os.environ.get("TWITCH_CLIENT_ID"), os.environ.get("TWITCH_CLIENT_SECRET")
+    DIAG["twitch_credenciales"] = bool(cid and sec)
     if not (cid and sec): return [], None
     import requests
     tok = requests.post("https://id.twitch.tv/oauth2/token", data={"client_id": cid, "client_secret": sec,
                         "grant_type": "client_credentials"}, timeout=30).json().get("access_token")
+    DIAG["twitch_token"] = bool(tok)
     if not tok: return [], None
     h = {"Client-ID": cid, "Authorization": f"Bearer {tok}"}
     v = (requests.get("https://api.twitch.tv/helix/videos", params={"id": video_id}, headers=h, timeout=30).json().get("data") or [{}])[0]
@@ -62,6 +64,7 @@ def twitch_clips_helix(video_id):
                 picos.append((c["vod_offset"] + (c.get("duration") or 30) / 2, c.get("view_count") or 1, "twitch_clips"))
         cursor = (j.get("pagination") or {}).get("cursor")
         if not cursor: break
+    DIAG["twitch_clips"] = len(picos)
     return picos, total
 
 
