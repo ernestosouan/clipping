@@ -145,12 +145,13 @@ def procesar(video_path, etiqueta, max_clips, idioma="en", foco=None):
         for c in todos[:12]:
             if p100(c) >= fuera: ok.append(c); continue
             dicho = str(c.get("transcript") or c.get("text") or c.get("transcription") or "")[:700]
-            r = llm(f"""Campaign rules for clips: {foco[:600]}
+            r = llm(f"""The source video is a stream/video that the campaign allows clipping. Campaign rules: {foco[:600]}
 Candidate clip title: {c.get('title')}
 Why it was picked: {c.get('reason')}
 What is said: {dicho}
-Does this clip clearly meet the campaign focus (e.g. it shows/talks about the game the campaign requires)? Answer only YES or NO.""", max_tokens=5)
-            if not r or r.strip().upper().startswith("Y"): ok.append(c)  # si el modelo no responde, no se descarta
+Gameplay moments, in-game events, missions, chases, in-game news, funny reactions WHILE playing all count as on-topic.
+Is this clip CLEARLY OFF-TOPIC (e.g. pure off-game talk, a stream intro/outro or goodbye, sponsor read, unrelated IRL segment)? Answer only YES or NO.""", max_tokens=5)
+            if not r or not r.strip().upper().startswith("Y"): ok.append(c)  # solo se descarta lo claramente fuera de tema
             else: rechazados.append((c.get("title") or "")[:70])
         todos = ok
     cmin, cmax = int(ajuste("clips_min_por_video", "1")), int(ajuste("clips_max_por_video", "5"))
