@@ -41,7 +41,9 @@ for cr in sb("GET", "creadores?activo=eq.true&feed_url=not.is.null&select=id,nom
 url_prueba = aj.get("prueba_momentos") or ""
 if url_prueba.startswith("http"):
     try:
-        import momentos
+        import momentos, shutil
+        if not shutil.which("ffmpeg"):
+            subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg", shell=True, capture_output=True, timeout=600)
         t0 = time.time(); res = momentos.buscar(url_prueba, 5)
         salida = {"ok": True, "segundos": round(time.time() - t0), "ventanas": res, "diag": momentos.DIAG}
     except Exception as e:
