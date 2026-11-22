@@ -36,3 +36,15 @@ for cr in sb("GET", "creadores?activo=eq.true&feed_url=not.is.null&select=id,nom
                    json={"creador_id": cr["id"], "plataforma": plataforma, "source_id": vid, "url": url, "titulo": titulo[:300],
                          "estado": "APROBADO", "motivo": "directo nuevo del canal de la campaña (vigilar_feeds)"})
         if nuevo: print(f"{cr['nombre']}: en cola {url} · {titulo[:80]}")
+
+# Prueba de la búsqueda de momentos virales (ajustes.prueba_momentos = url): guarda el resultado sin descargar nada.
+url_prueba = aj.get("prueba_momentos") or ""
+if url_prueba.startswith("http"):
+    try:
+        import momentos
+        t0 = time.time(); res = momentos.buscar(url_prueba, 5)
+        salida = {"ok": True, "segundos": round(time.time() - t0), "ventanas": res}
+    except Exception as e:
+        salida = {"ok": False, "error": str(e)[:500]}
+    for clave, valor in (("prueba_momentos_resultado", json.dumps(salida)[:3000]), ("prueba_momentos", "")):
+        sb("POST", "ajustes?on_conflict=clave", headers={"Prefer": "resolution=merge-duplicates"}, json={"clave": clave, "valor": valor})

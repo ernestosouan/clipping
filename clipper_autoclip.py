@@ -424,7 +424,38 @@ def main():
             # minutos_por_tramo, uno por ejecución, siempre el tramo MÁS RECIENTE aún no hecho (lo fresco es lo que más rinde
             # en las campañas y, en un directo en curso, lo que acaba de pasar), hasta max_tramos_por_video.
             tramo_txt, quedan, desde = "", False, None
-            if re.search(PLATAFORMAS, v["url"]):
+            ya_tramo = None
+            # 1º: MOMENTOS VIRALES sin descargar (lo más visto de YouTube, recortes y chat de Twitch): solo se bajan ~2 min
+            # alrededor de cada pico y se juntan en un vídeo corto para AutoClip.
+            if re.search(PLATAFORMAS, v["url"]) and not v.get("inicio_s") and ajuste("usar_momentos", "true") == "true":
+                try:
+                    import momentos
+                    hecho = float(v.get("progreso_s") or 0)
+                    vent = [w for w in momentos.buscar(v["url"], int(ajuste("momentos_por_video", "5"))) if w["inicio"] >= hecho]
+                except Exception as e:
+                    vent = []; poner("momentos_error", f"v{v['id']}: {str(e)[:300]}")
+                if vent:
+                    trozos = []
+                    for i, w in enumerate(sorted(vent, key=lambda w: w["inicio"])):
+                        t = pathlib.Path(f"m_{v['id']}_{i}.mp4")
+                        try:
+                            descargar(v["url"], t, w["inicio"], w["fin"])
+                            if t.exists() and t.stat().st_size > 0: trozos.append(t)
+                        except Exception as e:
+                            if "BLOQUEO_PLATAFORMA" in str(e): raise
+                    if trozos:
+                        lista = pathlib.Path(f"m_{v['id']}.txt"); lista.write_text("".join(f"file '{t.resolve()}'\n" for t in trozos))
+                        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c:v", "libx264",
+                                        "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", str(src)], check=True, timeout=1800)
+                        ya_tramo = True
+                        desde = float(max(w["fin"] for w in vent))
+                        fuentes = ",".join(sorted({w["fuente"] for w in vent}))
+                        tramo_txt = f"[t] {len(trozos)} momentos virales ({fuentes})"
+                        n_prev = len(re.findall(r"\[t\]", v.get("motivo") or "")) if v.get("progreso_s") else 0
+                        joven = (time.time() - time.mktime(time.strptime(v["creado"][:19], "%Y-%m-%dT%H:%M:%S"))) < 12 * 3600
+                        quedan = joven and n_prev + 1 < int(ajuste("max_tramos_por_video", "6"))
+                        v = {**v, "fin_s": desde}
+            if ya_tramo is None and re.search(PLATAFORMAS, v["url"]):
                 tmax = float(ajuste("minutos_por_tramo", "30")) * 60
                 ini0 = float(v.get("inicio_s") or 0)
                 total = float(v["fin_s"]) if v.get("fin_s") else duracion_remota(v["url"])
@@ -443,7 +474,7 @@ def main():
                 elif total is None and not v.get("fin_s"):
                     desde = ini0; hasta = ini0 + tmax; v = {**v, "inicio_s": desde, "fin_s": hasta}
                     tramo_txt = f"[t] tramo {int(desde // 60)}-{int(hasta // 60)} min"; quedan = False
-            ya_tramo = descargar(v["url"], src, v.get("inicio_s"), v.get("fin_s"))
+            if ya_tramo is None: ya_tramo = descargar(v["url"], src, v.get("inicio_s"), v.get("fin_s"))
             if (v.get("inicio_s") or v.get("fin_s")) and not ya_tramo:
                 src = recortar(src, v.get("inicio_s"), v.get("fin_s"), f"src_{v['id']}_tramo.mp4")
             idioma = c.get("idioma") or "en"
