@@ -1,8 +1,8 @@
 name: gta-publicar
-# Publica cada hora (10:25–23:25 en Madrid) los clips LISTO. Gratis: sin Claude. El ENVIADOR pasa a los :41
+# Publica cada hora (7:25–23:25 en Madrid) los clips LISTO. Gratis: sin Claude. El ENVIADOR pasa a los :41
 # y envía los enlaces a la campaña dentro del plazo de 30 min.
 on:
-  schedule: [{cron: "25 9-22 * * *"}]
+  schedule: [{cron: "25 6-22 * * *"}]
   workflow_dispatch:
 permissions: {contents: read}
 concurrency: {group: gta-publicar, cancel-in-progress: false}
