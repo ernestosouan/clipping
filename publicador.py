@@ -110,7 +110,10 @@ def main():
                 hace_min = (_dt2.datetime.now(_dt2.timezone.utc) - t0).total_seconds() / 60
                 if hace_min < min(hueco, hueco_imp): print(f"{perfil}/{red}: última publicación hace menos de {min(hueco, hueco_imp)} min."); continue
             en_pasada = 0
-            for c in sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=50&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta))"):
+            candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=100&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad))")
+            # Reparto del cupo: primero las campañas de más prioridad (las que pagan por CPM), luego el contenido de relleno
+            candidatos.sort(key=lambda c: (-(((c.get("videos") or {}).get("creadores") or {}).get("prioridad") or 5), -float(c.get("viralidad") or 0)))
+            for c in candidatos:
                 if en_pasada >= por_pasada: break
                 cr = ((c.get("videos") or {}).get("creadores") or {})
                 if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
