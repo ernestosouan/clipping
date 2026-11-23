@@ -110,6 +110,13 @@ def main():
                 hace_min = (_dt2.datetime.now(_dt2.timezone.utc) - t0).total_seconds() / 60
                 if hace_min < min(hueco, hueco_imp): print(f"{perfil}/{red}: última publicación hace menos de {min(hueco, hueco_imp)} min."); continue
             en_pasada = 0
+            # RESCATE: si a partir de hora_rescate esta cuenta aún no ha publicado nada hoy en esta red, vale cualquier clip
+            # listo (aunque sea de otro idioma o de una campaña que no pague esta red): mínimo 1 publicación al día por red.
+            try:
+                from zoneinfo import ZoneInfo as _ZI
+                h_local = _dt2.datetime.now(_ZI(ajuste("zona_horaria", "Europe/Madrid"))).hour
+            except Exception: h_local = 0
+            rescate = hechas == 0 and h_local >= int(ajuste("hora_rescate", "21"))
             candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=100&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad))")
             # Reparto del cupo: primero las campañas de más prioridad (las que pagan por CPM), luego el contenido de relleno
             candidatos.sort(key=lambda c: (-(((c.get("videos") or {}).get("creadores") or {}).get("prioridad") or 5), -float(c.get("viralidad") or 0)))
@@ -123,9 +130,9 @@ def main():
                 lang = c.get("idioma") or cr.get("idioma") or "es"  # el idioma del clip manda (versiones traducidas)
                 if c.get("original_id") and lang not in por_idioma: continue  # versión traducida sin cuenta de ese idioma
                 destino = por_idioma.get(lang) or por_idioma.get("es") or perfil
-                if destino != perfil: continue  # cada clip solo en las cuentas de su idioma
-                if cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
-                if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&select=id"): continue
+                if destino != perfil and not rescate: continue  # cada clip solo en las cuentas de su idioma
+                if not rescate and cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
+                if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}" + (f"&cuenta=eq.{perfil}" if rescate else "") + "&select=id"): continue
                 titulo = (c.get("titulo") or "Clip").strip()
                 plantilla = cr.get("plantilla_caption") or "{titulo}"
                 if c.get("original_id"):  # versión traducida: título = gancho en su idioma, texto de campaña de la versión si existe
