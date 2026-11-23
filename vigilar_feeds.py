@@ -37,6 +37,24 @@ for cr in sb("GET", "creadores?activo=eq.true&feed_url=not.is.null&select=id,nom
                          "estado": "APROBADO", "motivo": "directo nuevo del canal de la campaña (vigilar_feeds)"})
         if nuevo: print(f"{cr['nombre']}: en cola {url} · {titulo[:80]}")
 
+# Vídeos que el puente del PC deja en la carpeta compartida de Drive («GTA Factory – fuentes»): «c<creador_id>-….mp4» → cola.
+carpeta = aj.get("drive_fuentes_id") or "1aAJV4bBCgQO3Sr688xhwaMkUISyzSIsX"
+try:
+    import gdown
+    archivos = gdown.download_folder(id=carpeta, skip_download=True, quiet=True) or []
+except Exception as e:
+    print("drive:", str(e)[:200]); archivos = []
+activos = {c["id"]: c for c in sb("GET", "creadores?activo=eq.true&select=id,nombre")}
+for a in archivos:
+    nombre = os.path.basename(getattr(a, "path", "") or "")
+    m = re.match(r"c(\d+)-", nombre)
+    if not m or not nombre.lower().endswith(".mp4") or int(m[1]) not in activos: continue
+    nuevo = sb("POST", "videos?on_conflict=plataforma,source_id", headers={"Prefer": "resolution=ignore-duplicates,return=representation"},
+               json={"creador_id": int(m[1]), "plataforma": "drive", "source_id": a.id,
+                     "url": f"https://drive.google.com/file/d/{a.id}/view", "titulo": nombre[:300],
+                     "estado": "APROBADO", "motivo": "tramo viral bajado por el puente (Drive)"})
+    if nuevo: print(f"{activos[int(m[1])]['nombre']}: en cola desde Drive {nombre}")
+
 # Prueba de la búsqueda de momentos virales (ajustes.prueba_momentos = url): guarda el resultado sin descargar nada.
 url_prueba = aj.get("prueba_momentos") or ""
 if url_prueba.startswith("http"):
