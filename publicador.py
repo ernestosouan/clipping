@@ -142,7 +142,8 @@ def main():
                 if red == "youtube":  # título corto + descripción con el texto completo de la campaña
                     code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto)
                 else:
-                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv, marca=marca)
+                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv,
+                                      marca=marca and int(cr.get("prioridad") or 5) >= 3)  # relleno sin pago (prioridad < 3): sin «Paid partnership», que hace a TikTok silenciar la música
                 ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
                 sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
                    json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
