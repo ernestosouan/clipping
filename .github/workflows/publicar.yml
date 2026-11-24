@@ -2,7 +2,7 @@ name: gta-publicar
 # Publica cada hora (7:25–23:25 en Madrid) los clips LISTO. Gratis: sin Claude. El ENVIADOR pasa a los :41
 # y envía los enlaces a la campaña dentro del plazo de 30 min.
 on:
-  schedule: [{cron: "25 6-22 * * *"}]
+  schedule: [{cron: "25,55 6-22 * * *"}]   # 2 por hora: si GitHub se salta una (pasó el 24/11 por la mañana) la otra la cubre; el hueco de 90 min evita publicar de más
   workflow_dispatch:
 permissions: {contents: read}
 concurrency: {group: gta-publicar, cancel-in-progress: false}
