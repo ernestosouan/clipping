@@ -116,6 +116,9 @@ Answer with only the hook text.""")
 
 def poner_gancho(src, texto, salida):
     """Texto gancho arriba del vídeo (como los clips que más ven). Si algo falla, devuelve el vídeo sin tocar."""
+    # La fuente no tiene emojis ni símbolos raros (salían como cuadrados): solo letras, números y puntuación normal
+    texto = re.sub(r"[^0-9A-Za-zÀ-ÿ¿¡!?.,:;'’()&%$€+\-/ ]", "", texto or "")
+    texto = re.sub(r"\s+", " ", texto).strip()
     if not texto: return src
     try:
         tf = salida + ".txt"
