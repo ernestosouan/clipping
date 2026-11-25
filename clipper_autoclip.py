@@ -133,6 +133,66 @@ def poner_gancho(src, texto, salida):
     except Exception as e:
         poner("gancho_error", str(e)[:300]); return src
 
+def guia_patrones(*categorias):
+    pats = [p for p in patrones() if not categorias or p["categoria"] in categorias]
+    return "\n".join(f"- {p['patron']}" + (f" (ej.: {p['ejemplo']})" if p.get("ejemplo") else "") for p in pats)
+
+_whisper = None
+def acortar(src, salida, titulo, motivo):
+    """Los Shorts virales duran 15-40 s y empiezan en lo más fuerte. AutoClip saca clips de 50-90 s: aquí se elige, con la
+    transcripción y el manual de patrones, el mejor tramo (gancho en el segundo 0, final con el remate) y se recorta."""
+    global _whisper
+    dmax, dmin = float(ajuste("duracion_max_s", "40")), float(ajuste("duracion_min_s", "15"))
+    total = duracion(src)
+    if total <= dmax + 3: return src, None
+    try:
+        if _whisper is None:
+            from faster_whisper import WhisperModel
+            _whisper = WhisperModel("base", device="cpu", compute_type="int8")
+        segs, _ = _whisper.transcribe(src, vad_filter=True)
+        lineas = [f"[{s.start:.1f}-{s.end:.1f}] {s.text.strip()}" for s in segs][:120]
+    except Exception as e:
+        poner("acortar_error", str(e)[:200]); lineas = []
+    ini, fin = 0.0, dmax
+    if lineas:
+        r = llm(f"""You cut viral YouTube Shorts / TikToks. From this clip ({total:.0f} s) pick ONE continuous segment of {dmin:.0f}-{dmax:.0f} seconds.
+It must START exactly on the strongest moment (a shocking line, action, reaction or question: no build-up, no intro) and END right after the payoff/punchline.
+Viral patterns to follow:
+{guia_patrones('momento', 'duracion') or '- Start in the action. 15-40 s. Loopable ending.'}
+Clip title: {titulo}
+Why it is interesting: {motivo}
+Transcript with seconds:
+{chr(10).join(lineas)[:5000]}
+Answer ONLY: start_seconds,end_seconds""", max_tokens=20)
+        m = re.search(r"([\d.]+)\s*,\s*([\d.]+)", r or "")
+        if m: ini, fin = float(m[1]), float(m[2])
+    ini = max(0.0, min(ini, total - dmin)); fin = min(total, max(fin, ini + dmin))
+    if fin - ini > dmax + 2: fin = ini + dmax
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{ini:.2f}", "-i", src, "-t", f"{fin - ini:.2f}",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                        "-movflags", "+faststart", salida], check=True, timeout=600)
+        return salida, (ini, fin)
+    except Exception as e:
+        poner("acortar_error", str(e)[:200]); return src, None
+
+def generar_titulo(titulo, contexto, gancho, idioma="en"):
+    """Título viral (YouTube Shorts / texto del post): curiosidad + tema reconocible, sin mentir."""
+    if ajuste("titulo_viral", "true") != "true": return titulo
+    t = llm(f"""Write ONE title for a short vertical clip (YouTube Shorts title and first line of the TikTok/Instagram caption).
+Language: {'Spanish' if idioma == 'es' else 'English'}. 40-70 characters. No hashtags, no emojis, no quotes.
+Make people need to watch: curiosity gap, stakes, surprise or a bold claim the clip proves. Put the recognisable topic/name early (e.g. GTA 6, the streamer).
+It must be true to the clip: no invented facts. Do not repeat the on-screen hook word for word.
+Viral title patterns that work now:
+{guia_patrones('titulo', 'caption') or '- Curiosity + concrete subject. Short. Present tense.'}
+Original title: {titulo}
+What happens: {contexto}
+On-screen hook: {gancho}
+Answer with only the title.""", max_tokens=40)
+    t = re.sub(r'["“”#*]', "", t or "").strip().split("\n")[0].strip()
+    t = re.sub(r"[^0-9A-Za-zÀ-ÿ¿¡!?.,:;'’()&%$€+\-/ ]", "", t).strip()
+    return t[:90] if len(t) >= 15 else titulo
+
 def procesar(video_path, etiqueta, max_clips, idioma="en", foco=None):
     base, modelo = elegir_modelo()
     prov = ["--provider", "openai", "--base-url", base, "--model", modelo]  # (no llamarlo llm: tapa la función llm)
@@ -174,6 +234,9 @@ Is this clip CLEARLY OFF-TOPIC (e.g. pure off-game talk, a stream intro/outro or
         p = rutas.get(str(c["id"])) or c.get("file")
         try:
             if p and os.path.exists(p):
+                p, tramo = acortar(p, f"{p}.corto.mp4", c.get("title") or "", c.get("reason") or "")
+                if tramo and segundos(c.get("start_time")) is not None:  # la versión traducida usa el mismo tramo corto
+                    t0 = segundos(c.get("start_time")); c = {**c, "start_time": round(t0 + tramo[0], 2), "end_time": round(t0 + tramo[1], 2)}
                 ligero = f"{p}.web.mp4"  # el plan gratuito de Supabase admite hasta 50 MB por archivo
                 # Siempre vertical 9:16: si llega horizontal, fondo desenfocado + vídeo centrado (YouTube solo lo trata como Short así)
                 wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
@@ -187,6 +250,7 @@ Is this clip CLEARLY OFF-TOPIC (e.g. pure off-game talk, a stream intro/outro or
                                 "-movflags", "+faststart", ligero], check=True, timeout=1200)
                 gancho = generar_gancho(c.get("title") or "", c.get("reason") or "", idioma)
                 final = poner_gancho(ligero, gancho, f"{p}.gancho.mp4")
+                c = {**c, "title_original": c.get("title"), "title": generar_titulo(c.get("title") or "", c.get("reason") or "", gancho, idioma)}
                 salida.append({**c, "gancho": gancho if final != ligero else None, "storage": subir(final, f"{etiqueta}/{c['id']}.mp4")})
         except Exception as e:  # un clip que falla no tumba a los demás
             poner("clip_error", f"{etiqueta}:{c.get('id')}: {str(e)[:300]}")
