@@ -189,7 +189,31 @@ def limpiar_almacen():
             sb("PATCH", f"clips?id=eq.{c['id']}", json={"mp4_url": None, "vista_url": None, "estado": "PUBLICADO" if c["estado"] == "LISTO" else c["estado"],
                                                        "motivo": ((c.get("motivo") or "") + f" · archivo borrado a los {dias} días")[:300]})
         if viejos: print(f"Almacén: borrados {len(viejos)} clips de más de {dias} días")
+        # Campañas cerradas (creador inactivo): sus archivos ya no sirven → se borran para liberar espacio
+        muertos = [c for c in sb("GET", "clips?mp4_url=not.is.null&select=id,mp4_url,estado,motivo,videos(creadores(activo))&limit=200")
+                   if ((c.get("videos") or {}).get("creadores") or {}).get("activo") is False]
+        for c in muertos:
+            bucket, _, obj = c["mp4_url"].partition("/")
+            requests.delete(f"{SB}/storage/v1/object/{bucket}", headers={**_auth(KEY), "Content-Type": "application/json"},
+                            json={"prefixes": [obj]}, timeout=60)
+            sb("PATCH", f"clips?id=eq.{c['id']}", json={"mp4_url": None, "vista_url": None,
+                                                       "estado": "BLOQUEADO" if c["estado"] in ("LISTO", "GENERADO", "EXPORTADO") else c["estado"],
+                                                       "motivo": ((c.get("motivo") or "") + " · campaña cerrada: archivo borrado")[:300]})
+        if muertos: print(f"Almacén: borrados {len(muertos)} clips de campañas cerradas")
     except Exception as e: print("limpiar_almacen:", e)
 
+def marcar_publicados():
+    """Un clip que ya salió en todas las redes que paga su campaña pasa a PUBLICADO: así «LISTO» = de verdad pendiente
+    (Radar y el Vigía cuentan los LISTO para saber si hace falta buscar más campañas)."""
+    try:
+        redes = {r.strip() for r in (ajuste("redes", "youtube") or "").split(",") if r.strip()}
+        for c in sb("GET", "clips?estado=eq.LISTO&select=id,videos(creadores(redes_aceptadas))&limit=200"):
+            ra = ((c.get("videos") or {}).get("creadores") or {}).get("redes_aceptadas") or ""
+            objetivo = ({x.strip() for x in ra.split(",")} & redes) if ra else redes
+            hechas = {p["plataforma"] for p in sb("GET", f"publicaciones?clip_id=eq.{c['id']}&estado=not.in.(ERROR,OMITIDO)&select=plataforma")}
+            if objetivo and objetivo <= hechas:
+                sb("PATCH", f"clips?id=eq.{c['id']}", json={"estado": "PUBLICADO"})
+    except Exception as e: print("marcar_publicados:", e)
+
 if __name__ == "__main__":
-    main(); revisar_cupo(); limpiar_almacen()
+    main(); marcar_publicados(); revisar_cupo(); limpiar_almacen()
