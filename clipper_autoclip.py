@@ -140,19 +140,35 @@ Answer with only the hook text.""")
     t = re.sub(r'["“”#*]', "", t).strip().split("\n")[0].strip()
     return t[:60]
 
+def fuente_gancho():
+    """Tipografía de los ganchos virales (gruesa y condensada, estilo TikTok). La descarga el workflow; si falta, otra gruesa."""
+    import glob
+    for f in [os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuentes", "Anton-Regular.ttf"),
+              *sorted(glob.glob("/usr/share/fonts/**/Montserrat-Black.*", recursive=True)),
+              *sorted(glob.glob("/usr/share/fonts/**/Montserrat-ExtraBold.*", recursive=True)),
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
+        if os.path.exists(f): return f
+    return "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
 def poner_gancho(src, texto, salida):
-    """Texto gancho arriba del vídeo (como los clips que más ven). Si algo falla, devuelve el vídeo sin tocar."""
-    # La fuente no tiene emojis ni símbolos raros (salían como cuadrados): solo letras, números y puntuación normal
-    texto = re.sub(r"[^0-9A-Za-zÀ-ÿ¿¡!?.,:;'’()&%$€+\-/ ]", "", texto or "")
+    """Texto gancho arriba del vídeo (como los clips que más ven). Si algo falla, devuelve el vídeo sin tocar.
+    Cada línea va en su propio drawtext: el salto de línea dentro de un mismo texto salía dibujado como un cuadrado."""
+    texto = re.sub(r"[^0-9A-Za-zÀ-ÿ¿¡!?.,:;'’()&%$€+\-/ ]", "", texto or "")  # sin emojis ni símbolos raros
     texto = re.sub(r"\s+", " ", texto).strip()
     if not texto: return src
     try:
-        tf = salida + ".txt"
-        with open(tf, "w") as f: f.write(textwrap.fill(texto.upper(), 18))
+        fuente = fuente_gancho(); condensada = "Anton" in fuente
+        tam = int(ajuste("gancho_tamano", "88" if condensada else "64"))
+        lineas = textwrap.wrap(texto.upper(), 20 if condensada else 17)[:3]
         seg = int(ajuste("gancho_segundos", "0") or 0)  # 0 = todo el clip
-        vf = (f"drawtext=textfile={tf}:fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:fontsize=62:fontcolor=white"
-              f":borderw=6:bordercolor=black:line_spacing=12:x=(w-text_w)/2:y=h*0.11" + (f":enable='lt(t,{seg})'" if seg > 0 else ""))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+        filtros = []
+        for i, linea in enumerate(lineas):
+            tf = f"{salida}.{i}.txt"
+            with open(tf, "w", encoding="utf-8") as f: f.write(linea)  # sin salto de línea
+            filtros.append(f"drawtext=textfile={tf}:fontfile={fuente}:fontsize={tam}:fontcolor=white:borderw=7:bordercolor=black"
+                           f":shadowcolor=black@0.6:shadowx=3:shadowy=4:x=(w-text_w)/2:y=h*0.10+{i}*{int(tam * 1.18)}"
+                           + (f":enable='lt(t,{seg})'" if seg > 0 else ""))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", ",".join(filtros), "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
                         "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", salida],
                        check=True, timeout=1200)
         return salida

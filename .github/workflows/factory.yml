@@ -29,7 +29,8 @@ jobs:
       - name: Instalar AutoClip (versión fijada)
         if: steps.hay.outputs.autoclip == 'si'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat || sudo apt-get install -y -qq ffmpeg
+          mkdir -p fuentes && curl -sfL -o fuentes/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf || true
           git clone -q https://github.com/zhouxiaoka/autoclip /tmp/autoclip
           git -C /tmp/autoclip checkout -q cd8e6bed18d87a81273d48bcd165751708ac715c
           cd /tmp/autoclip
