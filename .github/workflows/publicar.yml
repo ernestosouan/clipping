@@ -1,15 +1,14 @@
 name: gta-publicar
-# Publica cada hora (7:25–23:25 en Madrid) los clips LISTO. Gratis: sin Claude. El ENVIADOR pasa a los :41
+# Publica UNA vez por hora a los :25 (lo lanza Supabase, pg_cron; 7:25–23:25 Madrid). Gratis: sin Claude. El ENVIADOR pasa a los :41
 # y envía los enlaces a la campaña dentro del plazo de 30 min.
 on:
-  schedule: [{cron: "25,55 6-22 * * *"}]   # 2 por hora: si GitHub se salta una (pasó el 24/11 por la mañana) la otra la cubre; el hueco de 90 min evita publicar de más
   workflow_dispatch:
 permissions: {contents: read}
 concurrency: {group: gta-publicar, cancel-in-progress: false}
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 22
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

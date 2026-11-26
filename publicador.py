@@ -93,6 +93,12 @@ def main():
         h_local = _dt.datetime.now(ZoneInfo(ajuste("zona_horaria", "Europe/Madrid"))).hour
         h_ini, h_fin = [int(x) for x in ajuste("horas_publicacion", "10-23").split("-")]
         if not (h_ini <= h_local <= h_fin): print(f"Fuera del horario de publicación ({h_ini}-{h_fin} h)."); return
+        # PLAZO DE 30 MIN: el ENVIADOR pasa a los :41. Solo se publica entre los :15 y los :32 de cada hora, para que todo lo
+        # publicado se envíe a la campaña como mucho ~25 min después. Una ejecución que llegue tarde (GitHub se retrasa) no publica.
+        m_ini, m_fin = [int(x) for x in ajuste("ventana_publicacion_min", "15-32").split("-")]
+        m_local = _dt.datetime.now(ZoneInfo(ajuste("zona_horaria", "Europe/Madrid"))).minute
+        if not (m_ini <= m_local <= m_fin) and os.environ.get("FORZAR_VENTANA") != "si":
+            print(f"Fuera de la ventana de publicación (:{m_ini:02}-:{m_fin:02}): el Enviador no llegaría a tiempo."); return
     except Exception as e: print("horario:", e)
     marca = ajuste("tiktok_contenido_marca", "true") == "true" and priv == "publico"  # TikTok no deja marcar como colaboración un vídeo privado
     import datetime as _dt2
