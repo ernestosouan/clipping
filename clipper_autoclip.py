@@ -35,7 +35,33 @@ def ajustar_peso(local, limite_mb=45):
                     "-movflags", "+faststart", salida], check=True, timeout=1500)
     return salida
 
+_detector = None
+PROHIBIDO = {"FEMALE_BREAST_EXPOSED", "FEMALE_GENITALIA_EXPOSED", "MALE_GENITALIA_EXPOSED", "BUTTOCKS_EXPOSED", "ANUS_EXPOSED"}
+def contenido_seguro(local):
+    """Instagram borró un clip por desnudos (escena de club de striptease de GTA): antes de subir cualquier clip se revisa
+    1 fotograma cada 2 s con un detector de desnudos (también vale para desnudos dentro del juego). Si hay algo, el clip no se sube."""
+    global _detector
+    if ajuste("filtro_desnudos", "true") != "true": return True
+    import tempfile, glob
+    try:
+        if _detector is None:
+            from nudenet import NudeDetector
+            _detector = NudeDetector()
+        umbral = float(ajuste("umbral_desnudos", "0.45"))
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(local), "-vf", "fps=1/2,scale=640:-2", f"{d}/f%04d.jpg"],
+                           check=True, timeout=600)
+            for img in sorted(glob.glob(f"{d}/*.jpg")):
+                for det in _detector.detect(img):
+                    if det.get("class") in PROHIBIDO and float(det.get("score") or 0) >= umbral:
+                        poner("clip_bloqueado_desnudos", f"{os.path.basename(str(local))}: {det.get('class')} {float(det.get('score')):.2f} en {os.path.basename(img)}")
+                        return False
+        return True
+    except Exception as e:  # si el detector falla, NO se sube (mejor perder un clip que una sanción de la red)
+        poner("filtro_desnudos_error", str(e)[:200]); return False
+
 def subir(local, remoto):
+    if not contenido_seguro(local): raise ValueError("BLOQUEADO_DESNUDOS: el detector encontró desnudos; clip descartado")
     local = ajustar_peso(local)
     with open(local, "rb") as f:
         r = requests.post(f"{SB}/storage/v1/object/clips/{remoto}", data=f, timeout=300,
@@ -217,6 +243,10 @@ Is this clip CLEARLY OFF-TOPIC (e.g. pure off-game talk, a stream intro/outro or
             if not r or not r.strip().upper().startswith("Y"): ok.append(c)  # solo se descarta lo claramente fuera de tema
             else: rechazados.append((c.get("title") or "")[:70])
         todos = ok
+    sensible = re.compile(r"strip ?club|stripper|lap ?dance|pole danc|naked|nude|nudity|topless|\bsex|porn|hooker|prostitut|onlyfans|desnud|stripteas", re.I)
+    antes = len(todos)
+    todos = [c for c in todos if not sensible.search(" ".join(str(c.get(k) or "") for k in ("title", "reason", "transcript", "text")))]
+    if len(todos) < antes: rechazados.append(f"{antes - len(todos)} por contenido sexual o desnudos")
     cmin, cmax = int(ajuste("clips_min_por_video", "1")), int(ajuste("clips_max_por_video", "5"))
     umbral = float(ajuste("umbral_viral", "75"))
     clips = todos[:cmin] + [c for c in todos[cmin:cmax] if p100(c) >= umbral]
