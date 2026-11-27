@@ -184,9 +184,10 @@ def acortar(src, salida, titulo, motivo):
     """Los Shorts virales duran 15-40 s y empiezan en lo más fuerte. AutoClip saca clips de 50-90 s: aquí se elige, con la
     transcripción y el manual de patrones, el mejor tramo (gancho en el segundo 0, final con el remate) y se recorta."""
     global _whisper
-    dmax, dmin = float(ajuste("duracion_max_s", "40")), float(ajuste("duracion_min_s", "15"))
+    # Límites duros (seguridad); la duración ideal la marcan los patrones «duracion» del Analista, que el modelo sigue.
+    dmax, dmin = float(ajuste("duracion_max_s", "60")), float(ajuste("duracion_min_s", "12"))
     total = duracion(src)
-    if total <= dmax + 3: return src, None
+    if total <= float(ajuste("duracion_sin_recorte_s", "25")): return src, None
     try:
         if _whisper is None:
             from faster_whisper import WhisperModel
@@ -197,10 +198,10 @@ def acortar(src, salida, titulo, motivo):
         poner("acortar_error", str(e)[:200]); lineas = []
     ini, fin = 0.0, dmax
     if lineas:
-        r = llm(f"""You cut viral YouTube Shorts / TikToks. From this clip ({total:.0f} s) pick ONE continuous segment of {dmin:.0f}-{dmax:.0f} seconds.
+        r = llm(f"""You cut viral YouTube Shorts / TikToks. From this clip ({total:.0f} s) pick ONE continuous segment. Its length MUST follow the duration patterns below (hard limits {dmin:.0f}-{dmax:.0f} s).
 It must START exactly on the strongest moment (a shocking line, action, reaction or question: no build-up, no intro) and END right after the payoff/punchline.
 Viral patterns to follow:
-{guia_patrones('momento', 'duracion') or '- Start in the action. 15-40 s. Loopable ending.'}
+{guia_patrones('momento', 'duracion') or '- Start in the action. 20-40 s. Loopable ending.'}
 Clip title: {titulo}
 Why it is interesting: {motivo}
 Transcript with seconds:
@@ -222,7 +223,7 @@ def generar_titulo(titulo, contexto, gancho, idioma="en"):
     """Título viral (YouTube Shorts / texto del post): curiosidad + tema reconocible, sin mentir."""
     if ajuste("titulo_viral", "true") != "true": return titulo
     t = llm(f"""Write ONE title for a short vertical clip (YouTube Shorts title and first line of the TikTok/Instagram caption).
-Language: {'Spanish' if idioma == 'es' else 'English'}. 40-70 characters. No hashtags, no emojis, no quotes.
+Language: {'Spanish' if idioma == 'es' else 'English'}. 40-70 characters (plus emojis only if the patterns ask for them, max 2). No hashtags, no quotes.
 Make people need to watch: curiosity gap, stakes, surprise or a bold claim the clip proves. Put the recognisable topic/name early (e.g. GTA 6, the streamer).
 It must be true to the clip: no invented facts. Do not repeat the on-screen hook word for word.
 Viral title patterns that work now:
@@ -232,8 +233,8 @@ What happens: {contexto}
 On-screen hook: {gancho}
 Answer with only the title.""", max_tokens=40)
     t = re.sub(r'["“”#*]', "", t or "").strip().split("\n")[0].strip()
-    t = re.sub(r"[^0-9A-Za-zÀ-ÿ¿¡!?.,:;'’()&%$€+\-/ ]", "", t).strip()
-    return t[:90] if len(t) >= 15 else titulo
+    t = re.sub(r"[\x00-\x1f\u200b-\u200f\u2028-\u202e\ufeff]", "", t).strip()  # solo caracteres invisibles; los emojis se ven bien en el post
+    return t[:100] if len(t) >= 15 else titulo
 
 def procesar(video_path, etiqueta, max_clips, idioma="en", foco=None):
     base, modelo = elegir_modelo()
