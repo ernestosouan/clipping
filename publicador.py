@@ -126,6 +126,13 @@ def main():
             candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=100&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad,en_espera))")
             # Reparto del cupo: primero las campañas de más prioridad (las que pagan por CPM), luego el contenido de relleno
             candidatos.sort(key=lambda c: (-(((c.get("videos") or {}).get("creadores") or {}).get("prioridad") or 5), -float(c.get("viralidad") or 0)))
+            if rescate:  # en el rescate, antes que nada un clip del idioma de esta cuenta (y de una campaña que pague esta red)
+                def _encaja(c):
+                    cr_ = (c.get("videos") or {}).get("creadores") or {}
+                    l_ = c.get("idioma") or cr_.get("idioma") or "es"
+                    paga = not cr_.get("redes_aceptadas") or red in [x.strip() for x in cr_["redes_aceptadas"].split(",")]
+                    return (0 if (por_idioma.get(l_) or por_idioma.get("es") or perfil) == perfil else 1, 0 if paga else 1)
+                candidatos.sort(key=_encaja)
             for c in candidatos:
                 if en_pasada >= por_pasada: break
                 cr = ((c.get("videos") or {}).get("creadores") or {})

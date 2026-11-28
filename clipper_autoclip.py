@@ -326,8 +326,10 @@ def montar_vertical(src, salida, trozos=None, idioma=None):
     alto_cam = int(ajuste("alto_camara_px", "640"))
     if cam:
         x, y, fw, fh = cam
-        cw = min(W, fw * 3.4); ch = min(H, cw * alto_cam / 1080); cw = ch * 1080 / alto_cam
-        cx = min(max(0, x + fw / 2 - cw / 2), W - cw); cy = min(max(0, y + fh * 0.6 - ch / 2), H - ch)
+        # Zona de la cámara: bastante más grande que la cara (hombros, gestos y el marco de la webcam enteros), centrada en la cara
+        f = float(ajuste("camara_factor", "4.8"))
+        ch = min(H, max(fh * f * 0.62, fw * f * alto_cam / 1080)); cw = min(W, ch * 1080 / alto_cam); ch = cw * alto_cam / 1080
+        cx = min(max(0, x + fw / 2 - cw / 2), W - cw); cy = min(max(0, y + fh * 0.45 - ch / 2), H - ch)
         gh = 1920 - alto_cam; gw = min(W, H * 1080 / gh)  # juego: recorte central que llena 1080 x gh
         grafo = (f"[0:v]split[c][g];[c]crop={int(cw)}:{int(ch)}:{int(cx)}:{int(cy)},scale=1080:{alto_cam}[cam];"
                  f"[g]crop={int(gw)}:{int(min(H, gw * gh / 1080))}:{int((W - gw) / 2)}:0,scale=1080:{gh},setsar=1[jue];[cam][jue]vstack[base]")
