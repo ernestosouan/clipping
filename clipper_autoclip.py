@@ -237,6 +237,38 @@ Answer with only the title.""", max_tokens=40)
     t = re.sub(r"[\x00-\x1f\u200b-\u200f\u2028-\u202e\ufeff]", "", t).strip()  # solo caracteres invisibles; los emojis se ven bien en el post
     return t[:100] if len(t) >= 15 else titulo
 
+def encuadre_horizontal(p):
+    """Vídeo horizontal → vertical con el juego lo MÁS GRANDE posible sin perder al streamer:
+    se amplía (ajustes.encuadre_zoom, 1.35 por defecto: el juego se ve un 35% más grande; más zoom podría cortar subtítulos largos) y el recorte
+    lateral se coloca de forma que la cámara del streamer (cara detectada en 3 fotogramas) quede dentro. Fondo desenfocado."""
+    global _detector
+    z = max(1.0, min(2.0, float(ajuste("encuadre_zoom", "1.35"))))
+    W = int(round(1080 * z / 2) * 2); X = (W - 1080) // 2
+    try:
+        import tempfile, glob
+        if _detector is None:
+            from nudenet import NudeDetector
+            _detector = NudeDetector()
+        caras = []
+        with tempfile.TemporaryDirectory() as d:
+            dur = duracion(p) or 30
+            for i, t in enumerate((dur * 0.2, dur * 0.5, dur * 0.8)):
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.1f}", "-i", str(p), "-frames:v", "1", "-vf", "scale=960:-2", f"{d}/c{i}.jpg"], timeout=120)
+                if os.path.exists(f"{d}/c{i}.jpg"):
+                    for det in _detector.detect(f"{d}/c{i}.jpg"):
+                        if det.get("class", "").startswith("FACE") and float(det.get("score") or 0) >= 0.4:
+                            x, y, w, h = det["box"]; caras.append((x / 960, (x + w) / 960))
+        if caras:
+            caras.sort(key=lambda c: c[1] - c[0], reverse=True)
+            izq, der = caras[0]  # la cara más grande (la del streamer en su cámara)
+            margen = 0.10  # deja la cámara completa, no solo la cara
+            if izq * W - margen * W < X: X = max(0, int((izq - margen) * W))
+            elif der * W + margen * W > X + 1080: X = min(W - 1080, int((der + margen) * W) - 1080)
+    except Exception as e:
+        poner("encuadre_error", str(e)[:200])
+    return ["-filter_complex", "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,"
+            f"eq=brightness=-0.08[f];[b]scale={W}:-2,crop=1080:ih:{X}:0[v];[f][v]overlay=(W-w)/2:(H-h)/2"]
+
 def procesar(video_path, etiqueta, max_clips, idioma="en", foco=None):
     base, modelo = elegir_modelo()
     prov = ["--provider", "openai", "--base-url", base, "--model", modelo]  # (no llamarlo llm: tapa la función llm)
@@ -290,9 +322,7 @@ Is this clip CLEARLY OFF-TOPIC (e.g. pure off-game talk, a stream intro/outro or
                 wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                                      "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip().split(",")
                 vert = len(wh) == 2 and int(wh[1]) > int(wh[0])
-                vf = ["-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"] if vert else \
-                     ["-filter_complex", "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,"
-                      "eq=brightness=-0.08[f];[b]scale=1080:-2[v];[f][v]overlay=(W-w)/2:(H-h)/2"]
+                vf = ["-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"] if vert else encuadre_horizontal(p)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, *vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
                                 "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
                                 "-movflags", "+faststart", ligero], check=True, timeout=1200)
