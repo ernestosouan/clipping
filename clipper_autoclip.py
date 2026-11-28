@@ -160,12 +160,13 @@ def poner_gancho(src, texto, salida):
         fuente = fuente_gancho(); condensada = "Anton" in fuente
         tam = int(ajuste("gancho_tamano", "88" if condensada else "64"))
         lineas = textwrap.wrap(texto.upper(), 20 if condensada else 17)[:3]
+        color = ajuste("gancho_color", "0xFFE600")  # amarillo: el estilo de los reels de GTA 6 que se hacen virales (p. ej. 1,4M con 67 seguidores)
         seg = int(ajuste("gancho_segundos", "0") or 0)  # 0 = todo el clip
         filtros = []
         for i, linea in enumerate(lineas):
             tf = f"{salida}.{i}.txt"
             with open(tf, "w", encoding="utf-8") as f: f.write(linea)  # sin salto de línea
-            filtros.append(f"drawtext=textfile={tf}:fontfile={fuente}:fontsize={tam}:fontcolor=white:borderw=7:bordercolor=black"
+            filtros.append(f"drawtext=textfile={tf}:fontfile={fuente}:fontsize={tam}:fontcolor={color}:borderw=7:bordercolor=black"
                            f":shadowcolor=black@0.6:shadowx=3:shadowy=4:x=(w-text_w)/2:y=h*0.10+{i}*{int(tam * 1.18)}"
                            + (f":enable='lt(t,{seg})'" if seg > 0 else ""))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", ",".join(filtros), "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
