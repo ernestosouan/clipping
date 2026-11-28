@@ -383,11 +383,47 @@ def encuadre_horizontal(p):
     return ["-filter_complex", "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,"
             f"eq=brightness=-0.08[f];[b]scale={W}:-2,crop=1080:ih:{X}:0[v];[f][v]overlay=(W-w)/2:(H-h)/2"]
 
+def modo_musica(video_path, etiqueta, max_clips, idioma="en"):
+    """Material sin voz (actuaciones en directo, música): los momentos más fuertes del audio (estribillos, subidas, aplausos)
+    en tramos de ~35 s, con el mismo montaje viral (subtítulos de la letra si Whisper la entiende, gancho y título)."""
+    largo = float(ajuste("musica_segundos", "35"))
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video_path), "-vn", "-af",
+                        "aresample=8000,asetnsamples=8000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-",
+                        "-f", "null", "-"], capture_output=True, text=True, timeout=1800)
+    rms = [float(x) if x not in ("-inf", "inf") else -90.0 for x in re.findall(r"RMS_level=(-?[\d.]+|-inf)", r.stdout)]
+    if len(rms) < largo: return []
+    w = int(largo); medias = [(sum(rms[i:i + w]) / w, i) for i in range(0, len(rms) - w, 5)]
+    elegidos = []
+    for m, i in sorted(medias, reverse=True):
+        if all(abs(i - j) >= w for _, j in elegidos): elegidos.append((m, i))
+        if len(elegidos) >= max(1, min(int(max_clips or 3), int(ajuste("clips_max_por_video", "5")))): break
+    salida = []
+    for n, (m, i) in enumerate(sorted(elegidos, key=lambda x: x[1]), 1):
+        try:
+            tramo = f"/tmp/musica_{etiqueta}_{n}.mp4"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(i), "-t", str(largo), "-i", str(video_path), "-c:v", "libx264",
+                            "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "160k", tramo], check=True, timeout=900)
+            ligero = tramo + ".web.mp4"; montar_vertical(tramo, ligero, idioma=idioma)
+            motivo = "Live performance: the loudest moment of the show (chorus or crowd reaction)"
+            gancho = generar_gancho("Live performance highlight", motivo, idioma)
+            final = poner_gancho(ligero, gancho, tramo + ".gancho.mp4")
+            titulo = generar_titulo("Live performance highlight", motivo, gancho, idioma)
+            salida.append({"id": f"m{n}", "title": titulo, "reason": motivo, "start_time": i, "end_time": i + largo, "score_100": 70,
+                           "gancho": gancho if final != ligero else None, "storage": subir(final, f"{etiqueta}/m{n}.mp4")})
+        except Exception as e:
+            poner("clip_error", f"{etiqueta}:m{n}: {str(e)[:300]}")
+    return salida
+
 def procesar(video_path, etiqueta, max_clips, idioma="en", foco=None):
     base, modelo = elegir_modelo()
     prov = ["--provider", "openai", "--base-url", base, "--model", modelo]  # (no llamarlo llm: tapa la función llm)
-    res = autoclip("run", str(video_path), "--category", "entertainment", "--min-score", ajuste("min_puntuacion_autoclip", "0.6"),
-                   "--no-db", "--json", *prov)
+    try:
+        res = autoclip("run", str(video_path), "--category", "entertainment", "--min-score", ajuste("min_puntuacion_autoclip", "0.6"),
+                       "--no-db", "--json", *prov)
+    except RuntimeError as e:
+        if "没有字幕" in str(e) or "no subtit" in str(e).lower():  # sin voz que analizar (conciertos, música): modo música
+            return {}, modo_musica(video_path, etiqueta, max_clips, idioma)
+        raise
     todos = sorted(res.get("clips", []), key=lambda c: c.get("score", 0), reverse=True)
     # Nº de clips VARIABLE según la viralidad: siempre los clips_min mejores; además todos los que pasen
     # umbral_viral (0-100), hasta clips_max. Vídeo flojo → 1-2 clips; vídeo con muchos momentos buenos → hasta 5.
