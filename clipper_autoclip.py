@@ -160,6 +160,7 @@ def poner_gancho(src, texto, salida):
         fuente = fuente_gancho(); condensada = "Anton" in fuente
         tam = int(ajuste("gancho_tamano", "88" if condensada else "64"))
         lineas = textwrap.wrap(texto.upper(), 20 if condensada else 17)[:3]
+        y0 = GANCHO_Y.get(src, 192)  # el montaje decide (pantalla partida: justo encima del juego)
         color = ajuste("gancho_color", "0xFFE600")  # amarillo: el estilo de los reels de GTA 6 que se hacen virales (p. ej. 1,4M con 67 seguidores)
         seg = int(ajuste("gancho_segundos", "0") or 0)  # 0 = todo el clip
         filtros = []
@@ -167,7 +168,7 @@ def poner_gancho(src, texto, salida):
             tf = f"{salida}.{i}.txt"
             with open(tf, "w", encoding="utf-8") as f: f.write(linea)  # sin salto de línea
             filtros.append(f"drawtext=textfile={tf}:fontfile={fuente}:fontsize={tam}:fontcolor={color}:borderw=7:bordercolor=black"
-                           f":shadowcolor=black@0.6:shadowx=3:shadowy=4:x=(w-text_w)/2:y=h*0.10+{i}*{int(tam * 1.18)}"
+                           f":shadowcolor=black@0.6:shadowx=3:shadowy=4:x=(w-text_w)/2:y={y0}+{i}*{int(tam * 1.18)}"
                            + (f":enable='lt(t,{seg})'" if seg > 0 else ""))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", ",".join(filtros), "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
                         "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", salida],
@@ -191,8 +192,7 @@ def acortar(src, salida, titulo, motivo):
     if total <= float(ajuste("duracion_sin_recorte_s", "25")): return src, None
     try:
         if _whisper is None:
-            from faster_whisper import WhisperModel
-            _whisper = WhisperModel("base", device="cpu", compute_type="int8")
+            _whisper = modelo_whisper()
         segs, _ = _whisper.transcribe(src, vad_filter=True)
         lineas = [f"[{s.start:.1f}-{s.end:.1f}] {s.text.strip()}" for s in segs][:120]
     except Exception as e:
@@ -236,6 +236,120 @@ Answer with only the title.""", max_tokens=40)
     t = re.sub(r'["“”#*]', "", t or "").strip().split("\n")[0].strip()
     t = re.sub(r"[\x00-\x1f\u200b-\u200f\u2028-\u202e\ufeff]", "", t).strip()  # solo caracteres invisibles; los emojis se ven bien en el post
     return t[:100] if len(t) >= 15 else titulo
+
+def modelo_whisper():
+    global _whisper
+    if _whisper is None:
+        from faster_whisper import WhisperModel
+        _whisper = WhisperModel("base", device="cpu", compute_type="int8", download_root=str(DATA / "whisper-models"))
+    return _whisper
+
+GANCHO_Y = {}  # salida → altura (px) donde va el gancho según el montaje
+
+def dimensiones(p):
+    wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(p)],
+                        capture_output=True, text=True).stdout.strip().split(",")
+    return int(wh[0]), int(wh[1])
+
+def buscar_camara(p, W, H):
+    """Caja (x, y, w, h) en píxeles de la cara más grande que aparece en al menos 2 de 3 fotogramas (la cámara del streamer)."""
+    global _detector
+    import tempfile
+    if _detector is None:
+        from nudenet import NudeDetector
+        _detector = NudeDetector()
+    caras = []
+    with tempfile.TemporaryDirectory() as d:
+        dur = duracion(p) or 30
+        for i, t in enumerate((dur * 0.2, dur * 0.5, dur * 0.8)):
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.1f}", "-i", str(p), "-frames:v", "1", f"{d}/c{i}.jpg"], timeout=120)
+            if os.path.exists(f"{d}/c{i}.jpg"):
+                mejor = [det["box"] for det in _detector.detect(f"{d}/c{i}.jpg")
+                         if det.get("class", "").startswith("FACE") and float(det.get("score") or 0) >= 0.4]
+                if mejor: caras.append(max(mejor, key=lambda b: b[2] * b[3]))
+    if len(caras) < 2: return None
+    cx = sorted(b[0] + b[2] / 2 for b in caras)[len(caras) // 2]; cy = sorted(b[1] + b[3] / 2 for b in caras)[len(caras) // 2]
+    fw = sorted(b[2] for b in caras)[len(caras) // 2]; fh = sorted(b[3] for b in caras)[len(caras) // 2]
+    # Solo si parece una cámara superpuesta (cara pequeña respecto al vídeo); una cara enorme = escena del juego o vídeo a cámara
+    if fw > W * 0.22: return None
+    return (cx - fw / 2, cy - fh / 2, fw, fh)
+
+def a_trozos(segs, palabras=3):
+    """Subtítulos estilo TikTok: trozos de 2-3 palabras repartidos en el tiempo de cada frase."""
+    out = []
+    for a, b, t in segs:
+        ws = t.split()
+        if not ws: continue
+        grupos = [ws[i:i + palabras] for i in range(0, len(ws), palabras)]
+        paso = (b - a) / len(grupos)
+        for k, g in enumerate(grupos): out.append((a + k * paso, a + (k + 1) * paso, " ".join(g)))
+    return out
+
+def transcribir(p, idioma=None):
+    """Trozos (inicio, fin, texto) con tiempos por palabra cuando se puede."""
+    segs, _ = modelo_whisper().transcribe(str(p), language=idioma if idioma in ("es", "en") else None, vad_filter=True, word_timestamps=True)
+    trozos = []
+    for sg in segs:
+        ws = [w for w in (sg.words or []) if w.word.strip()]
+        if not ws: trozos += a_trozos([(sg.start, sg.end, sg.text.strip())]); continue
+        for i in range(0, len(ws), 3):
+            g = ws[i:i + 3]; trozos.append((g[0].start, g[-1].end, "".join(w.word for w in g).strip()))
+    return trozos
+
+def escribir_ass(trozos, ruta, y):
+    def t(x): h, r = divmod(max(0.0, x), 3600); m, s_ = divmod(r, 60); return f"{int(h)}:{int(m):02}:{s_:05.2f}"
+    fuente = "Anton" if "Anton" in fuente_gancho() else "DejaVu Sans"
+    tam = int(ajuste("subtitulos_tamano", "78" if fuente == "Anton" else "60"))
+    lineas = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
+              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+              f"Style: S,{fuente},{tam},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,{-1 if fuente != 'Anton' else 0},0,0,0,100,100,1,0,1,6,2,5,40,40,0,1",
+              "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    for a, b, txt in trozos:
+        txt = re.sub(r"[{}\\]", "", txt).upper()
+        if txt: lineas.append(f"Dialogue: 0,{t(a)},{t(b)},S,,0,0,0,,{{\\pos(540,{y})}}{txt}")
+    with open(ruta, "w", encoding="utf-8") as f: f.write("\n".join(lineas) + "\n")
+
+def montar_vertical(src, salida, trozos=None, idioma=None):
+    """Montaje viral 1080x1920 (como las cuentas de GTA 6 con millones de visitas):
+    - streamer con cámara → PANTALLA PARTIDA: su cámara arriba (1/3) y el juego llenando la parte de abajo (2/3);
+    - sin cámara → juego ampliado (encuadre_horizontal) con fondo desenfocado;
+    - vídeo ya vertical → se respeta.
+    Subtítulos grandes de 2-3 palabras (Anton, blanco con borde) y deja apuntado dónde va el gancho."""
+    W, H = dimensiones(src)
+    if trozos is None:
+        try: trozos = transcribir(src, idioma)
+        except Exception as e: poner("subtitulos_error", str(e)[:200]); trozos = []
+    cam = None
+    if W > H and ajuste("pantalla_partida", "true") == "true":
+        try: cam = buscar_camara(src, W, H)
+        except Exception as e: poner("encuadre_error", str(e)[:200])
+    alto_cam = int(ajuste("alto_camara_px", "640"))
+    if cam:
+        x, y, fw, fh = cam
+        cw = min(W, fw * 3.4); ch = min(H, cw * alto_cam / 1080); cw = ch * 1080 / alto_cam
+        cx = min(max(0, x + fw / 2 - cw / 2), W - cw); cy = min(max(0, y + fh * 0.6 - ch / 2), H - ch)
+        gh = 1920 - alto_cam; gw = min(W, H * 1080 / gh)  # juego: recorte central que llena 1080 x gh
+        grafo = (f"[0:v]split[c][g];[c]crop={int(cw)}:{int(ch)}:{int(cx)}:{int(cy)},scale=1080:{alto_cam}[cam];"
+                 f"[g]crop={int(gw)}:{int(min(H, gw * gh / 1080))}:{int((W - gw) / 2)}:0,scale=1080:{gh},setsar=1[jue];[cam][jue]vstack[base]")
+        y_gancho, y_subs = alto_cam + 30, alto_cam + int(gh * 0.70)
+    elif W > H:
+        fc = encuadre_horizontal(src)[1]
+        grafo = fc + "[base]"
+        y_gancho, y_subs = int(1920 * 0.10), int(1920 * 0.77)
+    else:
+        grafo = "[0:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2[base]"
+        y_gancho, y_subs = int(1920 * 0.10), int(1920 * 0.72)
+    if trozos:
+        ass = salida + ".ass"; escribir_ass(trozos, ass, y_subs)
+        fdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuentes")
+        grafo += f";[base]subtitles={ass.replace(':', chr(92) + ':')}" + (f":fontsdir={fdir}" if os.path.isdir(fdir) else "") + "[out]"
+    else:
+        grafo += ";[base]null[out]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-filter_complex", grafo, "-map", "[out]", "-map", "0:a?",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", salida], check=True, timeout=1200)
+    GANCHO_Y[salida] = y_gancho
+    return salida
 
 def encuadre_horizontal(p):
     """Vídeo horizontal → vertical con el juego lo MÁS GRANDE posible sin perder al streamer:
@@ -306,7 +420,7 @@ Is this clip CLEARLY OFF-TOPIC (e.g. pure off-game talk, a stream intro/outro or
           "candidatos": len(todos), "hechos": len(clips),
           "puntuaciones": [p100(c) for c in todos[:10]], "umbral": umbral}))
     if not clips: return res, []
-    ex = autoclip("export", res["project_id"], "--preset", "shorts", "--no-title", *sum([["--clip", str(c["id"])] for c in clips], []), "--json")
+    ex = autoclip("export", res["project_id"], "--preset", "shorts", "--no-title", "--no-subtitles", *sum([["--clip", str(c["id"])] for c in clips], []), "--json")
     filas = ex if isinstance(ex, list) else ex.get("results") or ex.get("clips") or []
     rutas = {str(f.get("id") or f.get("clip_id")): f.get("path") for f in filas if isinstance(f, dict)}
     salida = []
@@ -318,14 +432,7 @@ Is this clip CLEARLY OFF-TOPIC (e.g. pure off-game talk, a stream intro/outro or
                 if tramo and segundos(c.get("start_time")) is not None:  # la versión traducida usa el mismo tramo corto
                     t0 = segundos(c.get("start_time")); c = {**c, "start_time": round(t0 + tramo[0], 2), "end_time": round(t0 + tramo[1], 2)}
                 ligero = f"{p}.web.mp4"  # el plan gratuito de Supabase admite hasta 50 MB por archivo
-                # Siempre vertical 9:16: si llega horizontal, fondo desenfocado + vídeo centrado (YouTube solo lo trata como Short así)
-                wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-                                     "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip().split(",")
-                vert = len(wh) == 2 and int(wh[1]) > int(wh[0])
-                vf = ["-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"] if vert else encuadre_horizontal(p)
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, *vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-                                "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
-                                "-movflags", "+faststart", ligero], check=True, timeout=1200)
+                montar_vertical(p, ligero, idioma=idioma)  # pantalla partida o juego ampliado + subtítulos grandes
                 gancho = generar_gancho(c.get("title") or "", c.get("reason") or "", idioma)
                 final = poner_gancho(ligero, gancho, f"{p}.gancho.mp4")
                 c = {**c, "title_original": c.get("title"), "title": generar_titulo(c.get("title") or "", c.get("reason") or "", gancho, idioma)}
@@ -363,8 +470,7 @@ def corte_manual(src, inicio, fin, salida, idioma=None, traducir_a=None):
     tramo = salida + ".tramo.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(inicio), "-to", str(fin), "-i", src, "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "18", "-c:a", "aac", "-b:a", "160k", tramo], check=True, timeout=900)
-    from faster_whisper import WhisperModel
-    segs, _ = WhisperModel("base", device="cpu", compute_type="int8", download_root=str(DATA / "whisper-models")).transcribe(tramo, language=idioma if idioma in ("es", "en") else None)  # subtítulos en el idioma de la campaña (es/en)
+    segs, _ = modelo_whisper().transcribe(tramo, language=idioma if idioma in ("es", "en") else None)  # subtítulos en el idioma de la campaña (es/en)
     def ts(t): h, r = divmod(t, 3600); m, s_ = divmod(r, 60); return f"{int(h):02}:{int(m):02}:{int(s_):02},{int((s_ % 1) * 1000):03}"
     segs = [(sg.start, sg.end, sg.text.strip()) for sg in segs]
     if traducir_a:
@@ -372,15 +478,11 @@ def corte_manual(src, inicio, fin, salida, idioma=None, traducir_a=None):
         if not tr: raise RuntimeError("TRADUCCION_FALLIDA")
         with open(salida + ".original.txt", "w", encoding="utf-8") as f: f.write(" ".join(t for _, _, t in segs))
         segs = [(a, b, t) for (a, b, _), t in zip(segs, tr)]
-    srt = salida + ".srt"
+    srt = salida + ".srt"  # se guarda para leer lo que se dice (gancho de la versión)
     with open(srt, "w", encoding="utf-8") as f:
         for i, (a, b, t) in enumerate(segs, 1): f.write(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n\n")
-    estilo = "FontName=DejaVu Sans,Fontsize=10,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=60"
-    vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.08[f];"
-          "[b]scale=1080:-2[v];[f][v]overlay=(W-w)/2:(H-h)/2,subtitles=" + srt.replace(":", "\\:") + ":force_style='" + estilo + "'")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tramo, "-filter_complex", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-                    "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", salida],
-                   check=True, timeout=1200)
+    montar_vertical(tramo, salida, trozos=a_trozos(segs))
+    GANCHO_Y[salida] = GANCHO_Y.get(salida, 192)
     return salida
 
 PLATAFORMAS = r"(youtube\.com|youtu\.be|twitch\.tv|kick\.com|tiktok\.com|instagram\.com|x\.com|twitter\.com|facebook\.com|rumble\.com)"
