@@ -1,0 +1,99 @@
+"""VÍDEOS PROPIOS (curiosidades, trucos y noticias de GTA 6) — animación neón estilo Vice City hecha con código,
+voz en off de Gemini (Charon), subtítulos palabra a palabra y música de fondo. Sin imágenes del juego: cero problemas de derechos.
+
+Uso: python video_propio.py propios/guiones/<id>.json   →   propios/salida/<id>.mp4
+"""
+import base64, json, os, re, subprocess, sys, time, pathlib, requests
+
+RAIZ = pathlib.Path(__file__).resolve().parent
+KEY = os.environ["LLM_API_KEY"]
+VOZ = os.environ.get("VOZ_PROPIOS", "Charon")
+MODELO_TTS = os.environ.get("TTS_MODELO", "gemini-2.5-flash-preview-tts")
+ESTILO = ("Lee esto como un narrador de vídeos de curiosidades de TikTok en español de España: voz cercana y natural, "
+          "ritmo ágil, con energía pero sin gritar, como si se lo contaras a un amigo. Haz una pausa breve entre cada punto")
+FPS = int(os.environ.get("FPS_PROPIOS", "30"))
+
+def tts(texto, salida_wav):
+    for intento in range(4):
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO_TTS}:generateContent",
+                          headers={"x-goog-api-key": KEY, "Content-Type": "application/json"}, timeout=300,
+                          json={"contents": [{"parts": [{"text": f"{ESTILO}:\n{texto}"}]}],
+                                "generationConfig": {"responseModalities": ["AUDIO"],
+                                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOZ}}}}})
+        if r.status_code == 429: time.sleep(30); continue
+        r.raise_for_status()
+        pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+        crudo = str(salida_wav) + ".pcm"; open(crudo, "wb").write(pcm)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", crudo, str(salida_wav)], check=True)
+        os.remove(crudo); return
+    raise RuntimeError("TTS sin respuesta (límite de Gemini)")
+
+def palabras(wav, idioma):
+    from faster_whisper import WhisperModel
+    m = WhisperModel(os.environ.get("WHISPER_PROPIOS", "small"), device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(str(wav), language=idioma, word_timestamps=True)
+    out = []
+    for s in segs:
+        for w in (s.words or []):
+            t = re.sub(r"[^\wÁÉÍÓÚÜÑáéíóúüñ0-9%$'-]", "", w.word.strip())
+            if t: out.append({"w": t, "t0": round(w.start, 3), "t1": round(w.end, 3)})
+    return out
+
+def duracion(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                                capture_output=True, text=True).stdout.strip())
+
+def musica(dur, salida):
+    """Fondo synthwave suave generado (dos acordes que se alternan). Provisional hasta tener pistas libres de derechos en el repo."""
+    pista = RAIZ / "propios" / "musica.mp3"
+    if pista.exists():
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(pista), "-t", f"{dur:.2f}", str(salida)], check=True); return
+    a = "+".join(f"sin(2*PI*{f}*t)" for f in (110, 220, 277.18, 329.63)); b = "+".join(f"sin(2*PI*{f}*t)" for f in (98, 196, 246.94, 293.66))
+    expr = f"(if(lt(mod(t,8),4),{a},{b}))*0.06*(0.75+0.25*sin(2*PI*2*t))"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"aevalsrc='{expr}':s=44100:d={dur:.2f}",
+                    "-af", "lowpass=f=1800,afade=t=in:d=1,afade=t=out:st=" + f"{max(0, dur - 1.5):.2f}" + ":d=1.5", str(salida)], check=True)
+
+def main(ruta):
+    g = json.loads(pathlib.Path(ruta).read_text(encoding="utf-8"))
+    out_dir = RAIZ / "propios" / "salida"; out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = out_dir / g["id"]; tmp.mkdir(exist_ok=True)
+    texto = "\n\n".join(e["texto"] for e in g["escenas"])
+    voz = tmp / "voz.wav"; tts(texto, voz)
+    dur = duracion(voz) + 0.8
+    pal = palabras(voz, g.get("idioma", "es"))
+    # Escenas: se reparten según cuántas palabras tiene cada una (proporcional a lo que entendió Whisper)
+    cuentas = [len(e["texto"].split()) for e in g["escenas"]]; total = sum(cuentas) or 1
+    escala = (len(pal) or total) / total; acum = 0; esc = []
+    for e, n in zip(g["escenas"], cuentas):
+        i0 = min(int(round(acum * escala)), max(0, len(pal) - 1)); acum += n
+        t0 = 0.0 if not esc else (pal[i0]["t0"] - 0.15 if pal else len(esc) * dur / len(cuentas))
+        esc.append({**{k: v for k, v in e.items() if k != "texto"}, "t0": max(0.0, t0)})
+    for i, e in enumerate(esc): e["t1"] = esc[i + 1]["t0"] if i + 1 < len(esc) else dur + 1
+    datos = {"escenas": esc, "palabras": pal, "duracion": dur}
+    html = (RAIZ / "propios" / "plantilla.html").read_text(encoding="utf-8").replace("<script>", "<script>const DATOS=" + json.dumps(datos, ensure_ascii=False) + ";", 1)
+    pagina = RAIZ / "propios" / f"_render_{g['id']}.html"; pagina.write_text(html, encoding="utf-8")
+
+    video_mudo = tmp / "video.mp4"
+    from playwright.sync_api import sync_playwright
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(video_mudo)], stdin=subprocess.PIPE)
+    with sync_playwright() as pw:
+        nav = pw.chromium.launch()
+        p = nav.new_page(viewport={"width": 1080, "height": 1920})
+        p.goto(pagina.as_uri()); p.wait_for_timeout(800)
+        for f in range(int(dur * FPS)):
+            p.evaluate(f"render({f / FPS:.4f})")
+            ff.stdin.write(p.screenshot(type="jpeg", quality=92))
+        nav.close()
+    ff.stdin.close(); ff.wait()
+    fondo = tmp / "musica.wav"; musica(dur, fondo)
+    final = out_dir / f"{g['id']}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video_mudo), "-i", str(voz), "-i", str(fondo), "-filter_complex",
+                    "[1:a]apad,volume=1.0[v];[2:a]volume=0.35[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(final)], check=True)
+    pagina.unlink(missing_ok=True)
+    print("listo", final, f"{dur:.1f}s", len(pal), "palabras")
+    return final
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "propios/guiones/prueba1.json")

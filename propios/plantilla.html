@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: Anton; src: url("../fuentes/Anton-Regular.ttf"); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #12061f; }
+  #lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Anton, "DejaVu Sans", sans-serif; }
+  svg { position: absolute; left: 0; top: 0; }
+  .rotulo { position: absolute; left: 60px; right: 60px; top: 190px; text-align: center; color: #fff; font-size: 92px; line-height: 1.05;
+            letter-spacing: 1px; text-shadow: 0 0 18px #ff2fb4, 0 0 36px #ff2fb4, 0 6px 0 #3a0a5c; }
+  .contador { position: absolute; left: 70px; top: 70px; background: #ffd400; color: #1a0630; font-size: 64px; padding: 6px 26px 2px;
+              border-radius: 18px; transform: rotate(-6deg); box-shadow: 0 8px 0 #9a6f00; }
+  .subs { position: absolute; left: 50px; right: 50px; top: 1430px; text-align: center; font-size: 104px; color: #fff; line-height: 1.12;
+          text-shadow: 0 6px 0 #000, 0 0 10px #000; -webkit-text-stroke: 3px #000; }
+  .subs .on { color: #1a0630; background: #ff4fd8; -webkit-text-stroke: 0; text-shadow: none; padding: 0 14px; border-radius: 14px;
+              box-shadow: 0 0 28px #ff4fd8; }
+  .marca { position: absolute; bottom: 70px; width: 100%; text-align: center; color: rgba(255,255,255,.55); font-size: 40px; letter-spacing: 3px; }
+</style></head>
+<body><div id="lienzo"></div>
+<script>
+// DATOS = {escenas:[{tipo, rotulo, icono, n, de, t0, t1}], palabras:[{w, t0, t1}], duracion}
+const L = document.getElementById("lienzo");
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const pop = (t, t0, d = .35) => { const x = (t - t0) / d; if (x <= 0) return 0; if (x >= 1) return 1; return 1 + 0.25 * Math.sin(x * Math.PI) * (1 - x) + (ease(x) - 1); };
+
+function fondo(t) {
+  const sol = 980 - 8 * Math.sin(t * .6);
+  let s = `<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0838"/><stop offset=".45" stop-color="#6a1b7a"/>
+  <stop offset=".62" stop-color="#ff5aa5"/><stop offset=".72" stop-color="#ffb35c"/></linearGradient>
+  <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe15a"/><stop offset="1" stop-color="#ff3f8e"/></linearGradient>
+  <clipPath id="rayas">${[0,1,2,3,4,5,6].map(i => `<rect x="0" y="${sol - 230 + i * 50}" width="1080" height="${34 - i * 3}"/>`).join("")}</clipPath></defs>
+  <rect width="1080" height="1920" fill="url(#cielo)"/>
+  <circle cx="540" cy="${sol}" r="250" fill="url(#sol)" clip-path="url(#rayas)" opacity=".95"/>`;
+  // edificios
+  const ed = [[0,180,330],[150,140,420],[270,200,290],[440,120,470],[540,170,360],[690,150,430],[820,130,300],[930,150,390]];
+  for (const [x, w, h] of ed) {
+    s += `<rect x="${x}" y="${1240 - h}" width="${w}" height="${h}" fill="#2a0b45"/>`;
+    for (let yy = 1240 - h + 30; yy < 1220; yy += 46) for (let xx = x + 18; xx < x + w - 20; xx += 38)
+      if ((xx * 7 + yy * 3) % 5 < 2) s += `<rect x="${xx}" y="${yy}" width="16" height="22" fill="${(xx + yy) % 3 ? '#ffd27a' : '#ff7ad9'}" opacity=".8"/>`;
+  }
+  // palmeras
+  const palma = (x, esc, lado) => { let p = `<g transform="translate(${x},1250) scale(${esc * lado},${esc})">
+     <path d="M0 0 C 10 -150 -10 -300 20 -430" stroke="#14041f" stroke-width="22" fill="none"/>`;
+     const ang = [-160, -125, -90, -55, -20, 15, 50]; for (const a of ang) { const r = a * Math.PI / 180 + Math.sin(t * 1.3 + a) * .04;
+       p += `<path d="M20 -430 q ${Math.cos(r) * 130} ${Math.sin(r) * 130 - 40} ${Math.cos(r) * 230} ${Math.sin(r) * 230 + 40}" stroke="#14041f" stroke-width="26" fill="none" stroke-linecap="round"/>`; }
+     return p + "</g>"; };
+  s += palma(70, 1.0, 1) + palma(1010, 1.1, -1) + palma(880, .7, -1);
+  // suelo con rejilla neón que avanza
+  s += `<rect x="0" y="1250" width="1080" height="670" fill="#14041f"/>`;
+  const off = (t * 120) % 80;
+  for (let i = 0; i < 12; i++) { const y = 1250 + Math.pow((i * 80 + off) / 900, 1.8) * 670; s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#ff2fb4" stroke-width="3" opacity=".55"/>`; }
+  for (let i = -8; i <= 8; i++) s += `<line x1="${540 + i * 40}" y1="1250" x2="${540 + i * 260}" y2="1920" stroke="#ff2fb4" stroke-width="3" opacity=".45"/>`;
+  return s + "</svg>";
+}
+
+function icono(nombre, t, t0) {
+  const k = pop(t, t0, .45), bob = Math.sin((t - t0) * 2.4) * 10;
+  const g = (inner) => `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(540,${830 + bob}) scale(${k})">${inner}</g></svg>`;
+  const halo = `<circle r="250" fill="#ff2fb4" opacity=".18"/><circle r="200" fill="none" stroke="#3ff0ff" stroke-width="10" opacity=".9"/>`;
+  if (nombre === "dinero") return g(halo + `<path d="M-120 -40 C -150 120 -110 170 0 170 C 110 170 150 120 120 -40 C 90 -100 -90 -100 -120 -40 Z" fill="#7ed957" stroke="#14041f" stroke-width="10"/>
+     <path d="M-50 -95 L -70 -150 L 70 -150 L 50 -95 Z" fill="#5fb83f" stroke="#14041f" stroke-width="10"/>
+     <text x="0" y="110" text-anchor="middle" font-family="Anton" font-size="190" fill="#14041f">$</text>
+     <rect x="-210" y="175" width="420" height="34" rx="8" fill="#8a5a2b" stroke="#14041f" stroke-width="8"/>`);
+  if (nombre === "reloj") { const a = (t - t0) * 40; return g(halo + `<circle r="150" fill="#fff" stroke="#14041f" stroke-width="14"/>
+     ${[...Array(12)].map((_, i) => `<line x1="0" y1="-120" x2="0" y2="-100" stroke="#14041f" stroke-width="10" transform="rotate(${i * 30})"/>`).join("")}
+     <line x1="0" y1="0" x2="0" y2="-95" stroke="#ff2fb4" stroke-width="14" stroke-linecap="round" transform="rotate(${a})"/>
+     <line x1="0" y1="0" x2="0" y2="-60" stroke="#14041f" stroke-width="16" stroke-linecap="round" transform="rotate(${a / 12})"/>
+     <circle r="14" fill="#14041f"/>
+     <g transform="translate(150,150)"><rect x="-55" y="-55" width="110" height="110" rx="24" fill="#2a0b45" stroke="#3ff0ff" stroke-width="8"/>
+     <path d="M0 -38 L 16 -14 L -16 -14 Z M0 38 L 16 14 L -16 14 Z M-38 0 L -14 16 L -14 -16 Z M38 0 L 14 16 L 14 -16 Z" fill="#3ff0ff"/></g>`); }
+  if (nombre === "policia") { const luz = Math.floor((t - t0) * 6) % 2;
+     return g(halo + `<rect x="-200" y="-30" width="400" height="110" rx="30" fill="#f4f4f4" stroke="#14041f" stroke-width="10"/>
+     <path d="M-130 -30 L -80 -110 L 90 -110 L 140 -30 Z" fill="#1e2b5c" stroke="#14041f" stroke-width="10"/>
+     <rect x="-60" y="-140" width="55" height="30" rx="8" fill="${luz ? '#ff3b3b' : '#601010'}"/><rect x="5" y="-140" width="55" height="30" rx="8" fill="${luz ? '#3060ff' : '#101a60'}"/>
+     <circle cx="-120" cy="85" r="45" fill="#14041f"/><circle cx="120" cy="85" r="45" fill="#14041f"/>
+     <text x="0" y="45" text-anchor="middle" font-family="Anton" font-size="60" fill="#1e2b5c">POLICE</text>
+     <g transform="translate(170,-160) rotate(12)"><path d="M-60 -40 L -25 -60 L 25 -60 L 60 -40 L 45 70 L -45 70 Z" fill="#ffd400" stroke="#14041f" stroke-width="8"/>
+     <text x="0" y="35" text-anchor="middle" font-family="Anton" font-size="62" fill="#14041f">?</text></g>`); }
+  if (nombre === "compartir") return g(halo + `<path d="M-90 40 L 90 -60 M-90 40 L 90 120" stroke="#fff" stroke-width="22"/>
+     <circle cx="-90" cy="40" r="55" fill="#ff4fd8" stroke="#14041f" stroke-width="10"/><circle cx="90" cy="-60" r="55" fill="#3ff0ff" stroke="#14041f" stroke-width="10"/>
+     <circle cx="90" cy="120" r="55" fill="#ffd400" stroke="#14041f" stroke-width="10"/>`);
+  // título: mando
+  return g(halo + `<path d="M-190 -40 C -230 -60 -260 120 -200 150 C -150 175 -120 90 -60 90 L 60 90 C 120 90 150 175 200 150 C 260 120 230 -60 190 -40 C 120 -90 -120 -90 -190 -40 Z" fill="#2a0b45" stroke="#3ff0ff" stroke-width="12"/>
+     <circle cx="-110" cy="10" r="38" fill="#3ff0ff"/><circle cx="110" cy="-20" r="20" fill="#ff4fd8"/><circle cx="150" cy="20" r="20" fill="#ffd400"/>
+     <circle cx="110" cy="60" r="20" fill="#7ed957"/><circle cx="70" cy="20" r="20" fill="#3ff0ff"/>`);
+}
+
+function subtitulos(t) {
+  const P = DATOS.palabras; let i = P.findIndex(p => t >= p.t0 && t < p.t1 + .15); if (i < 0) return "";
+  const ini = Math.floor(i / 3) * 3, grupo = P.slice(ini, ini + 3);
+  return `<div class="subs">${grupo.map((p, k) => `<span class="${ini + k === i ? 'on' : ''}">${p.w.toUpperCase()}</span>`).join(" ")}</div>`;
+}
+
+window.render = function (t) {
+  const e = DATOS.escenas.find(x => t >= x.t0 && t < x.t1) || DATOS.escenas[DATOS.escenas.length - 1];
+  const k = ease((t - e.t0) / .35);
+  let h = fondo(t) + icono(e.icono || "mando", t, e.t0);
+  h += `<div class="rotulo" style="opacity:${k};transform:translateY(${(1 - k) * 40}px)">${e.rotulo || ""}</div>`;
+  if (e.n) h += `<div class="contador" style="transform:rotate(-6deg) scale(${pop(t, e.t0)})">${e.n}/${e.de}</div>`;
+  h += subtitulos(t) + `<div class="marca">@MANTKCLIPS</div>`;
+  L.innerHTML = h;
+};
+</script></body></html>
