@@ -74,9 +74,9 @@ def gemini(prompt, buscar=False):
         return "".join(p.get("text", "") for p in j["content"]["parts"])
     raise RuntimeError("Gemini sin respuesta")
 
-def guion_nuevo(hechos):
+def guion_nuevo(hechos, n=0):
     hoy = datetime.date.today()
-    formato = FORMATOS[hoy.toordinal() % len(FORMATOS)]
+    formato = FORMATOS[(hoy.toordinal() * 2 + n) % len(FORMATOS)]  # los 2 vídeos del día con formatos distintos
     patrones = sb("GET", "patrones?activo=eq.true&categoria=in.(gancho_texto,titulo,caption)&order=peso.desc&limit=8&select=patron")
     prompt = f"""Eres guionista de una cuenta de TikTok/Reels en español de España sobre GTA 6 (salió el 19 de noviembre de 2026; hoy es {hoy}).
 Usa SOLO datos que aparezcan en estas fuentes recientes (no añadas nada que no esté en ellas; si una fuente no es fiable o es un rumor, ignórala):
@@ -143,15 +143,21 @@ def subir(local, remoto):
     r.raise_for_status(); return remoto
 
 def main():
+    for n in range(int(ajuste("propios_por_dia", "2"))):
+        print(f"=== vídeo propio {n + 1}")
+        try: uno(n)
+        except Exception as e: print("vídeo propio", n + 1, "falló:", e)
+
+def uno(n=0):
     if ajuste("stop") == "true" or ajuste("propios_activo", "true") != "true": print("propios desactivados"); return
     creador = sb("GET", "creadores?permiso_tipo=eq.propio&activo=eq.true&select=id&limit=1")
     if not creador: print("sin creador propio"); return
     try: hechos = json.loads(ajuste("propios_temas", "[]") or "[]")
     except ValueError: hechos = []
     for intento in range(3):
-        try: g = guion_nuevo(hechos); break
+        try: g = guion_nuevo(hechos, n); break
         except Exception as e: print("guion:", e); time.sleep(20)
-    else: raise SystemExit("no se pudo escribir el guion")
+    else: raise RuntimeError("no se pudo escribir el guion")
     ruta = RAIZ / "propios" / "guiones" / f"{g['id']}.json"; ruta.write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     print("guion:", g["tema"], "|", g["titulo"])
     mp4 = video_propio.main(str(ruta))

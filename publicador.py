@@ -91,8 +91,14 @@ def main():
     try:
         from zoneinfo import ZoneInfo; import datetime as _dt
         h_local = _dt.datetime.now(ZoneInfo(ajuste("zona_horaria", "Europe/Madrid"))).hour
-        h_ini, h_fin = [int(x) for x in ajuste("horas_publicacion", "10-23").split("-")]
-        if not (h_ini <= h_local <= h_fin): print(f"Fuera del horario de publicación ({h_ini}-{h_fin} h)."); return
+        # HORARIO POR CUENTA Y TIPO: cada cuenta tiene sus horas para clips de campaña y sus horas para vídeos propios
+        try: HORARIO = json.loads(ajuste("horario_publicacion", "") or "{}")
+        except ValueError: HORARIO = {}
+        if HORARIO:
+            if h_local not in {h for v in HORARIO.values() for lst in v.values() for h in lst}: print(f"Ninguna cuenta publica a las {h_local} h."); return
+        else:
+            h_ini, h_fin = [int(x) for x in ajuste("horas_publicacion", "10-23").split("-")]
+            if not (h_ini <= h_local <= h_fin): print(f"Fuera del horario de publicación ({h_ini}-{h_fin} h)."); return
         # PLAZO DE 30 MIN: el ENVIADOR pasa a los :41. Solo se publica entre los :15 y los :32 de cada hora, para que todo lo
         # publicado se envíe a la campaña como mucho ~25 min después. Una ejecución que llegue tarde (GitHub se retrasa) no publica.
         m_ini, m_fin = [int(x) for x in ajuste("ventana_publicacion_min", "15-32").split("-")]
@@ -105,10 +111,17 @@ def main():
     for idioma, perfil in por_idioma.items():
         for red in redes:
             if redes_de and red not in redes_de.get(perfil, set()): continue  # esa cuenta no está conectada en esa red
-            hechas = len(sb("GET", f"publicaciones?plataforma=eq.{red}&cuenta=eq.{perfil}&publicado_at=gte.{hoy}&estado=neq.OMITIDO&select=id"))
+            # ¿Qué toca en esta cuenta a esta hora? clips de campaña o vídeo propio (los propios NO cuentan en el cupo de clips)
+            hp = (HORARIO.get(perfil) or HORARIO.get("*") or {}) if HORARIO else {}
+            tipo = "clips" if not hp or h_local in hp.get("clips", []) else ("propios" if h_local in hp.get("propios", []) else None)
+            if not tipo: continue
+            hoy_pubs = sb("GET", f"publicaciones?plataforma=eq.{red}&cuenta=eq.{perfil}&publicado_at=gte.{hoy}&estado=neq.OMITIDO&select=id,clips(klap_project_id)")
+            es_prop = lambda p_: str(((p_.get("clips") or {}).get("klap_project_id")) or "").startswith("propio-")
+            hechas = sum(1 for p_ in hoy_pubs if es_prop(p_) == (tipo == "propios"))
+            if tipo == "propios" and hechas >= int(ajuste("propios_por_dia", "2")): continue
             # Campañas IMPRESCINDIBLES (creadores.prioritaria_hasta >= hoy): cupo extra y hueco más corto, solo para sus clips
             extra = int(ajuste("cupo_extra_imprescindible", "2")); hueco_imp = int(ajuste("minutos_entre_publicaciones_imprescindible", "30"))
-            if hechas >= tope + extra: continue
+            if tipo == "clips" and hechas >= tope + extra: continue
             hace_min = 10 ** 6
             ultima = sb("GET", f"publicaciones?plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&publicado_at=not.is.null&order=publicado_at.desc&limit=1&select=publicado_at")
             if ultima:
@@ -122,8 +135,8 @@ def main():
                 from zoneinfo import ZoneInfo as _ZI
                 h_local = _dt2.datetime.now(_ZI(ajuste("zona_horaria", "Europe/Madrid"))).hour
             except Exception: h_local = 0
-            rescate = hechas == 0 and h_local >= int(ajuste("hora_rescate", "21"))
-            candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=100&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad,en_espera))")
+            rescate = tipo == "clips" and hechas == 0 and h_local >= int(ajuste("hora_rescate", "21"))
+            candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=100&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad,en_espera,permiso_tipo))")
             # Reparto del cupo: primero las campañas de más prioridad (las que pagan por CPM), luego el contenido de relleno
             candidatos.sort(key=lambda c: (-(((c.get("videos") or {}).get("creadores") or {}).get("prioridad") or 5), -float(c.get("viralidad") or 0)))
             if rescate:  # en el rescate, antes que nada un clip del idioma de esta cuenta (y de una campaña que pague esta red)
@@ -138,8 +151,9 @@ def main():
                 cr = ((c.get("videos") or {}).get("creadores") or {})
                 if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
                 if cr.get("en_espera"): continue  # la campaña no admite envíos ahora (límite de clips): se guarda sin publicar
+                if (cr.get("permiso_tipo") == "propio") != (tipo == "propios"): continue  # cada tipo en sus horas
                 imp = bool(cr.get("prioritaria_hasta") and cr["prioritaria_hasta"] >= hoy)
-                if hechas >= (tope + extra if imp else tope): continue  # cupo normal lleno: solo pasan las imprescindibles
+                if tipo == "clips" and hechas >= (tope + extra if imp else tope): continue  # cupo normal lleno: solo pasan las imprescindibles
                 if hace_min < (hueco_imp if imp else hueco): continue
                 lang = c.get("idioma") or cr.get("idioma") or "es"  # el idioma del clip manda (versiones traducidas)
                 if c.get("original_id") and lang not in por_idioma: continue  # versión traducida sin cuenta de ese idioma
@@ -183,7 +197,8 @@ def revisar_cupo():
         if not activas: return
         def hechas(cuenta, red):
             filtro = f"&cuenta=eq.{cuenta}" if cuenta else ""
-            return len(sb("GET", f"publicaciones?plataforma=eq.{red}{filtro}&publicado_at=gte.{hoy}&estado=neq.OMITIDO&select=id"))
+            pubs = sb("GET", f"publicaciones?plataforma=eq.{red}{filtro}&publicado_at=gte.{hoy}&estado=neq.OMITIDO&select=id,clips(klap_project_id)")
+            return sum(1 for p_ in pubs if not str(((p_.get("clips") or {}).get("klap_project_id")) or "").startswith("propio-"))  # los propios no cuentan
         llenas = [(c, r) for c, r in activas if hechas(c, r) >= tope]
         if len(llenas) == len(activas):
             if ajuste("cupo_lleno") != hoy: poner("cupo_lleno", hoy); print(f"Cupo diario lleno en {sorted(llenas)}")
