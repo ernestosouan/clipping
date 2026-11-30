@@ -26,13 +26,17 @@ def poner(k, v):
     requests.post(f"{SB}/rest/v1/ajustes?on_conflict=clave", headers={**H, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"},
                   json={"clave": k, "valor": v}, timeout=30)
 
+MODELOS = [m for m in os.environ.get("MODELOS_GUION", "gemini-flash-latest,gemini-3-flash-preview,gemini-flash-lite-latest").split(",") if m]
+
 def gemini_buscar(prompt):
-    for intento in range(4):
-        r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    for intento in range(6):
+        modelo = MODELOS[min(intento, len(MODELOS) - 1)] if intento < len(MODELOS) else MODELOS[-1]
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
                           headers={"x-goog-api-key": KEY, "Content-Type": "application/json"}, timeout=240,
                           json={"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
                                 "generationConfig": {"temperature": 0.9}})
         if r.status_code == 429: time.sleep(40); continue
+        if r.status_code in (400, 404): print(modelo, r.status_code, r.text[:200]); continue  # modelo retirado o sin búsqueda: el siguiente
         r.raise_for_status(); j = r.json()["candidates"][0]
         texto = "".join(p.get("text", "") for p in j["content"]["parts"])
         fuentes = [c["web"]["uri"] for c in (j.get("groundingMetadata") or {}).get("groundingChunks", []) if c.get("web")]
