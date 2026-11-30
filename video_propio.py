@@ -31,7 +31,12 @@ def tts(texto, salida_wav):
 def palabras(wav, idioma):
     from faster_whisper import WhisperModel
     m = WhisperModel(os.environ.get("WHISPER_PROPIOS", "small"), device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(str(wav), language=idioma, word_timestamps=True)
+    # Audio a 16 kHz en memoria (evita depender de la versión de PyAV que usa faster-whisper para abrir archivos)
+    import numpy as np
+    crudo = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(wav), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                           capture_output=True, check=True).stdout
+    audio = np.frombuffer(crudo, np.int16).astype(np.float32) / 32768.0
+    segs, _ = m.transcribe(audio, language=idioma, word_timestamps=True)
     out = []
     for s in segs:
         for w in (s.words or []):
