@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
     inputs:
       publicar_ahora: {description: "Publicar ya (lo lanza el agente ENVIADOR)", default: "no"}
-  push: {branches: [main]}
 permissions: {contents: read, actions: read}
 concurrency: {group: gta-factory, cancel-in-progress: false}   # nunca dos a la vez
 jobs:
