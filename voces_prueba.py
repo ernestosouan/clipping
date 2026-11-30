@@ -1,6 +1,6 @@
 """Muestras de voz para los vídeos propios (narrador de curiosidades). Gemini TTS, misma clave que la fábrica (LLM_API_KEY).
 Deja un .mp3 por voz en ./voces/ (el workflow lo sube como artefacto para escucharlo)."""
-import base64, json, os, subprocess, requests
+import base64, json, os, subprocess, time, requests
 
 KEY = os.environ["LLM_API_KEY"]
 MODELO = os.environ.get("TTS_MODELO", "gemini-2.5-flash-preview-tts")
@@ -12,7 +12,8 @@ ESTILO = ("Lee esto como un narrador de vídeos de curiosidades de TikTok en esp
 VOCES = [v.strip() for v in (os.environ.get("VOCES") or "Puck,Fenrir,Orus,Charon,Enceladus,Algenib,Kore,Zephyr").split(",") if v.strip()]
 
 os.makedirs("voces", exist_ok=True)
-for voz in VOCES:
+for i, voz in enumerate(VOCES):
+    if i: time.sleep(25)  # el plan gratuito de Gemini TTS admite pocas peticiones por minuto
     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent",
                       headers={"x-goog-api-key": KEY, "Content-Type": "application/json"}, timeout=180,
                       json={"contents": [{"parts": [{"text": f"{ESTILO}:\n{TEXTO}"}]}],
