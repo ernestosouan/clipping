@@ -9,15 +9,19 @@ RAIZ = pathlib.Path(__file__).resolve().parent
 KEY = os.environ["LLM_API_KEY"]
 VOZ = os.environ.get("VOZ_PROPIOS", "Charon")
 MODELO_TTS = os.environ.get("TTS_MODELO", "gemini-2.5-flash-preview-tts")
-ESTILO = ("Lee esto como un narrador de vídeos de curiosidades de TikTok en español de España: voz cercana y natural, "
-          "ritmo ágil, con energía pero sin gritar, como si se lo contaras a un amigo. Haz una pausa breve entre cada punto")
+ESTILOS = {
+    "es": ("Lee esto como un narrador de vídeos de curiosidades de TikTok en español de España: voz cercana y natural, "
+           "ritmo ágil, con energía pero sin gritar, como si se lo contaras a un amigo. Haz una pausa breve entre cada punto"),
+    "en": ("Read this like a popular TikTok gaming facts narrator in American English: natural, friendly and casual, "
+           "upbeat pace with energy but no shouting, like telling a friend. Short pause between each point")}
+MARCAS = {"es": "@MANTKCLIPS", "en": "@CLIPSMANTKEN"}
 FPS = int(os.environ.get("FPS_PROPIOS", "30"))
 
-def tts(texto, salida_wav):
+def tts(texto, salida_wav, idioma="es"):
     for intento in range(4):
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO_TTS}:generateContent",
                           headers={"x-goog-api-key": KEY, "Content-Type": "application/json"}, timeout=300,
-                          json={"contents": [{"parts": [{"text": f"{ESTILO}:\n{texto}"}]}],
+                          json={"contents": [{"parts": [{"text": f"{ESTILOS.get(idioma, ESTILOS['es'])}:\n{texto}"}]}],
                                 "generationConfig": {"responseModalities": ["AUDIO"],
                                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOZ}}}}})
         if r.status_code == 429: time.sleep(30); continue
@@ -63,7 +67,7 @@ def main(ruta):
     out_dir = RAIZ / "propios" / "salida"; out_dir.mkdir(parents=True, exist_ok=True)
     tmp = out_dir / g["id"]; tmp.mkdir(exist_ok=True)
     texto = "\n\n".join(e["texto"] for e in g["escenas"])
-    voz = tmp / "voz.wav"; tts(texto, voz)
+    voz = tmp / "voz.wav"; tts(texto, voz, g.get("idioma", "es"))
     dur = duracion(voz) + 0.8
     pal = palabras(voz, g.get("idioma", "es"))
     # Escenas: se reparten según cuántas palabras tiene cada una (proporcional a lo que entendió Whisper)
@@ -74,7 +78,7 @@ def main(ruta):
         t0 = 0.0 if not esc else (pal[i0]["t0"] - 0.15 if pal else len(esc) * dur / len(cuentas))
         esc.append({**{k: v for k, v in e.items() if k != "texto"}, "t0": max(0.0, t0)})
     for i, e in enumerate(esc): e["t1"] = esc[i + 1]["t0"] if i + 1 < len(esc) else dur + 1
-    datos = {"escenas": esc, "palabras": pal, "duracion": dur}
+    datos = {"escenas": esc, "palabras": pal, "duracion": dur, "marca": MARCAS.get(g.get("idioma", "es"), "")}
     html = (RAIZ / "propios" / "plantilla.html").read_text(encoding="utf-8").replace("<script>", "<script>const DATOS=" + json.dumps(datos, ensure_ascii=False) + ";", 1)
     pagina = RAIZ / "propios" / f"_render_{g['id']}.html"; pagina.write_text(html, encoding="utf-8")
 

@@ -128,7 +128,7 @@ window.render = function (t) {
   let h = `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>" + icono(e.icono || "mando", t, e.t0);
   h += `<div class="rotulo" style="opacity:${k};transform:translateY(${(1 - k) * 40}px)">${e.rotulo || ""}</div>`;
   if (e.n) h += `<div class="contador" style="transform:rotate(-6deg) scale(${pop(t, e.t0)})">${e.n}/${e.de}</div>`;
-  h += subtitulos(t) + `<div class="marca">@MANTKCLIPS</div>`;
+  h += subtitulos(t) + `<div class="marca">${DATOS.marca || "@MANTKCLIPS"}</div>`;
   h += `<div class="barra" style="width:${Math.min(100, 100 * t / DATOS.duracion)}%"></div>`;
   const fl = 1 - (t - e.t0) / .18; if (e.t0 > 0 && fl > 0) h += `<div class="flash" style="opacity:${(fl * .55).toFixed(3)}"></div>`;
   L.innerHTML = h;

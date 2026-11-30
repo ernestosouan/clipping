@@ -113,6 +113,30 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
     g.update({"id": f"propio-{hoy:%Y%m%d}-{int(time.time()) % 10000}", "idioma": "es", "fuentes": ([g["fuente"]] if g.get("fuente") else []) + fuentes[:6]})
     return g
 
+def version_ingles(g):
+    """Misma historia, adaptada al inglés natural de TikTok (sin añadir datos)."""
+    prompt = f"""Adapt this Spanish TikTok script about GTA 6 into natural, casual American English for a gaming facts account.
+Keep EXACTLY the same facts and scene structure (same number of scenes, same "tipo", "n", "de", "icono"); do not add or change any fact.
+Same length (spoken 25-40 s). "rotulo" in UPPERCASE English, max 6 words. Last scene: "Send this to that friend who..." style.
+"titulo": 40-70 characters with 1 emoji at the end. "caption": hook line with emoji, a line inviting to share, then #gta6 #gtavi + 2-3 niche English hashtags (max 5).
+Return ONLY valid JSON with keys: tema, titulo, caption, escenas.
+{json.dumps({k: g[k] for k in ("tema", "titulo", "caption", "escenas")}, ensure_ascii=False)}"""
+    m = re.search(r"\{.*\}", gemini(prompt), re.S)
+    e = json.loads(m.group(0))
+    if len(e.get("escenas", [])) != len(g["escenas"]): raise ValueError("la versión inglesa no tiene las mismas escenas")
+    for a_, b_ in zip(e["escenas"], g["escenas"]):
+        a_["icono"] = b_.get("icono", "mando"); a_["rotulo"] = re.sub(r"[^\w ?!.,:%$'-]", "", a_.get("rotulo", "")).upper()[:60]
+    return {**g, **{k: e[k] for k in ("titulo", "caption", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}
+
+def poner_en_cola(g, mp4, creador_id):
+    remoto = subir(mp4, f"clips/propios/{g['id']}.mp4")
+    v = sb("POST", "videos?on_conflict=plataforma,source_id", json={"creador_id": creador_id, "plataforma": "propio", "source_id": g["id"],
+           "url": g["fuentes"][0] if g["fuentes"] else "propio", "titulo": g["tema"][:300], "estado": "CLIPS_LISTOS",
+           "motivo": "vídeo propio: " + " | ".join(g["fuentes"][:3])[:280]})
+    sb("POST", "clips", json={"video_id": v[0]["id"], "klap_project_id": g["id"], "titulo": g["caption"][:2000], "viralidad": 85, "mp4_url": remoto,
+                              "estado": "LISTO", "idioma": g["idioma"], "motivo": f"propio · {g['tema']}"[:300]})
+    print("en cola:", g["id"], g["idioma"])
+
 def subir(local, remoto):
     with open(local, "rb") as f:
         r = requests.post(f"{SB}/storage/v1/object/{remoto}", headers={**H, "Content-Type": "video/mp4", "x-upsert": "true"}, data=f, timeout=600)
@@ -131,11 +155,13 @@ def main():
     ruta = RAIZ / "propios" / "guiones" / f"{g['id']}.json"; ruta.write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     print("guion:", g["tema"], "|", g["titulo"])
     mp4 = video_propio.main(str(ruta))
-    remoto = subir(mp4, f"clips/propios/{g['id']}.mp4")
-    v = sb("POST", "videos", json={"creador_id": creador[0]["id"], "plataforma": "propio", "source_id": g["id"], "url": g["fuentes"][0] if g["fuentes"] else "propio",
-                                   "titulo": g["tema"][:300], "estado": "CLIPS_LISTOS", "motivo": "vídeo propio: " + " | ".join(g["fuentes"][:3])[:280]})
-    sb("POST", "clips", json={"video_id": v[0]["id"], "klap_project_id": g["id"], "titulo": g["caption"][:2000], "viralidad": 85, "mp4_url": remoto,
-                              "estado": "LISTO", "idioma": "es", "motivo": f"propio · {g['tema']}"[:300]})
+    poner_en_cola(g, mp4, creador[0]["id"])
+    if ajuste("propios_ingles", "true") == "true":
+        try:
+            en = version_ingles(g)
+            ruta_en = RAIZ / "propios" / "guiones" / f"{en['id']}.json"; ruta_en.write_text(json.dumps(en, ensure_ascii=False, indent=1), encoding="utf-8")
+            poner_en_cola(en, video_propio.main(str(ruta_en)), creador[0]["id"])
+        except Exception as e: print("versión inglesa:", e)
     poner("propios_temas", json.dumps((hechos + [g["tema"]])[-80:], ensure_ascii=False))
     try: usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
     except ValueError: usadas = []
