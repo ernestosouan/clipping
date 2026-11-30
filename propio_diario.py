@@ -28,19 +28,50 @@ def poner(k, v):
 
 MODELOS = [m for m in os.environ.get("MODELOS_GUION", "gemini-flash-latest,gemini-3-flash-preview,gemini-flash-lite-latest").split(",") if m]
 
-def gemini_buscar(prompt):
+def leer_fuentes(usadas, n=6):
+    """Últimas noticias y guías de GTA 6 (Google News RSS, español e inglés) con el texto del artículo."""
+    import html as _h, xml.etree.ElementTree as ET
+    items = []
+    feeds = [u for u in (ajuste("propios_feeds", "") or "").split() if u] or [
+        "https://gtaboom.com/feed/", "https://www.powerpyx.com/?s=gta+6&feed=rss2", "https://alcasthq.com/?s=gta+6&feed=rss2",
+        "https://kotaku.com/rss", "https://www.sportskeeda.com/gta/feed", "https://www.thegamer.com/feed/",
+        "https://vandal.elespanol.com/xml.cgi", "https://www.3djuegos.com/feed", "https://as.com/meristation/rss/"]
+    for url in feeds:
+        try:
+            r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0 (GTA Factory; +https://github.com/ernestosouan/clipping)"})
+            for it in ET.fromstring(r.content).iter("item"):
+                t = it.findtext("title") or ""
+                if re.search(r"GTA ?(6|VI)\b|Grand Theft Auto VI", t, re.I):
+                    items.append({"titulo": t, "url": (it.findtext("link") or "").strip(), "fecha": it.findtext("pubDate") or ""})
+        except Exception as e: print("feed", url, "→", str(e)[:80])
+    print("fuentes encontradas:", len(items))
+    vistos, elegidas = set(), []
+    for it in items:
+        if it["url"] in usadas or it["titulo"] in vistos or "GTA" not in it["titulo"].upper(): continue
+        vistos.add(it["titulo"])
+        try:
+            r = requests.get(it["url"], timeout=30, headers={"User-Agent": "Mozilla/5.0"}, allow_redirects=True)
+            txt = re.sub(r"(?is)<(script|style|nav|footer|header|aside).*?</\1>", " ", r.text)
+            txt = _h.unescape(re.sub(r"(?s)<[^>]+>", " ", txt)); txt = re.sub(r"\s+", " ", txt)
+            if len(txt) > 800: it["texto"] = txt[:5000]; it["url_final"] = r.url
+        except Exception: pass
+        it.setdefault("texto", ""); elegidas.append(it)
+        if len([x for x in elegidas if x["texto"]]) >= n: break
+    return elegidas
+
+def gemini(prompt, buscar=False):
     for intento in range(6):
-        modelo = MODELOS[min(intento, len(MODELOS) - 1)] if intento < len(MODELOS) else MODELOS[-1]
+        modelo = MODELOS[min(intento, len(MODELOS) - 1)]
+        cuerpo = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.8}}
+        if buscar: cuerpo["tools"] = [{"google_search": {}}]
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-                          headers={"x-goog-api-key": KEY, "Content-Type": "application/json"}, timeout=240,
-                          json={"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
-                                "generationConfig": {"temperature": 0.9}})
-        if r.status_code == 429: time.sleep(40); continue
-        if r.status_code in (400, 404): print(modelo, r.status_code, r.text[:200]); continue  # modelo retirado o sin búsqueda: el siguiente
+                          headers={"x-goog-api-key": KEY, "Content-Type": "application/json"}, timeout=240, json=cuerpo)
+        if r.status_code in (400, 404, 429):
+            print(modelo, r.status_code, r.text[:160].replace("\n", " "))
+            if r.status_code == 429: time.sleep(20)
+            continue
         r.raise_for_status(); j = r.json()["candidates"][0]
-        texto = "".join(p.get("text", "") for p in j["content"]["parts"])
-        fuentes = [c["web"]["uri"] for c in (j.get("groundingMetadata") or {}).get("groundingChunks", []) if c.get("web")]
-        return texto, fuentes
+        return "".join(p.get("text", "") for p in j["content"]["parts"])
     raise RuntimeError("Gemini sin respuesta")
 
 def guion_nuevo(hechos):
@@ -48,7 +79,8 @@ def guion_nuevo(hechos):
     formato = FORMATOS[hoy.toordinal() % len(FORMATOS)]
     patrones = sb("GET", "patrones?activo=eq.true&categoria=in.(gancho_texto,titulo,caption)&order=peso.desc&limit=8&select=patron")
     prompt = f"""Eres guionista de una cuenta de TikTok/Reels en español de España sobre GTA 6 (salió el 19 de noviembre de 2026; hoy es {hoy}).
-Busca en Google datos REALES y comprobables de GTA 6 publicados por medios o guías fiables (IGN, Kotaku, Rockstar, Eurogamer, PowerPyx, Alcasthq…).
+Usa SOLO datos que aparezcan en estas fuentes recientes (no añadas nada que no esté en ellas; si una fuente no es fiable o es un rumor, ignórala):
+{FUENTES}
 Formato de hoy: {formato}.
 NO repitas estos temas ya publicados: {json.dumps(hechos[-40:], ensure_ascii=False)}
 Reglas: nada inventado ni rumores presentados como hechos; sin spoilers de la historia; nada de contenido sexual; tono de colega, frases cortas;
@@ -57,14 +89,19 @@ La última escena SIEMPRE invita a compartir con un amigo concreto («Mándaselo
 Patrones virales a seguir: {'; '.join(p['patron'] for p in patrones)}
 Iconos disponibles para cada escena (elige el que mejor encaje): {', '.join(ICONOS)}.
 Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
-{{"tema": "frase corta que identifique el tema para no repetirlo",
+{{"tema": "frase corta que identifique el tema para no repetirlo", "fuente": "url de la fuente principal usada",
   "titulo": "título para YouTube/post, 40-70 caracteres, con 1 emoji al final",
   "caption": "1.ª línea gancho con emoji\\nlínea que invite a compartir\\n#gta6 #gtavi + 2-3 hashtags de nicho (máx. 5)",
   "escenas": [{{"tipo": "titulo", "texto": "lo que dice la voz", "rotulo": "TEXTO EN PANTALLA MAYÚSCULAS (máx. 6 palabras)", "icono": "mando"}},
               {{"tipo": "punto", "n": 1, "de": 3, "texto": "...", "rotulo": "...", "icono": "..."}},
               {{"tipo": "cierre", "texto": "Mándaselo a ese amigo que...", "rotulo": "MÁNDASELO A ESE AMIGO", "icono": "compartir"}}]}}
 (En el formato «¿Sabías que…?» usa escenas tipo "punto" sin "n" ni "de".)"""
-    texto, fuentes = gemini_buscar(prompt)
+    usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
+    fs = leer_fuentes(set(usadas))
+    if not any(f["texto"] for f in fs): raise ValueError("sin fuentes legibles hoy")
+    bloque = "\n\n".join(f"[{i + 1}] {f['titulo']} ({f.get('url_final') or f['url']})\n{f['texto'][:3500]}" for i, f in enumerate(fs) if f["texto"])
+    texto = gemini(prompt.replace("{FUENTES}", bloque))
+    fuentes = [f.get("url_final") or f["url"] for f in fs if f["texto"]]
     m = re.search(r"\{.*\}", texto, re.S)
     if not m: raise ValueError("sin JSON: " + texto[:300])
     g = json.loads(m.group(0))
@@ -73,7 +110,7 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
     for e in g["escenas"]:
         if e.get("icono") not in ICONOS: e["icono"] = "mando"
         e["rotulo"] = re.sub(r"[^\w ÁÉÍÓÚÜÑáéíóúüñ0-9¿?¡!.,:%$'-]", "", e.get("rotulo", "")).upper()[:60]
-    g.update({"id": f"propio-{hoy:%Y%m%d}-{int(time.time()) % 10000}", "idioma": "es", "fuentes": fuentes[:8]})
+    g.update({"id": f"propio-{hoy:%Y%m%d}-{int(time.time()) % 10000}", "idioma": "es", "fuentes": ([g["fuente"]] if g.get("fuente") else []) + fuentes[:6]})
     return g
 
 def subir(local, remoto):
@@ -100,6 +137,9 @@ def main():
     sb("POST", "clips", json={"video_id": v[0]["id"], "klap_project_id": g["id"], "titulo": g["caption"][:2000], "viralidad": 85, "mp4_url": remoto,
                               "estado": "LISTO", "idioma": "es", "motivo": f"propio · {g['tema']}"[:300]})
     poner("propios_temas", json.dumps((hechos + [g["tema"]])[-80:], ensure_ascii=False))
+    try: usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
+    except ValueError: usadas = []
+    poner("propios_fuentes", json.dumps((usadas + g["fuentes"][:1])[-200:]))
     print("en cola:", g["id"])
 
 if __name__ == "__main__":
