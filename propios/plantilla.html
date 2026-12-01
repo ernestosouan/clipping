@@ -172,10 +172,18 @@ function visual(e, t) {
       + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .5) : "");
   }
   if (v.tipo === "codigo") {  // teclado numérico + mano que teclea el código, dígito a dígito
-    const cod = String(v.valor || "").replace(/\D/g, "").slice(0, 6), k = pop(t, t0, .35);
-    const paso = Math.min(.55, (d - .6) / Math.max(1, cod.length)), hecho = Math.max(0, Math.min(cod.length, Math.floor((t - t0 - .3) / paso) + 1));
+    const cod = String(v.valor || "").replace(/\D/g, "").slice(0, 6);
+    // sincronizado con la voz: el teclado entra cuando se dice el primer dígito del código; antes se ve el objeto de la escena (p. ej. la caja fuerte)
+    const P = (DATOS.palabras || []).filter(p => p.t0 >= t0 - .1 && p.t0 < e.t1);
+    let tc = null, acum = "";
+    for (let i = 0; i < P.length && tc === null; i++) { acum = ""; for (let j = i; j < P.length && acum.length < cod.length; j++) {
+      const dg = String(P[j].w).replace(/\D/g, ""); if (!dg) break; acum += dg; if (cod.startsWith(acum) && acum.length >= Math.min(2, cod.length)) { tc = P[i].t0; break; } if (!cod.startsWith(acum)) break; } }
+    if (tc === null) tc = t0 + .3;
+    const ent = tc - .45;
+    if (t < ent) return base(e.icono || "caja_fuerte", t, t0, 540, 800, .7) + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .4) : "");
+    const k = pop(t, ent, .35), paso = .32, hecho = Math.max(0, Math.min(cod.length, Math.floor((t - tc) / paso) + 1));
     const tecla = n => { const i = n === "0" ? 10 : +n - 1; return [(i % 3 - 1) * 120, Math.floor(i / 3) * 110 - 110]; };
-    const actual = cod[Math.min(cod.length - 1, Math.max(0, hecho - 1))] || "5", [hx, hy] = tecla(actual), golpe = ((t - t0 - .3) % paso) / paso;
+    const actual = cod[Math.min(cod.length - 1, Math.max(0, hecho - 1))] || "5", [hx, hy] = tecla(actual), golpe = t < tc ? 1 : ((t - tc) % paso) / paso;
     let teclas = ""; for (const n of "1234567890") { const [x, y] = tecla(n), on = n === actual && golpe < .35 && hecho > 0;
       teclas += `<rect x="${x - 50}" y="${y - 45}" width="100" height="90" rx="16" fill="${on ? '#ff4fd8' : '#2a0b45'}" stroke="#3ff0ff" stroke-width="6"/>
       <text x="${x}" y="${y + 22}" text-anchor="middle" font-family="Anton" font-size="62" fill="#fff">${n}</text>`; }
