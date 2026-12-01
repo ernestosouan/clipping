@@ -8,10 +8,9 @@
    "tipo": "titulo",
    "texto": "Oye, atento a estos tres secretos de GTA 6 que te van a dar una ventaja brutal.",
    "rotulo": "3 SECRETOS QUE DEBES CONOCER",
-   "icono": "estrella",
+   "icono": "mando",
    "visual": {
-    "tipo": "icono",
-    "etiqueta": "3 SECRETOS BRUTALES"
+    "tipo": "icono"
    }
   },
   {
@@ -20,9 +19,8 @@
    "rotulo": "SUBFUSIL GRATIS EN BALSERO",
    "icono": "caja_fuerte",
    "visual": {
-    "tipo": "codigo",
-    "valor": "1122",
-    "etiqueta": "CÓDIGO CAJA FUERTE"
+    "tipo": "icono",
+    "etiqueta": "CAJA FUERTE"
    }
   },
   {
@@ -62,8 +60,7 @@
    "rotulo": "MÁNDASELO A ESE AMIGO",
    "icono": "compartir",
    "visual": {
-    "tipo": "icono",
-    "etiqueta": "MÁNDASELO A TU AMIGO"
+    "tipo": "icono"
    }
   }
  ],

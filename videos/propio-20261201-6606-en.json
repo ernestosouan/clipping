@@ -8,19 +8,21 @@
    "tipo": "titulo",
    "texto": "Yo, listen up! These three GTA 6 secrets are gonna give you a massive head start.",
    "rotulo": "3 SECRETS YOU NEED TO KNOW",
-   "icono": "mando",
+   "icono": "estrella",
    "visual": {
-    "tipo": "icono"
+    "tipo": "icono",
+    "etiqueta": "3 GTA 6 SECRETS"
    }
   },
   {
    "tipo": "punto",
    "texto": "In Balsero, head to the roof of Saber Shipping. Punch in code 11 22 on the safe to snag a free suppressed SMG.",
    "rotulo": "FREE SMG IN BALSERO",
-   "icono": "mando",
+   "icono": "caja_fuerte",
    "visual": {
-    "tipo": "lugar",
-    "texto": "SABER SHIPPING FACILITY"
+    "tipo": "codigo",
+    "valor": "1122",
+    "etiqueta": "SAFE CODE 1122"
    }
   },
   {
@@ -46,12 +48,11 @@
    "tipo": "punto",
    "texto": "Make easy cash with Kenton. Find his six underwater treasures at Bobcat Key, like the Ivory Sundial, and sell them at his shop.",
    "rotulo": "CASH FROM SEA TREASURES",
-   "icono": "mando",
+   "icono": "tesoro",
    "visual": {
-    "tipo": "dato",
-    "valor": "6",
-    "unidad": "TREASURES",
-    "etiqueta": "BOBCAT KEY"
+    "tipo": "dibujo",
+    "svg": "<g><ellipse cx=\"0\" cy=\"50\" rx=\"160\" ry=\"60\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"40\" rx=\"160\" ry=\"60\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-30 40 L30 40 L0 -90 Z\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-100\" cy=\"20\" r=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"100\" cy=\"20\" r=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"70\" r=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "IVORY SUNDIAL"
    }
   },
   {
@@ -60,7 +61,8 @@
    "rotulo": "SEND THIS TO THAT FRIEND",
    "icono": "compartir",
    "visual": {
-    "tipo": "icono"
+    "tipo": "icono",
+    "etiqueta": "SHARE WITH FRIENDS"
    }
   }
  ],
