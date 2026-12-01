@@ -10,8 +10,8 @@ import video_propio
 SB, SK, KEY = os.environ["SUPABASE_URL"].rstrip("/"), os.environ["SUPABASE_SERVICE_KEY"], os.environ["LLM_API_KEY"]
 H = {"apikey": SK} if SK.startswith("sb_") else {"apikey": SK, "Authorization": f"Bearer {SK}"}
 ICONOS = ["dinero", "reloj", "policia", "mapa", "coche", "movil", "estrella", "casa", "mando", "compartir", "tesoro", "meteorito",
-          "tele", "consola", "casino", "avion", "barco", "personaje"]
-VISUALES = ("icono", "dato", "lugar", "lista", "comparacion")
+          "tele", "consola", "casino", "avion", "barco", "personaje", "caja_fuerte", "llave", "puerta"]
+VISUALES = ("icono", "dato", "lugar", "lista", "comparacion", "codigo", "dibujo")
 FORMATOS = ["«N cosas que GTA 6 no te explica» (3 a 5 trucos o mecánicas útiles)",
             "«¿Sabías que…?» (una sola curiosidad o secreto sorprendente, contado con intriga y con 2-3 detalles)",
             "«N secretos / easter eggs de GTA 6» (3 a 4, sin spoilers de la historia)",
@@ -115,6 +115,68 @@ GUION:
     print("pruebas comprobadas:", len(citas))
     return nuevo
 
+SVG_ETIQUETAS = {"g", "path", "circle", "ellipse", "rect", "line", "polyline", "polygon"}
+SVG_ATRIBUTOS = {"d", "cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points", "fill", "stroke",
+                 "stroke-width", "stroke-linecap", "stroke-linejoin", "opacity", "fill-opacity", "transform"}
+
+def sanear_svg(svg):
+    """Solo deja formas simples con atributos de una lista blanca (sin scripts, enlaces, imágenes, texto ni url()). None si no vale."""
+    import xml.etree.ElementTree as ET
+    svg = re.sub(r"(?is)^\s*<svg[^>]*>|</svg>\s*$", "", (svg or "").strip())
+    svg = re.sub(r'\sxmlns(:\w+)?="[^"]*"', "", svg)
+    if not svg or len(svg) > 12000: return None
+    try: raiz = ET.fromstring(f"<g>{svg}</g>")
+    except ET.ParseError: return None
+    piezas = list(raiz.iter())
+    if len(piezas) > 60: return None
+    for el in piezas:
+        if el.tag not in SVG_ETIQUETAS or (el.text or "").strip(): return None
+        for k, v in list(el.attrib.items()):
+            if k not in SVG_ATRIBUTOS or not re.fullmatch(r"[#\w\s.,()\-]{1,3000}", v) or re.search(r"url|script|expression", v, re.I): del el.attrib[k]
+    return "".join(ET.tostring(h, encoding="unicode") for h in raiz)
+
+def arte(g):
+    """DIRECTOR DE ARTE: decide para cada escena qué se ve, para que la imagen explique literalmente lo que dice la voz. Si el kit no tiene
+    el objeto (una ballena, un tejado, un coche fantasma…), lo dibuja en SVG. No toca el texto ni los datos."""
+    escenas = [{"i": i, "texto": e.get("texto", ""), "rotulo": e.get("rotulo", ""), "icono": e.get("icono"), "visual": e.get("visual")}
+               for i, e in enumerate(g["escenas"])]
+    prompt = f"""Eres director de arte de vídeos verticales animados (estética neón Vice City). Para cada escena decide la imagen que EXPLICA
+LITERALMENTE lo que dice la voz: si habla de una caja fuerte se ve una caja fuerte; si dice un código, un teclado tecleándolo; si habla de
+una ballena, una ballena. Kit de iconos animados: {', '.join(ICONOS)}.
+Opciones por escena:
+- Dejar el visual actual si ya enseña exactamente lo que se dice (dato, lugar, lista y comparacion casi siempre se quedan).
+- {{"tipo": "icono", "etiqueta": "..."}} + "icono" del kit, si el kit tiene ESE objeto.
+- {{"tipo": "codigo", "valor": "solo dígitos que aparecen en la frase", "etiqueta": "..."}} si se dice un código o combinación.
+- {{"tipo": "dibujo", "svg": "...", "etiqueta": "..."}} si el objeto principal NO está en el kit: dibújalo tú en SVG plano estilo icono
+  cartoon: SOLO <g>, <path>, <circle>, <ellipse>, <rect>, <line>, <polyline>, <polygon>; centrado en 0,0 y dentro de ±250; colores
+  #ff4fd8 #3ff0ff #ffd400 #7ed957 #f2c09a #ffffff #2a0b45 con contorno stroke="#14041f" stroke-width="8"; máximo 35 formas; sin texto,
+  sin <svg>, sin scripts. Que se reconozca al instante.
+No repitas el mismo icono en escenas seguidas. Las etiquetas son 1-4 PALABRAS en MAYÚSCULAS en el idioma del texto.
+Responde SOLO con JSON: {{"escenas": [{{"i": 0, "icono": "...", "visual": {{...}}}}, ...]}}
+ESCENAS:
+{json.dumps(escenas, ensure_ascii=False)}"""
+    try:
+        m = re.search(r"\{.*\}", gemini(prompt), re.S); r = json.loads(m.group(0))
+    except Exception as ex:
+        print("arte: sin cambios (", str(ex)[:120], ")"); return g
+    cambios = 0
+    for x in r.get("escenas") or []:
+        try: e = g["escenas"][int(x.get("i"))]
+        except (ValueError, TypeError, IndexError): continue
+        v = x.get("visual") if isinstance(x.get("visual"), dict) else None
+        if x.get("icono") in ICONOS: e["icono"] = x["icono"]
+        if not v or v.get("tipo") not in VISUALES: continue
+        if v["tipo"] == "dibujo":
+            v["svg"] = sanear_svg(v.get("svg"))
+            if not v["svg"]: continue
+        if v["tipo"] == "codigo":
+            v["valor"] = re.sub(r"\D", "", str(v.get("valor", "")))[:6]
+            if len(v["valor"]) < 2 or v["valor"] not in re.sub(r"\D", "", e.get("texto", "")): continue  # el código tiene que decirse
+        if e.get("tipo") == "titulo" and v["tipo"] not in ("icono", "dibujo"): continue
+        e["visual"] = v; cambios += 1
+    print("arte: visuales decididos", cambios, "| dibujos", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "dibujo"))
+    return g
+
 def guion_nuevo(hechos, n=0):
     hoy = datetime.date.today()
     formato = FORMATOS[(hoy.toordinal() * 2 + n) % len(FORMATOS)]  # los 2 vídeos del día con formatos distintos
@@ -137,6 +199,7 @@ VISUAL de cada escena (lo que se ve tiene que EXPLICAR lo que se dice; usa varie
 - {{"tipo": "lugar", "texto": "NOMBRE DEL SITIO"}} → cuando se dice dónde está algo en el mapa.
 - {{"tipo": "lista", "items": [{{"icono": "...", "texto": "1-2 PALABRAS"}}, …]}} → 2-3 cosas que se enumeran en la frase.
 - {{"tipo": "comparacion", "a": {{"icono": "...", "texto": "..."}}, "b": {{"icono": "...", "texto": "..."}}}} → antes/después, esto vs aquello.
+- {{"tipo": "codigo", "valor": "1122", "etiqueta": "2-4 PALABRAS"}} → cuando se dice un código, contraseña numérica o combinación (sale un teclado y una mano tecleándolo; el número tiene que estar en la frase).
 - {{"tipo": "icono", "etiqueta": "2-4 PALABRAS"}} → una sola cosa (usa el "icono" de la escena).
 Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
 {{"tema": "frase corta que identifique el tema para no repetirlo", "fuente": "url de la fuente principal usada",
@@ -157,7 +220,7 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
     g = json.loads(m.group(0))
     pal = sum(len(e.get("texto", "").split()) for e in g.get("escenas", []))
     if not (3 <= len(g.get("escenas", [])) <= 8) or not (45 <= pal <= 130): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
-    g = revisar(g, bloque)
+    g = arte(revisar(g, bloque))
     for e in g["escenas"]:
         if e.get("icono") not in ICONOS: e["icono"] = "mando"
         v = e.get("visual") if isinstance(e.get("visual"), dict) else {}
@@ -166,6 +229,8 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
             if isinstance(it, dict) and it and it.get("icono") not in ICONOS: it["icono"] = e["icono"]
         if v["tipo"] == "dato" and not re.match(r"^\d+([.,]\d+)?$", str(v.get("valor", "")).strip()): v = {"tipo": "icono", "etiqueta": v.get("etiqueta", "")}
         if v["tipo"] == "lista" and len(v.get("items") or []) < 2: v = {"tipo": "icono"}
+        if v["tipo"] == "codigo" and not re.sub(r"\D", "", str(v.get("valor", ""))): v = {"tipo": "icono", "etiqueta": v.get("etiqueta", "")}
+        if v["tipo"] == "dibujo" and not v.get("svg"): v = {"tipo": "icono", "etiqueta": v.get("etiqueta", "")}
         e["visual"] = v
         e["rotulo"] = re.sub(r"[^\w ÁÉÍÓÚÜÑáéíóúüñ0-9¿?¡!.,:%$'-]", "", e.get("rotulo", "")).upper()[:60]
     g.update({"id": f"propio-{hoy:%Y%m%d}-{int(time.time()) % 10000}", "idioma": "es", "fuentes": ([g["fuente"]] if g.get("fuente") else []) + fuentes[:6]})
@@ -175,7 +240,7 @@ def version_ingles(g):
     """Misma historia, adaptada al inglés natural de TikTok (sin añadir datos)."""
     prompt = f"""Adapt this Spanish TikTok script about GTA 6 into natural, casual American English for a gaming facts account.
 Keep EXACTLY the same facts and scene structure (same number of scenes, same "tipo", "n", "de", "icono" and "visual" structure); do not add or change any fact.
-Translate only the visible words inside "visual" (etiqueta, texto, unidad) into short UPPERCASE English; keep numbers and icons.
+Translate only the visible words inside "visual" (etiqueta, texto, unidad) into short UPPERCASE English; keep numbers, icons and any "svg" untouched.
 Same length (spoken 25-40 s). "rotulo" in UPPERCASE English, max 6 words. Last scene: "Send this to that friend who..." style.
 "titulo": 40-70 characters with 1 emoji at the end. "caption": hook line with emoji, a line inviting to share, then #gta6 #gtavi + 2-3 niche English hashtags (max 5).
 Return ONLY valid JSON with keys: tema, titulo, caption, escenas.
@@ -185,6 +250,8 @@ Return ONLY valid JSON with keys: tema, titulo, caption, escenas.
     if len(e.get("escenas", [])) != len(g["escenas"]): raise ValueError("la versión inglesa no tiene las mismas escenas")
     for a_, b_ in zip(e["escenas"], g["escenas"]):
         if not isinstance(a_.get("visual"), dict) or a_["visual"].get("tipo") != (b_.get("visual") or {}).get("tipo"): a_["visual"] = b_.get("visual", {"tipo": "icono"})
+        for k in ("svg", "valor"):  # el dibujo y el código se copian tal cual del guion español (ya saneados)
+            if k in (b_.get("visual") or {}): a_["visual"][k] = b_["visual"][k]
         a_["icono"] = b_.get("icono", "mando"); a_["rotulo"] = re.sub(r"[^\w ?!.,:%$'-]", "", a_.get("rotulo", "")).upper()[:60]
     return {**g, **{k: e[k] for k in ("titulo", "caption", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}
 

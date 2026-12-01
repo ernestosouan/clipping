@@ -135,6 +135,18 @@ function icono(nombre, t, t0) {
      <path d="M-260 130 Q -200 110 -140 130 T -20 130 T 100 130 T 220 130" stroke="#3ff0ff" stroke-width="10" fill="none"/>`);
   if (nombre === "personaje") return g(halo + `<circle cy="-90" r="70" fill="#f2c09a" stroke="#14041f" stroke-width="10"/><path d="M-70 -110 Q 0 -190 70 -110 Q 40 -150 0 -150 Q -40 -150 -70 -110 Z" fill="#14041f"/>
      <rect x="-28" y="-80" width="56" height="10" rx="5" fill="#14041f"/><path d="M-150 160 Q -140 0 0 0 Q 140 0 150 160 Z" fill="#ff4fd8" stroke="#14041f" stroke-width="10"/>`);
+  if (nombre === "caja_fuerte") { const ab = ease((t - t0 - .9) / .6), giro = Math.min(1, (t - t0) / .9) * 540;
+     return g(halo + `<rect x="-170" y="-170" width="340" height="340" rx="26" fill="#3a3f55" stroke="#14041f" stroke-width="12"/>
+     <rect x="-140" y="-140" width="280" height="280" rx="16" fill="#ffd400" opacity="${ab}"/>
+     ${ab > 0 ? `<g opacity="${ab}">${[...Array(5)].map((_, i) => `<rect x="${-90 + i * 36}" y="${40 - i * 10}" width="30" height="80" rx="4" fill="#7ed957" stroke="#14041f" stroke-width="5"/>`).join("")}</g>` : ""}
+     <g transform="translate(-140,0) scale(${1 - .85 * ab},1) translate(140,0)"><rect x="-140" y="-140" width="280" height="280" rx="16" fill="#555b78" stroke="#14041f" stroke-width="10"/>
+     <g transform="rotate(${giro})"><circle r="70" fill="#c9cede" stroke="#14041f" stroke-width="10"/>${[...Array(12)].map((_, i) => `<line x1="0" y1="-62" x2="0" y2="-48" stroke="#14041f" stroke-width="6" transform="rotate(${i * 30})"/>`).join("")}
+     <rect x="-8" y="-40" width="16" height="80" rx="8" fill="#14041f"/></g><rect x="90" y="-30" width="22" height="60" rx="8" fill="#c9cede" stroke="#14041f" stroke-width="6"/></g>`); }
+  if (nombre === "llave") return g(halo + `<g transform="rotate(${-30 + 30 * Math.sin((t - t0) * 2)})"><circle cx="-110" r="70" fill="#ffd400" stroke="#14041f" stroke-width="12"/><circle cx="-110" r="28" fill="#2a0b45"/>
+     <rect x="-50" y="-22" width="230" height="44" rx="10" fill="#ffd400" stroke="#14041f" stroke-width="10"/><rect x="120" y="18" width="26" height="50" fill="#ffd400" stroke="#14041f" stroke-width="8"/><rect x="160" y="18" width="20" height="36" fill="#ffd400" stroke="#14041f" stroke-width="8"/></g>`);
+  if (nombre === "puerta") { const ab = ease((t - t0 - .3) / .7);
+     return g(halo + `<rect x="-120" y="-190" width="240" height="380" fill="#ffd27a"/><rect x="-140" y="-210" width="280" height="420" fill="none" stroke="#14041f" stroke-width="14"/>
+     <g transform="translate(-120,0) scale(${1 - .8 * ab},1) translate(120,0)"><rect x="-120" y="-190" width="240" height="380" fill="#b02f97" stroke="#14041f" stroke-width="10"/><circle cx="80" cy="10" r="16" fill="#ffd400"/></g>`); }
   // título: mando
   return g(halo + `<path d="M-190 -40 C -230 -60 -260 120 -200 150 C -150 175 -120 90 -60 90 L 60 90 C 120 90 150 175 200 150 C 260 120 230 -60 190 -40 C 120 -90 -120 -90 -190 -40 Z" fill="#2a0b45" stroke="#3ff0ff" stroke-width="12"/>
      <circle cx="-110" cy="10" r="38" fill="#3ff0ff"/><circle cx="110" cy="-20" r="20" fill="#ff4fd8"/><circle cx="150" cy="20" r="20" fill="#ffd400"/>
@@ -158,6 +170,29 @@ function visual(e, t) {
     return base(e.icono || "mando", t, t0, 540, 640, .55) + `<div style="position:absolute;left:0;right:0;top:820px;text-align:center;transform:scale(${k});
       font-size:260px;line-height:1;color:#fff;text-shadow:0 0 30px #3ff0ff,0 10px 0 #2a0b45">${(num * p).toFixed(dec)}<span style="font-size:120px;color:#ffd400"> ${v.unidad || ""}</span></div>`
       + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .5) : "");
+  }
+  if (v.tipo === "codigo") {  // teclado numérico + mano que teclea el código, dígito a dígito
+    const cod = String(v.valor || "").replace(/\D/g, "").slice(0, 6), k = pop(t, t0, .35);
+    const paso = Math.min(.55, (d - .6) / Math.max(1, cod.length)), hecho = Math.max(0, Math.min(cod.length, Math.floor((t - t0 - .3) / paso) + 1));
+    const tecla = n => { const i = n === "0" ? 10 : +n - 1; return [(i % 3 - 1) * 120, Math.floor(i / 3) * 110 - 110]; };
+    const actual = cod[Math.min(cod.length - 1, Math.max(0, hecho - 1))] || "5", [hx, hy] = tecla(actual), golpe = ((t - t0 - .3) % paso) / paso;
+    let teclas = ""; for (const n of "1234567890") { const [x, y] = tecla(n), on = n === actual && golpe < .35 && hecho > 0;
+      teclas += `<rect x="${x - 50}" y="${y - 45}" width="100" height="90" rx="16" fill="${on ? '#ff4fd8' : '#2a0b45'}" stroke="#3ff0ff" stroke-width="6"/>
+      <text x="${x}" y="${y + 22}" text-anchor="middle" font-family="Anton" font-size="62" fill="#fff">${n}</text>`; }
+    const pant = (cod.slice(0, hecho) + "_".repeat(Math.max(0, cod.length - hecho))).split("").join(" ");
+    return `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(540,900) scale(${k})">
+      <rect x="-200" y="-330" width="400" height="660" rx="34" fill="#14041f" stroke="#3ff0ff" stroke-width="10"/>
+      <rect x="-170" y="-300" width="340" height="110" rx="14" fill="#0b2a2e" stroke="#3ff0ff" stroke-width="4"/>
+      <text x="0" y="-222" text-anchor="middle" font-family="Anton" font-size="78" fill="${hecho >= cod.length ? '#7ed957' : '#3ff0ff'}">${pant}</text>
+      <g transform="translate(0,80)">${teclas}</g>
+      <g transform="translate(${hx + 40},${hy + 140 + (golpe < .35 ? 0 : 30)}) rotate(-20)">
+        <path d="M-18 0 L -18 -120 Q 0 -150 18 -120 L 18 -30 L 60 -40 Q 90 -40 90 -10 L 90 90 Q 90 140 40 150 L -30 150 Q -70 140 -80 90 L -90 20 Q -90 -10 -60 -5 Z" fill="#f2c09a" stroke="#14041f" stroke-width="9"/></g></g></svg>`
+      + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1260, t, t0 + .4) : "");
+  }
+  if (v.tipo === "dibujo" && v.svg) {  // ilustración a medida del director de arte (SVG estático y saneado), con movimiento
+    const k = pop(t, t0, .45), ent = 1 - ease((t - t0) / .4), bob = Math.sin((t - t0) * 2.4) * 10;
+    return `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(${540 + ent * 400},${830 + bob}) rotate(${ent * -20 + Math.sin((t - t0) * 1.7) * 2}) scale(${k})">
+      <circle r="270" fill="#ff2fb4" opacity=".14"/>${v.svg}</g></svg>` + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1130, t, t0 + .6) : "");
   }
   if (v.tipo === "lugar") {  // mapa con chincheta que cae y nombre del sitio
     const caida = ease((t - t0 - .2) / .5), y = 760 - 260 * (1 - caida);
