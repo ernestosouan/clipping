@@ -187,6 +187,9 @@ def subir(local, remoto):
 
 def main():
     fallos, total = 0, int(ajuste("propios_por_dia", "2"))
+    en_cola = len(sb("GET", "clips?estado=eq.LISTO&idioma=eq.es&klap_project_id=like.propio-*&select=id"))
+    total = max(0, total - en_cola)  # si ya hay vídeos propios esperando, se hacen solo los que faltan (ahorra minutos)
+    if not total: print(f"ya hay {en_cola} vídeos propios en cola: hoy no hace falta generar"); return
     for n in range(total):
         print(f"=== vídeo propio {n + 1}")
         try: uno(n)
