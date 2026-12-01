@@ -8,21 +8,19 @@
    "tipo": "titulo",
    "texto": "Oye, atento a estos tres secretos de GTA 6 que te van a dar una ventaja brutal.",
    "rotulo": "3 SECRETOS QUE DEBES CONOCER",
-   "icono": "consola",
+   "icono": "mando",
    "visual": {
-    "tipo": "icono",
-    "etiqueta": "SECRETOS GTA 6"
+    "tipo": "icono"
    }
   },
   {
    "tipo": "punto",
    "texto": "En Balsero, entra por el tejado de Saber Shipping. Usa el código 11 22 en la caja fuerte y llévate un subfusil con silenciador gratis.",
    "rotulo": "SUBFUSIL GRATIS EN BALSERO",
-   "icono": "caja_fuerte",
+   "icono": "mando",
    "visual": {
-    "tipo": "codigo",
-    "valor": "1122",
-    "etiqueta": "CÓDIGO CAJA FUERTE"
+    "tipo": "lugar",
+    "texto": "SABER SHIPPING FACILITY"
    }
   },
   {
@@ -31,16 +29,24 @@
    "rotulo": "COCHE GRATIS EN EL MUELLE",
    "icono": "coche",
    "visual": {
-    "tipo": "codigo",
-    "valor": "8046",
-    "etiqueta": "CÓDIGO"
+    "tipo": "lista",
+    "items": [
+     {
+      "icono": "coche",
+      "texto": "CHINO ROJO"
+     },
+     {
+      "icono": "mando",
+      "texto": "CÓDIGO 8046"
+     }
+    ]
    }
   },
   {
    "tipo": "punto",
    "texto": "Haz dinero con Kenton. Recupera sus seis tesoros bajo el mar en Bobcat Key, como el Reloj de Sol de Marfil, y véndeselos en su tienda.",
    "rotulo": "DINERO CON TESOROS MARINOS",
-   "icono": "tesoro",
+   "icono": "mando",
    "visual": {
     "tipo": "dato",
     "valor": "6",
@@ -54,8 +60,7 @@
    "rotulo": "MÁNDASELO A ESE AMIGO",
    "icono": "compartir",
    "visual": {
-    "tipo": "icono",
-    "etiqueta": "COMPÁRTELO"
+    "tipo": "icono"
    }
   }
  ],
