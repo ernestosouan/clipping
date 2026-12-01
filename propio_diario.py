@@ -158,7 +158,7 @@ ESCENAS:
     try:
         m = re.search(r"\{.*\}", gemini(prompt), re.S); r = json.loads(m.group(0))
     except Exception as ex:
-        print("arte: sin cambios (", str(ex)[:120], ")"); return g
+        print("arte: IA sin respuesta (", str(ex)[:120], ")"); r = {}
     cambios = 0
     for x in r.get("escenas") or []:
         try: e = g["escenas"][int(x.get("i"))]
@@ -174,6 +174,12 @@ ESCENAS:
             if len(v["valor"]) < 2 or v["valor"] not in re.sub(r"\D", "", e.get("texto", "")): continue  # el código tiene que decirse
         if e.get("tipo") == "titulo" and v["tipo"] not in ("icono", "dibujo"): continue
         e["visual"] = v; cambios += 1
+    # REGLA FIJA (no depende de la IA): si la voz dice un código seguido de números, siempre se ve el teclado tecleándolo
+    for e in g["escenas"]:
+        m = re.search(r"(c[oó]digo|code|combinaci[oó]n|combination|contraseña|password|\bpin\b)\D{0,12}(\d[\d .-]{0,10}\d)", e.get("texto", ""), re.I)
+        if m and e.get("tipo") != "titulo" and (e.get("visual") or {}).get("tipo") != "codigo":
+            e["visual"] = {"tipo": "codigo", "valor": re.sub(r"\D", "", m.group(2))[:6], "etiqueta": (e.get("visual") or {}).get("etiqueta") or m.group(1).upper()}
+            if e.get("icono") not in ("caja_fuerte", "puerta", "llave", "movil", "coche"): e["icono"] = "caja_fuerte"
     print("arte: visuales decididos", cambios, "| dibujos", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "dibujo"))
     return g
 
