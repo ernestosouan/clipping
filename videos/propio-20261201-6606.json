@@ -8,9 +8,10 @@
    "tipo": "titulo",
    "texto": "Oye, atento a estos tres secretos de GTA 6 que te van a dar una ventaja brutal.",
    "rotulo": "3 SECRETOS QUE DEBES CONOCER",
-   "icono": "mando",
+   "icono": "consola",
    "visual": {
-    "tipo": "icono"
+    "tipo": "icono",
+    "etiqueta": "SECRETOS GTA 6"
    }
   },
   {
@@ -19,8 +20,9 @@
    "rotulo": "SUBFUSIL GRATIS EN BALSERO",
    "icono": "caja_fuerte",
    "visual": {
-    "tipo": "icono",
-    "etiqueta": "CAJA FUERTE"
+    "tipo": "codigo",
+    "valor": "1122",
+    "etiqueta": "CÓDIGO CAJA FUERTE"
    }
   },
   {
@@ -29,17 +31,9 @@
    "rotulo": "COCHE GRATIS EN EL MUELLE",
    "icono": "coche",
    "visual": {
-    "tipo": "lista",
-    "items": [
-     {
-      "icono": "coche",
-      "texto": "CHINO ROJO"
-     },
-     {
-      "icono": "mando",
-      "texto": "CÓDIGO 8046"
-     }
-    ]
+    "tipo": "codigo",
+    "valor": "8046",
+    "etiqueta": "CÓDIGO"
    }
   },
   {
@@ -60,7 +54,8 @@
    "rotulo": "MÁNDASELO A ESE AMIGO",
    "icono": "compartir",
    "visual": {
-    "tipo": "icono"
+    "tipo": "icono",
+    "etiqueta": "COMPÁRTELO"
    }
   }
  ],

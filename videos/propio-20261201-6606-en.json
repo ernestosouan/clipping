@@ -31,17 +31,9 @@
    "rotulo": "FREE CAR AT THE DOCKS",
    "icono": "coche",
    "visual": {
-    "tipo": "lista",
-    "items": [
-     {
-      "icono": "coche",
-      "texto": "RED CHINO"
-     },
-     {
-      "icono": "mando",
-      "texto": "CODE 8046"
-     }
-    ]
+    "tipo": "codigo",
+    "valor": "8046",
+    "etiqueta": "CODE"
    }
   },
   {
@@ -50,9 +42,10 @@
    "rotulo": "CASH FROM SEA TREASURES",
    "icono": "tesoro",
    "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><ellipse cx=\"0\" cy=\"50\" rx=\"160\" ry=\"60\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"40\" rx=\"160\" ry=\"60\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-30 40 L30 40 L0 -90 Z\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-100\" cy=\"20\" r=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"100\" cy=\"20\" r=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"70\" r=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "IVORY SUNDIAL"
+    "tipo": "dato",
+    "valor": "6",
+    "unidad": "TREASURES",
+    "etiqueta": "BOBCAT KEY"
    }
   },
   {
