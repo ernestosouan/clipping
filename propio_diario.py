@@ -11,7 +11,8 @@ SB, SK, KEY = os.environ["SUPABASE_URL"].rstrip("/"), os.environ["SUPABASE_SERVI
 H = {"apikey": SK} if SK.startswith("sb_") else {"apikey": SK, "Authorization": f"Bearer {SK}"}
 ICONOS = ["dinero", "reloj", "policia", "mapa", "coche", "movil", "estrella", "casa", "mando", "compartir", "tesoro", "meteorito",
           "tele", "consola", "casino", "avion", "barco", "personaje", "caja_fuerte", "llave", "puerta"]
-VISUALES = ("icono", "dato", "lugar", "lista", "comparacion", "codigo", "dibujo")
+VISUALES = ("icono", "dato", "lugar", "lista", "comparacion", "codigo", "dibujo", "escena", "ajuste")
+FONDOS = ["casa", "interior", "calle", "playa", "muelle", "bosque", "cueva", "tienda", "garaje", "tejado"]
 FORMATOS = [  # patrón de @d3trasdelmundo (dic 2026): lo que se puede HACER con premio concreto arrasa; las curiosidades sueltas no
     "«Ruta a un premio»: un premio concreto (dinero con cifra, arma, coche o objeto único) y los pasos EXACTOS para conseguirlo en 4-6 pasos: sitio, por dónde entrar sin que te vean, código, qué coger; y un detalle misterioso por el camino",
     "«Ajustes que arreglan un problema» (3-4 ajustes con el menú exacto, p. ej. «por esto chocas tanto: 4 ajustes para conducir mejor»)",
@@ -141,18 +142,25 @@ def arte(g):
     el objeto (una ballena, un tejado, un coche fantasma…), lo dibuja en SVG. No toca el texto ni los datos."""
     escenas = [{"i": i, "texto": e.get("texto", ""), "rotulo": e.get("rotulo", ""), "icono": e.get("icono"), "visual": e.get("visual")}
                for i, e in enumerate(g["escenas"])]
-    prompt = f"""Eres director de arte de vídeos verticales animados (estética neón Vice City). Para cada escena decide la imagen que EXPLICA
-LITERALMENTE lo que dice la voz: si habla de una caja fuerte se ve una caja fuerte; si dice un código, un teclado tecleándolo; si habla de
-una ballena, una ballena. Kit de iconos animados: {', '.join(ICONOS)}.
+    prompt = f"""Eres director de arte de vídeos verticales animados, estilo cartoon plano (como @d3trasdelmundo). Para cada escena decide la
+imagen que EXPLICA LITERALMENTE lo que dice la voz. Lo que mejor funciona: ESCENAS DIBUJADAS con un personaje haciendo el paso.
 Opciones por escena:
-- Dejar el visual actual si ya enseña exactamente lo que se dice (dato, lugar, lista y comparacion casi siempre se quedan).
-- {{"tipo": "icono", "etiqueta": "..."}} + "icono" del kit, si el kit tiene ESE objeto.
-- {{"tipo": "codigo", "valor": "solo dígitos que aparecen en la frase", "etiqueta": "..."}} si se dice un código o combinación.
-- {{"tipo": "dibujo", "svg": "...", "etiqueta": "..."}} si el objeto principal NO está en el kit: dibújalo tú en SVG plano estilo icono
-  cartoon: SOLO <g>, <path>, <circle>, <ellipse>, <rect>, <line>, <polyline>, <polygon>; centrado en 0,0 y dentro de ±250; colores
-  #ff4fd8 #3ff0ff #ffd400 #7ed957 #f2c09a #ffffff #2a0b45 con contorno stroke="#14041f" stroke-width="8"; máximo 35 formas; sin texto,
-  sin <svg>, sin scripts. Que se reconozca al instante.
-No repitas el mismo icono en escenas seguidas. Las etiquetas son 1-4 PALABRAS en MAYÚSCULAS en el idioma del texto.
+- {{"tipo": "escena", "fondo": uno de {FONDOS}, "objeto": icono del kit o null, "personaje": true/false, "accion": "senalar"|"coger"|"andar", "etiqueta": "..."}}
+  → la opción por defecto para cada paso de una ruta (ir a un sitio, entrar, coger algo). Elige el fondo que más se parezca al sitio
+  (casa junto al lago → casa; oficina/almacén por dentro → interior; contenedores/puerto → muelle; azotea → tejado; pantano o bosque → bosque;
+  cueva o bajo el agua → cueva; minisúper o tienda → tienda; coche guardado → garaje; ciudad → calle; costa o isla → playa).
+  "objeto" = lo que hay que coger o mirar (dinero, caja_fuerte, coche, llave, puerta, tesoro…). Si el objeto no está en el kit, en vez de
+  "objeto" pon "svg" con un dibujo tuyo (reglas del svg abajo).
+- {{"tipo": "ajuste", "menu": "CÁMARA", "opcion": "ALTURA EN VEHÍCULOS", "valor": "ALTA" o "10" o "DESACTIVADO"}} → cuando la voz dice un ajuste del menú.
+- {{"tipo": "codigo", "valor": "solo dígitos que aparecen en la frase", "fondo": "...", "objeto": "caja_fuerte", "etiqueta": "..."}} → si se dice un código
+  o combinación: primero se ve la escena con el objeto y, cuando la voz dice el código, el teclado con la mano.
+- {{"tipo": "dato", "valor": "70000", "unidad": "$", "etiqueta": "..."}} → para la cifra del premio (sobre todo en el gancho o al final).
+- Deja dato, lugar, lista o comparacion si ya enseñan exactamente lo que se dice.
+- {{"tipo": "icono", "etiqueta": "..."}} + "icono" del kit, o {{"tipo": "dibujo", "svg": "...", "etiqueta": "..."}}, para escenas sueltas.
+Kit de iconos: {', '.join(ICONOS)}.
+Reglas del svg: SOLO <g>, <path>, <circle>, <ellipse>, <rect>, <line>, <polyline>, <polygon>; centrado en 0,0 y dentro de ±250; colores
+#ff4fd8 #3ff0ff #ffd400 #7ed957 #f2c09a #ffffff #2a0b45 con stroke="#14041f" stroke-width="8"; máximo 35 formas; sin texto ni scripts.
+No repitas el mismo fondo en escenas seguidas si el sitio cambia. Etiquetas: 1-4 PALABRAS en MAYÚSCULAS en el idioma del texto.
 Responde SOLO con JSON: {{"escenas": [{{"i": 0, "icono": "...", "visual": {{...}}}}, ...]}}
 ESCENAS:
 {json.dumps(escenas, ensure_ascii=False)}"""
@@ -170,18 +178,33 @@ ESCENAS:
         if v["tipo"] == "dibujo":
             v["svg"] = sanear_svg(v.get("svg"))
             if not v["svg"]: continue
+        if v["tipo"] == "escena":
+            if v.get("fondo") not in FONDOS: v["fondo"] = "calle"
+            if v.get("objeto") not in ICONOS: v.pop("objeto", None)
+            if v.get("svg"): v["svg"] = sanear_svg(v["svg"]) or None
+            if not v.get("svg"): v.pop("svg", None)
+            v["personaje"] = v.get("personaje") is not False
+            if v.get("accion") not in ("senalar", "coger", "andar"): v["accion"] = "senalar"
+        if v["tipo"] == "ajuste":
+            v = {"tipo": "ajuste", **{k: re.sub(r"[<>&\"]", "", str(v.get(k, ""))).upper()[:28] for k in ("menu", "opcion", "valor")}}
+            if not v["opcion"] or not v["valor"]: continue
         if v["tipo"] == "codigo":
             v["valor"] = re.sub(r"\D", "", str(v.get("valor", "")))[:6]
             if len(v["valor"]) < 2 or v["valor"] not in re.sub(r"\D", "", e.get("texto", "")): continue  # el código tiene que decirse
-        if e.get("tipo") == "titulo" and v["tipo"] not in ("icono", "dibujo"): continue
+            if v.get("fondo") not in FONDOS: v.pop("fondo", None)
+            if v.get("objeto") not in ICONOS: v.pop("objeto", None)
+        if e.get("tipo") == "titulo" and v["tipo"] not in ("icono", "dibujo", "escena", "dato"): continue
         e["visual"] = v; cambios += 1
     # REGLA FIJA (no depende de la IA): si la voz dice un código seguido de números, siempre se ve el teclado tecleándolo
     for e in g["escenas"]:
         m = re.search(r"(c[oó]digo|code|combinaci[oó]n|combination|contraseña|password|\bpin\b)\D{0,12}(\d[\d .-]{0,10}\d)", e.get("texto", ""), re.I)
         if m and e.get("tipo") != "titulo" and (e.get("visual") or {}).get("tipo") != "codigo":
-            e["visual"] = {"tipo": "codigo", "valor": re.sub(r"\D", "", m.group(2))[:6], "etiqueta": (e.get("visual") or {}).get("etiqueta") or m.group(1).upper()}
+            antes = e.get("visual") or {}
+            e["visual"] = {"tipo": "codigo", "valor": re.sub(r"\D", "", m.group(2))[:6], "etiqueta": antes.get("etiqueta") or m.group(1).upper()}
+            if antes.get("tipo") == "escena":  # antes del teclado se ve la escena (el sitio, el personaje y la caja fuerte)
+                e["visual"].update({k: antes[k] for k in ("fondo", "objeto") if antes.get(k)})
             if e.get("icono") not in ("caja_fuerte", "puerta", "llave", "movil", "coche"): e["icono"] = "caja_fuerte"
-    print("arte: visuales decididos", cambios, "| dibujos", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "dibujo"))
+    print("arte: visuales decididos", cambios, "| escenas", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "escena"), "| dibujos", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "dibujo"))
     return g
 
 def guion_nuevo(hechos, n=0):
@@ -256,7 +279,7 @@ def version_ingles(g):
     """Misma historia, adaptada al inglés natural de TikTok (sin añadir datos)."""
     prompt = f"""Adapt this Spanish TikTok script about GTA 6 into natural, casual American English for a gaming facts account.
 Keep EXACTLY the same facts and scene structure (same number of scenes, same "tipo", "n", "de", "icono" and "visual" structure); do not add or change any fact.
-Translate only the visible words inside "visual" (etiqueta, texto, unidad) into short UPPERCASE English; keep numbers, icons and any "svg" untouched.
+Translate only the visible words inside "visual" (etiqueta, texto, unidad, menu, opcion, and valor only when it is a word) into short UPPERCASE English; keep numbers, icons and any "svg" untouched.
 Same length (spoken 45-65 s). "rotulo" in UPPERCASE English, max 6 words. Last scene: "Send this to that friend who..." style.
 "titulo": headline 40-80 characters with the prize and number, no emojis. "pregunta": short question to spark comments. "hashtags": #gta6 #gtavi + 3 niche English hashtags.
 Return ONLY valid JSON with keys: tema, titulo, pregunta, hashtags, escenas.
@@ -266,7 +289,7 @@ Return ONLY valid JSON with keys: tema, titulo, pregunta, hashtags, escenas.
     if len(e.get("escenas", [])) != len(g["escenas"]): raise ValueError("la versión inglesa no tiene las mismas escenas")
     for a_, b_ in zip(e["escenas"], g["escenas"]):
         if not isinstance(a_.get("visual"), dict) or a_["visual"].get("tipo") != (b_.get("visual") or {}).get("tipo"): a_["visual"] = b_.get("visual", {"tipo": "icono"})
-        for k in ("svg", "valor"):  # el dibujo y el código se copian tal cual del guion español (ya saneados)
+        for k in ("svg", "valor", "fondo", "objeto", "personaje", "accion"):  # dibujo, código y escena se copian tal cual del guion español (ya saneados)
             if k in (b_.get("visual") or {}): a_["visual"][k] = b_["visual"][k]
         a_["icono"] = b_.get("icono", "mando"); a_["rotulo"] = re.sub(r"[^\w ?!.,:%$'-]", "", a_.get("rotulo", "")).upper()[:60]
     en = {**g, **{k: e.get(k, g.get(k)) for k in ("titulo", "pregunta", "hashtags", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}

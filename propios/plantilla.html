@@ -164,6 +164,8 @@ function etiqueta(txt, x, y, t, t0, color = "#ffd400") {
 }
 function visual(e, t) {
   const v = e.visual || {}, d = Math.max(1.2, e.t1 - e.t0), t0 = e.t0;
+  if (v.tipo === "escena") return escena(e, t);
+  if (v.tipo === "ajuste") return ajuste(e, t);
   if (v.tipo === "dato") {  // número grande que sube
     const num = parseFloat(String(v.valor).replace(",", ".")) || 0, p = ease((t - t0) / Math.min(1.4, d * .5));
     const dec = String(v.valor).includes(".") || String(v.valor).includes(",") ? 1 : 0, k = pop(t, t0, .4);
@@ -180,7 +182,9 @@ function visual(e, t) {
       const dg = String(P[j].w).replace(/\D/g, ""); if (!dg) break; acum += dg; if (cod.startsWith(acum) && acum.length >= Math.min(2, cod.length)) { tc = P[i].t0; break; } if (!cod.startsWith(acum)) break; } }
     if (tc === null) tc = t0 + .3;
     const ent = tc - .45;
-    if (t < ent) return base(e.icono || "caja_fuerte", t, t0, 540, 800, .7) + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .4) : "");
+    const fondoEsc = v.fondo ? escena({ ...e, visual: { tipo: "escena", fondo: v.fondo, objeto: v.objeto || e.icono || "caja_fuerte", accion: "senalar", etiqueta: t < ent ? v.etiqueta : "" } }, t) : "";
+    if (t < ent) return fondoEsc || base(e.icono || "caja_fuerte", t, t0, 540, 800, .7) + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .4) : "");
+    const capa = fondoEsc ? fondoEsc + `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#0a0612" opacity="${.55 * ease((t - ent) / .3)}"/></svg>` : "";
     const k = pop(t, ent, .35), paso = .32, hecho = Math.max(0, Math.min(cod.length, Math.floor((t - tc) / paso) + 1));
     const tecla = n => { const i = n === "0" ? 10 : +n - 1; return [(i % 3 - 1) * 120, Math.floor(i / 3) * 110 - 110]; };
     const actual = cod[Math.min(cod.length - 1, Math.max(0, hecho - 1))] || "5", [hx, hy] = tecla(actual), golpe = t < tc ? 1 : ((t - tc) % paso) / paso;
@@ -188,7 +192,7 @@ function visual(e, t) {
       teclas += `<rect x="${x - 50}" y="${y - 45}" width="100" height="90" rx="16" fill="${on ? '#ff4fd8' : '#2a0b45'}" stroke="#3ff0ff" stroke-width="6"/>
       <text x="${x}" y="${y + 22}" text-anchor="middle" font-family="Anton" font-size="62" fill="#fff">${n}</text>`; }
     const pant = (cod.slice(0, hecho) + "_".repeat(Math.max(0, cod.length - hecho))).split("").join(" ");
-    return `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(540,900) scale(${k})">
+    return capa + `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(540,900) scale(${k})">
       <rect x="-200" y="-330" width="400" height="660" rx="34" fill="#14041f" stroke="#3ff0ff" stroke-width="10"/>
       <rect x="-170" y="-300" width="340" height="110" rx="14" fill="#0b2a2e" stroke="#3ff0ff" stroke-width="4"/>
       <text x="0" y="-222" text-anchor="middle" font-family="Anton" font-size="78" fill="${hecho >= cod.length ? '#7ed957' : '#3ff0ff'}">${pant}</text>
@@ -225,6 +229,122 @@ function visual(e, t) {
   return icono(e.icono || "mando", t, t0) + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .6) : "");
 }
 
+// ===== ESCENAS DIBUJADAS (estilo cartoon plano, como @d3trasdelmundo): fondo completo + personaje + objeto señalado =====
+const FONDOS = ["casa", "interior", "calle", "playa", "muelle", "bosque", "cueva", "tienda", "garaje", "tejado"];
+const R = (x, y, w, h, f, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${extra}/>`;
+const OL = `stroke="#14041f" stroke-width="7"`;
+function cielo(t, noche) {
+  const c = noche ? ["#140a33", "#2b1660", "#4a2a7a"] : ["#4a2a8a", "#c94f8a", "#ffb36b"];
+  let s = `<defs><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs>${R(0, 0, 1080, 1300, "url(#cs)")}`;
+  if (noche) { for (let i = 0; i < 40; i++) s += `<circle cx="${(i * 263) % 1080}" cy="${(i * 151) % 800 + 60}" r="${2 + i % 3}" fill="#fff" opacity="${.4 + .4 * Math.sin(t * 2 + i)}"/>`;
+    s += `<circle cx="820" cy="380" r="90" fill="#fff3b0"/><circle cx="820" cy="380" r="150" fill="#fff3b0" opacity=".12"/>`; }
+  else s += `<circle cx="760" cy="760" r="160" fill="#ffd36b" opacity=".9"/>`;
+  for (let i = 0; i < 3; i++) { const x = ((t * (12 + i * 6) + i * 400) % 1500) - 250; s += `<g opacity=".35" fill="#fff"><ellipse cx="${x}" cy="${220 + i * 140}" rx="120" ry="34"/><ellipse cx="${x + 70}" cy="${200 + i * 140}" rx="80" ry="30"/></g>`; }
+  return s;
+}
+const pino = (x, y, k) => `<g transform="translate(${x},${y}) scale(${k})"><rect x="-14" y="-40" width="28" height="60" fill="#3b2412"/><path d="M0 -330 L 110 -150 L 60 -150 L 140 -40 L -140 -40 L -60 -150 L -110 -150 Z" fill="#1d3b2a" ${OL}/></g>`;
+const palmera = (x, y, k, t) => { let p = `<g transform="translate(${x},${y}) scale(${k})"><path d="M0 0 C 15 -120 -10 -250 25 -380" stroke="#6b4423" stroke-width="30" fill="none" stroke-linecap="round"/>`;
+  for (const a of [-160, -120, -80, -40, 0, 30]) { const r = a * Math.PI / 180 + Math.sin(t * 1.2 + a) * .05; p += `<path d="M25 -380 q ${Math.cos(r) * 110} ${Math.sin(r) * 110 - 40} ${Math.cos(r) * 200} ${Math.sin(r) * 200 + 50}" stroke="#2f8a4a" stroke-width="34" fill="none" stroke-linecap="round"/>`; }
+  return p + "</g>"; };
+const agua = (y, t, c1 = "#2a6fb0", c2 = "#5fb0e0") => { let s = R(0, y, 1080, 1920 - y, c1); for (let i = 0; i < 9; i++) { const yy = y + 30 + i * 70, o = Math.sin(t * 1.5 + i) * 40;
+  s += `<path d="M${o - 100} ${yy} q 60 -18 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0" stroke="${c2}" stroke-width="6" fill="none" opacity=".5"/>`; } return s; };
+const edificio = (x, w, h, base, c) => { let s = R(x, base - h, w, h, c, OL); for (let yy = base - h + 30; yy < base - 40; yy += 60) for (let xx = x + 22; xx < x + w - 40; xx += 52)
+  s += R(xx, yy, 28, 36, (xx + yy) % 3 ? "#ffd27a" : "#3a2a5a"); return s; };
+function escenaFondo(f, t) {
+  let s = "";
+  if (f === "casa") { s = cielo(t, 1) + pino(120, 1150, 1.1) + pino(980, 1180, 1.25) + pino(260, 1120, .8);
+    s += `<path d="M300 760 L 540 560 L 780 760 Z" fill="#7a3b2a" ${OL}/>` + R(320, 760, 440, 400, "#b5784e", OL) + R(640, 600, 40, 120, "#5a2b1e", OL);
+    s += R(370, 820, 110, 110, "#2b2140", OL) + R(600, 820, 110, 110, `${Math.sin(t * 3) > -.6 ? "#ff6a4a" : "#c94a3a"}`, OL) + R(370, 990, 110, 110, "#2b2140", OL) + R(500, 990, 90, 170, "#5a2b1e", OL) + R(620, 990, 110, 110, "#2b2140", OL);
+    for (let i = 0; i < 4; i++) s += `<line x1="604" y1="${840 + i * 25}" x2="706" y2="${840 + i * 25}" stroke="#14041f" stroke-width="5"/>`;
+    s += R(0, 1160, 1080, 60, "#8a8aa0", OL) + R(0, 1220, 1080, 700, "#1f3a2a"); }
+  else if (f === "interior") { s = R(0, 0, 1080, 1250, "#5a4a3a") + R(0, 1250, 1080, 670, "#3a2a1e");
+    for (let i = 0; i < 6; i++) s += `<line x1="0" y1="${1300 + i * 100}" x2="1080" y2="${1300 + i * 100}" stroke="#2a1d14" stroke-width="5"/>`;
+    s += R(80, 420, 300, 260, "#2a3a6a", OL) + `<line x1="230" y1="420" x2="230" y2="680" stroke="#14041f" stroke-width="7"/><line x1="80" y1="550" x2="380" y2="550" stroke="#14041f" stroke-width="7"/>`;
+    s += R(470, 880, 400, 40, "#8a5a32", OL) + R(500, 920, 30, 330, "#6a4224") + R(810, 920, 30, 330, "#6a4224") + R(580, 700, 220, 160, "#14141f", OL) + R(600, 720, 180, 120, `${Math.sin(t * 4) > 0 ? "#2a4a6a" : "#24425e"}`) + R(670, 860, 40, 22, "#333");
+    s += R(900, 760, 140, 490, "#8a8a9a", OL) + R(920, 800, 100, 110, "#9a9aaa", OL) + R(920, 940, 100, 110, "#9a9aaa", OL) + R(920, 1080, 100, 110, "#9a9aaa", OL);
+    s += `<circle cx="540" cy="140" r="40" fill="#ffe9a0"/><path d="M540 180 L 380 1250 L 700 1250 Z" fill="#ffe9a0" opacity=".06"/>`; }
+  else if (f === "calle") { s = cielo(t, 0) + edificio(-20, 260, 620, 1150, "#4a3070") + edificio(230, 220, 820, 1150, "#3a2560") + edificio(450, 260, 560, 1150, "#5a3a80") + edificio(700, 200, 760, 1150, "#3a2560") + edificio(890, 220, 600, 1150, "#4a3070");
+    s += R(0, 1150, 1080, 90, "#9a9ab0", OL) + R(0, 1240, 1080, 680, "#3a3a48"); for (let i = 0; i < 6; i++) { const x = ((i * 220 - t * 260) % 1320 + 1320) % 1320 - 120; s += R(x, 1560, 120, 18, "#ffd400"); }
+    s += `<rect x="900" y="760" width="16" height="400" fill="#2a2a3a"/><circle cx="908" cy="760" r="30" fill="#fff3b0"/>`; }
+  else if (f === "playa") { s = cielo(t, 0) + agua(1000, t) + `<path d="M0 1250 Q 540 1150 1080 1250 L 1080 1920 L 0 1920 Z" fill="#f2d38a"/>` + palmera(150, 1300, 1.3, t) + palmera(950, 1330, 1.1, t);
+    s += `<path d="M640 1020 q 30 -14 60 0" stroke="#fff" stroke-width="6" fill="none"/>`; }
+  else if (f === "muelle") { s = cielo(t, 0) + agua(1150, t, "#1f4f80", "#3f80b0");
+    const cont = [[40, 900, "#c94a3a"], [300, 900, "#2f6fb0"], [40, 690, "#3fa06a"], [560, 900, "#e0a020"], [300, 690, "#c94a3a"], [820, 900, "#7a3fa0"]];
+    for (const [x, y, c] of cont) { s += R(x, y, 240, 210, c, OL); for (let i = 1; i < 6; i++) s += `<line x1="${x + i * 40}" y1="${y + 15}" x2="${x + i * 40}" y2="${y + 195}" stroke="#14041f" stroke-width="4" opacity=".4"/>`; }
+    s += `<path d="M880 880 L 880 300 L 1060 300" stroke="#e0a020" stroke-width="26" fill="none"/><line x1="1000" y1="300" x2="1000" y2="${520 + Math.sin(t) * 30}" stroke="#14041f" stroke-width="5"/>` + R(0, 1110, 1080, 50, "#8a6a4a", OL); }
+  else if (f === "bosque") { s = cielo(t, 1) + agua(1180, t, "#2a3a2a", "#4a6a4a");
+    for (const [x, k] of [[80, 1.3], [300, 1], [520, 1.2], [760, 1.1], [990, 1.4]]) s += pino(x, 1200, k);
+    for (let i = 0; i < 12; i++) s += `<circle cx="${(i * 173) % 1080}" cy="${700 + (i * 97) % 400 + Math.sin(t * 2 + i) * 20}" r="5" fill="#d8ff6a" opacity="${.5 + .5 * Math.sin(t * 3 + i)}"/>`; }
+  else if (f === "cueva") { s = R(0, 0, 1080, 1920, "#0e0a14") + `<path d="M0 0 L 1080 0 L 1080 1300 Q 900 700 540 640 Q 180 700 0 1300 Z" fill="#2a2030" ${OL}/>` + agua(1150, t, "#0f2f4a", "#2f6f9a");
+    s += `<path d="M540 1920 L 380 760 L 700 760 Z" fill="#fff3b0" opacity="${.12 + .03 * Math.sin(t * 5)}"/>`;
+    for (let i = 0; i < 8; i++) s += `<path d="M${i * 150 + 40} 0 l 30 ${120 + i % 3 * 60} l 30 ${-120 - i % 3 * 60} Z" fill="#3a3040"/>`;
+    for (let i = 0; i < 10; i++) s += `<circle cx="${300 + (i * 61) % 480}" cy="${1700 - ((t * 60 + i * 140) % 700)}" r="${6 + i % 3 * 3}" fill="none" stroke="#8fd0ff" stroke-width="3" opacity=".6"/>`; }
+  else if (f === "tienda") { s = cielo(t, 1) + R(80, 560, 920, 600, "#d8c8a8", OL) + R(80, 560, 920, 120, "#c94a3a", OL);
+    s += `<text x="540" y="650" text-anchor="middle" font-family="Anton" font-size="80" fill="#fff">24 H</text>` + R(140, 760, 420, 300, `${Math.sin(t * 6) > -.8 ? "#ffe9a0" : "#d8c080"}`, OL) + R(640, 760, 200, 400, "#5a3a2a", OL) + R(870, 760, 100, 120, "#3a6ab0", OL);
+    s += R(0, 1160, 1080, 760, "#4a4a58"); for (let i = 0; i < 5; i++) s += R(60 + i * 220, 1400, 140, 14, "#fff"); }
+  else if (f === "garaje") { s = R(0, 0, 1080, 1250, "#5a5a6a") + R(0, 1250, 1080, 670, "#3a3a44") + R(140, 380, 800, 640, "#8a8a9a", OL);
+    for (let i = 1; i < 8; i++) s += `<line x1="140" y1="${380 + i * 80}" x2="940" y2="${380 + i * 80}" stroke="#14041f" stroke-width="5" opacity=".5"/>`;
+    s += `<g transform="translate(540,1180)"><path d="M-300 0 L -300 -90 L -180 -110 L -110 -190 L 120 -190 L 200 -110 L 300 -90 L 300 0 Z" fill="#ff4fd8" ${OL}/><circle cx="-180" cy="0" r="55" fill="#14041f"/><circle cx="180" cy="0" r="55" fill="#14041f"/>
+      <path d="M-90 -175 L 100 -175 L 160 -115 L -150 -115 Z" fill="#8fd0ff" ${OL}/></g><circle cx="540" cy="120" r="34" fill="#ffe9a0"/>`; }
+  else { // tejado
+    s = cielo(t, 1) + edificio(0, 200, 500, 1050, "#3a2560") + edificio(260, 180, 650, 1050, "#4a3070") + edificio(820, 260, 560, 1050, "#3a2560") + R(0, 1050, 1080, 870, "#5a4a5a", OL);
+    s += R(140, 940, 220, 140, "#9a9aaa", OL) + `<circle cx="250" cy="1010" r="45" fill="#7a7a8a" ${OL}/><line x1="250" y1="1010" x2="${250 + 40 * Math.cos(t * 8)}" y2="${1010 + 40 * Math.sin(t * 8)}" stroke="#14041f" stroke-width="8"/>`;
+    s += R(700, 880, 200, 200, "#7a6a5a", OL) + R(750, 940, 100, 140, "#3a2a1e", OL); }
+  return s;
+}
+function personaje(t, t0, x, y, k = 1, accion = "senalar") {  // tipo genérico: pelo castaño, barba, camiseta blanca, vaqueros
+  const ent = ease((t - t0) / .7), px = x - 380 * (1 - ent), andando = ent < 1, fase = (t - t0) * 9;
+  const pierna = a => `<path d="M0 0 L ${Math.sin(a) * 22} 110" stroke="#2f4f8a" stroke-width="34" stroke-linecap="round"/>`;
+  const brazo = accion === "coger" ? -40 - 30 * Math.max(0, Math.sin((t - t0) * 3)) : accion === "senalar" && !andando ? -80 : Math.sin(fase) * 20;
+  return `<g transform="translate(${px},${y + (andando ? Math.abs(Math.sin(fase)) * -8 : Math.sin((t - t0) * 2) * 3)}) scale(${k})">
+    <ellipse cx="0" cy="225" rx="70" ry="14" fill="#000" opacity=".25"/>
+    <g transform="translate(-14,110)">${pierna(andando ? fase : 0)}</g><g transform="translate(14,110)">${pierna(andando ? fase + Math.PI : 0)}</g>
+    <path d="M-52 -10 Q 0 -30 52 -10 L 46 120 L -46 120 Z" fill="#f4f4f4" stroke="#14041f" stroke-width="7"/>
+    <path d="M-48 -4 L -66 70" stroke="#e8b48c" stroke-width="22" stroke-linecap="round"/>
+    <g transform="translate(46,0) rotate(${brazo})"><path d="M0 0 L 0 80" stroke="#e8b48c" stroke-width="22" stroke-linecap="round"/></g>
+    <rect x="-12" y="-40" width="24" height="30" fill="#e8b48c"/>
+    <circle cx="0" cy="-80" r="50" fill="#e8b48c" stroke="#14041f" stroke-width="7"/>
+    <path d="M-50 -88 Q -40 -150 10 -138 Q 55 -132 50 -88 Q 30 -112 -50 -88 Z" fill="#5a3418"/>
+    <path d="M-40 -66 Q 0 -10 40 -66 Q 30 -40 0 -36 Q -30 -40 -40 -66 Z" fill="#5a3418"/>
+    <circle cx="-17" cy="-86" r="6" fill="#14041f"/><circle cx="17" cy="-86" r="6" fill="#14041f"/></g>`;
+}
+function escena(e, t) {  // fondo a pantalla completa con cámara lenta, personaje y el objeto con flecha
+  const v = e.visual || {}, t0 = e.t0, f = FONDOS.includes(v.fondo) ? v.fondo : "calle";
+  const z = 1.04 + .05 * ease((t - t0) / 6), dx = -20 * ease((t - t0) / 6);
+  let s = `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(${540 + dx},960) scale(${z}) translate(-540,-960)">${escenaFondo(f, t)}</g></svg>`;
+  const conObj = v.objeto || v.svg, ox = v.personaje === false ? 540 : 720, oy = 1110;
+  if (v.personaje !== false) s += `<svg width="1080" height="1920" viewBox="0 0 1080 1920">${personaje(t, t0, conObj ? 330 : 540, 1150, 1.25, v.accion || "senalar")}</svg>`;
+  if (conObj) { const to = t0 + .5, k = pop(t, to, .4);
+    if (v.svg) s += `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(${ox},${oy - 40}) scale(${.62 * k})"><circle r="250" fill="#ffd400" opacity=".18"/>${v.svg}</g></svg>`;
+    else if (k > 0) s += base(v.objeto, t, to, ox, oy - 40, .62).replace(/<circle r="250" fill="#ff2fb4" opacity=".18"\/><circle r="200" fill="none" stroke="#3ff0ff" stroke-width="10" opacity=".9"\/>/, '<circle r="230" fill="#ffd400" opacity=".2"/>');
+    if (t > to + .3) s += `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><path transform="translate(${ox},${oy - 270 + Math.sin(t * 6) * 18})" d="M-30 -70 L 30 -70 L 30 0 L 60 0 L 0 60 L -60 0 L -30 0 Z" fill="#ffd400" stroke="#14041f" stroke-width="7"/></svg>`; }
+  return s + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1300, t, t0 + .7) : "");
+}
+function ajuste(e, t) {  // menú de ajustes: se baja hasta la opción y se cambia el valor
+  const v = e.visual || {}, t0 = e.t0, k = pop(t, t0, .35), val = String(v.valor || "").toUpperCase();
+  const filas = ["", "", v.opcion || "OPCIÓN", "", ""], sel = ease((t - t0 - .3) / .5) * 2, cambio = ease((t - t0 - 1) / .5);
+  const num = parseFloat(val), esNum = !isNaN(num) && num <= 100, sw = /^(S[IÍ]|NO|ON|OFF|ACTIVAD[OA]|DESACTIVAD[OA]|ENABLED|DISABLED)$/.test(val), apagar = /^(NO|OFF|DESACTIVAD[OA]|DISABLED)$/.test(val);
+  let s = `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#0a0612" opacity=".55"/><g transform="translate(540,960) scale(${k})">
+    <rect x="-470" y="-430" width="940" height="860" rx="30" fill="#1a1426" stroke="#3ff0ff" stroke-width="8"/>
+    <text x="-410" y="-340" font-family="Anton" font-size="70" fill="#3ff0ff">${(v.menu || "AJUSTES").toUpperCase()}</text>`;
+  filas.forEach((txt, i) => { const y = -230 + i * 130, on = Math.round(sel) === i;
+    s += `<rect x="-430" y="${y - 50}" width="860" height="105" rx="16" fill="${on ? '#ff4fd8' : '#2a2238'}" opacity="${on ? 1 : .9}"/>`;
+    if (txt) s += `<text x="-400" y="${y + 18}" font-family="Anton" font-size="${txt.length > 16 ? 40 : 50}" fill="${on ? '#14041f' : '#fff'}">${txt.toUpperCase().slice(0, 24)}</text>`;
+    else s += `<rect x="-400" y="${y - 8}" width="${260 + (i * 70) % 160}" height="20" rx="10" fill="#5a5070"/>`;
+    if (i === 2) { if (esNum) { const p = Math.min(1, Math.max(0, (num / (num > 10 ? 100 : 10)))) * cambio + .5 * (1 - cambio);
+        s += `<rect x="120" y="${y - 6}" width="200" height="14" rx="7" fill="#14041f"/><rect x="120" y="${y - 6}" width="${200 * p}" height="14" rx="7" fill="#ffd400"/><circle cx="${120 + 200 * p}" cy="${y + 1}" r="24" fill="#fff" stroke="#14041f" stroke-width="6"/>
+          <text x="410" y="${y + 18}" font-family="Anton" font-size="46" fill="#14041f" text-anchor="end">${cambio > .9 ? num : Math.round(num * cambio)}</text>`; }
+      else if (sw) { const p = apagar ? 1 - cambio : cambio; s += `<rect x="270" y="${y - 30}" width="120" height="62" rx="31" fill="${p > .5 ? '#7ed957' : '#5a5070'}" stroke="#14041f" stroke-width="5"/><circle cx="${301 + 58 * p}" cy="${y + 1}" r="25" fill="#fff"/>`; }
+      else s += `<text x="400" y="${y + 18}" font-family="Anton" font-size="50" fill="#14041f" text-anchor="end">‹ ${cambio > .5 ? val.slice(0, 12) : "…"} ›</text>`; } });
+  return s + `</g></svg>`;
+}
+function ruta(e, t) {  // marcador «RUTA 2/5» con puntos, como el de ellos
+  if (!e.n || !e.de) return ""; const k = pop(t, e.t0, .3), nombre = (DATOS.etiqueta_ruta || "PASO") + " " + e.n + "/" + e.de;
+  let dots = ""; for (let i = 1; i <= Math.min(8, e.de); i++) dots += `<span style="display:inline-block;width:26px;height:26px;border-radius:50%;margin:0 5px;background:${i <= e.n ? '#3ff0ff' : '#3a2a50'};border:4px solid #14041f"></span>`;
+  return `<div style="position:absolute;left:50px;top:40px;transform:scale(${k});transform-origin:left top;background:#1a1426;border:6px solid #ff4fd8;border-radius:22px;padding:14px 26px 12px;box-shadow:0 8px 0 #14041f">
+    <div style="color:#fff;font-size:44px;line-height:1;margin-bottom:10px">${nombre}</div><div>${dots}</div></div>`;
+}
+
 function subtitulos(t) {
   const P = DATOS.palabras; let i = P.findIndex(p => t >= p.t0 && t < p.t1 + .15); if (i < 0) return "";
   const ini = Math.floor(i / 3) * 3, grupo = P.slice(ini, ini + 3);
@@ -235,9 +355,10 @@ window.render = function (t) {
   const e = DATOS.escenas.find(x => t >= x.t0 && t < x.t1) || DATOS.escenas[DATOS.escenas.length - 1];
   const k = ease((t - e.t0) / .35);
   const zoom = 1 + 0.04 * ((t % 8) / 8) + 0.03 * ease((t - e.t0) / .5) * (1 - ease((t - e.t0 - .5) / 2));
-  let h = `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>" + visual(e, t);
+  const tv = (e.visual || {}).tipo, lleno = tv === "escena" || (tv === "codigo" && (e.visual || {}).fondo);  // las escenas dibujadas ya traen su propio fondo
+  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>") + visual(e, t);
   h += `<div class="rotulo" style="opacity:${k};transform:translateY(${(1 - k) * 40}px)">${e.rotulo || ""}</div>`;
-  if (e.n) h += `<div class="contador" style="transform:rotate(-6deg) scale(${pop(t, e.t0)})">${e.n}/${e.de}</div>`;
+  h += ruta(e, t);
   h += subtitulos(t) + `<div class="marca">${DATOS.marca || "@MANTKCLIPS"}</div>`;
   h += `<div class="barra" style="width:${Math.min(100, 100 * t / DATOS.duracion)}%"></div>`;
   const fl = 1 - (t - e.t0) / .18; if (e.t0 > 0 && fl > 0) h += `<div class="flash" style="opacity:${(fl * .55).toFixed(3)}"></div>`;

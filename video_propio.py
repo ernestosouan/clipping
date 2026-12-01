@@ -101,7 +101,10 @@ def main(ruta):
         t0 = 0.0 if not esc else (pal[i0]["t0"] - 0.15 if pal else len(esc) * dur / len(cuentas))
         esc.append({**{k: v for k, v in e.items() if k != "texto"}, "t0": max(0.0, t0)})
     for i, e in enumerate(esc): e["t1"] = esc[i + 1]["t0"] if i + 1 < len(esc) else dur + 1
-    datos = {"escenas": esc, "palabras": pal, "duracion": dur, "marca": MARCAS.get(g.get("idioma", "es"), "")}
+    ajustes = any((e.get("visual") or {}).get("tipo") == "ajuste" for e in g["escenas"])
+    en = g.get("idioma") == "en"
+    datos = {"escenas": esc, "palabras": pal, "duracion": dur, "marca": MARCAS.get(g.get("idioma", "es"), ""),
+             "etiqueta_ruta": ("SETTING" if en else "AJUSTE") if ajustes else ("STEP" if en else "PASO")}
     html = (RAIZ / "propios" / "plantilla.html").read_text(encoding="utf-8").replace("<script>", "<script>const DATOS=" + json.dumps(datos, ensure_ascii=False) + ";", 1)
     pagina = RAIZ / "propios" / f"_render_{g['id']}.html"; pagina.write_text(html, encoding="utf-8")
 
