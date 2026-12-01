@@ -18,9 +18,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Herramientas
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 20; done
           mkdir -p fuentes && curl -sfL -o fuentes/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf || true
-          pip install -q requests numpy faster-whisper playwright && python -m playwright install --with-deps chromium
+          pip install -q requests numpy faster-whisper playwright && python -m playwright install chromium && (timeout 300 sudo -E env PATH=$PATH python -m playwright install-deps chromium || echo 'dependencias del navegador: se usan las que ya trae el runner')
       - name: Reanimar vídeos en cola (director de arte)
         if: ${{ github.event.inputs.rehacer != '' }}
         run: python rehacer_propio.py ${{ github.event.inputs.rehacer }}
