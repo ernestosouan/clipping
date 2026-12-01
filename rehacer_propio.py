@@ -7,7 +7,7 @@ for vid in sys.argv[1:]:
     g = json.loads(ruta.read_text(encoding="utf-8"))
     c = p.sb("GET", f"clips?klap_project_id=eq.{vid}&select=id,estado")
     if not c or c[0]["estado"] != "LISTO": print(vid, "ya no está en la cola:", c); continue
-    g = p.arte(g)
+    g = p.arte_palabras(p.arte(g))
     for e in g["escenas"]:
         v = e.get("visual") or {}
         print(" -", e.get("icono"), v.get("tipo"), v.get("valor", ""), v.get("etiqueta", ""))

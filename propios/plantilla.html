@@ -169,8 +169,10 @@ function visual(e, t) {
   if (v.tipo === "dato") {  // número grande que sube
     const num = parseFloat(String(v.valor).replace(",", ".")) || 0, p = ease((t - t0) / Math.min(1.4, d * .5));
     const dec = String(v.valor).includes(".") || String(v.valor).includes(",") ? 1 : 0, k = pop(t, t0, .4);
-    return base(e.icono || "mando", t, t0, 540, 640, .55) + `<div style="position:absolute;left:0;right:0;top:820px;text-align:center;transform:scale(${k});
-      font-size:260px;line-height:1;color:#fff;text-shadow:0 0 30px #3ff0ff,0 10px 0 #2a0b45">${(num * p).toFixed(dec)}<span style="font-size:120px;color:#ffd400"> ${v.unidad || ""}</span></div>`
+    const dinero = /\$|€|d[oó]lar|dollar|euro/i.test(String(v.unidad || "") + " " + String(v.etiqueta || ""));
+    const cifra = (num * p).toLocaleString(DATOS.marca === "@CLIPSMANTKEN" ? "en-US" : "es-ES", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    return base(dinero ? "dinero" : (e.icono || "mando"), t, t0, 540, 640, .55) + `<div style="position:absolute;left:0;right:0;top:820px;text-align:center;transform:scale(${k});
+      font-size:${cifra.length > 6 ? 210 : 260}px;line-height:1;color:#fff;text-shadow:0 0 30px #3ff0ff,0 10px 0 #2a0b45">${cifra}<span style="font-size:120px;color:#ffd400"> ${v.unidad || ""}</span></div>`
       + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .5) : "");
   }
   if (v.tipo === "codigo") {  // teclado numérico + mano que teclea el código, dígito a dígito
@@ -353,15 +355,19 @@ function subtitulos(t) {
 
 window.render = function (t) {
   const e = DATOS.escenas.find(x => t >= x.t0 && t < x.t1) || DATOS.escenas[DATOS.escenas.length - 1];
+  // LO QUE SE OYE, SE VE: dentro de la escena manda la última imagen cuya palabra ya ha dicho la voz
+  const ie = DATOS.escenas.indexOf(e), bs = (DATOS.beats || []).filter(b => b.escena === ie);
+  const ib = bs.map(b => b.t <= t).lastIndexOf(true);
+  const ev = ib < 0 ? e : { ...e, visual: bs[ib].visual, icono: bs[ib].visual.icono || e.icono, t0: bs[ib].t, t1: ib + 1 < bs.length ? bs[ib + 1].t : e.t1 };
   const k = ease((t - e.t0) / .35);
   const zoom = 1 + 0.04 * ((t % 8) / 8) + 0.03 * ease((t - e.t0) / .5) * (1 - ease((t - e.t0 - .5) / 2));
-  const tv = (e.visual || {}).tipo, lleno = tv === "escena" || (tv === "codigo" && (e.visual || {}).fondo);  // las escenas dibujadas ya traen su propio fondo
-  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>") + visual(e, t);
+  const tv = (ev.visual || {}).tipo, lleno = tv === "escena" || (tv === "codigo" && (ev.visual || {}).fondo);  // las escenas dibujadas ya traen su propio fondo
+  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>") + visual(ev, t);
   h += `<div class="rotulo" style="opacity:${k};transform:translateY(${(1 - k) * 40}px)">${e.rotulo || ""}</div>`;
   h += ruta(e, t);
   h += subtitulos(t) + `<div class="marca">${DATOS.marca || "@MANTKCLIPS"}</div>`;
   h += `<div class="barra" style="width:${Math.min(100, 100 * t / DATOS.duracion)}%"></div>`;
-  const fl = 1 - (t - e.t0) / .18; if (e.t0 > 0 && fl > 0) h += `<div class="flash" style="opacity:${(fl * .55).toFixed(3)}"></div>`;
+  const fl = 1 - (t - ev.t0) / .18; if (ev.t0 > 0 && fl > 0) h += `<div class="flash" style="opacity:${(fl * (ev === e ? .55 : .3)).toFixed(3)}"></div>`;
   L.innerHTML = h;
 };
 </script></body></html>

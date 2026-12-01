@@ -220,6 +220,72 @@ ESCENAS:
     print("arte: visuales decididos", cambios, "| escenas", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "escena"), "| dibujos", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "dibujo"))
     return g
 
+def arte_palabras(g):
+    """IMAGEN POR PALABRA: cada cosa que se nombra (un submarino, 70.000 dólares, una puerta, un código…) aparece en el momento exacto en
+    que la voz la dice. Devuelve g["beats"] = [{"escena": i, "ancla": "palabras literales del texto", "visual": {...}}]."""
+    try: libreria = json.loads(ajuste("propios_dibujos", "{}") or "{}")
+    except ValueError: libreria = {}
+    escenas = [{"i": i, "texto": e.get("texto", "")} for i, e in enumerate(g["escenas"])]
+    prompt = f"""Eres el editor visual de un vídeo vertical animado (cartoon plano, neón). La regla es: LO QUE SE OYE, SE VE. Cada cosa concreta
+que dice la voz (objetos, vehículos, animales, sitios, personas, cifras, códigos, acciones) tiene que aparecer en pantalla JUSTO cuando se
+dice. Si dice «submarino», se ve un submarino; si dice «70.000 dólares», se ve la cifra con billetes; si dice «sube al tejado», se ve el tejado.
+Para cada escena da entre 2 y 5 "beats" (uno cada 4-8 palabras, en el orden del texto). Cada beat:
+{{"escena": i, "ancla": "1-3 palabras COPIADAS LITERALMENTE del texto de esa escena, donde empieza a verse", "visual": {{...}}}}
+Visuales posibles:
+- {{"tipo": "icono", "icono": uno del kit, "etiqueta": "1-3 PALABRAS"}} si el kit tiene ESE objeto. Kit: {', '.join(ICONOS)}.
+- {{"tipo": "dibujo", "nombre": "submarino", "etiqueta": "..."}} si ya existe en la librería de dibujos: {', '.join(sorted(libreria)[:250]) or '(vacía)'}.
+- {{"tipo": "dibujo", "nombre": "nombre en español en minúsculas", "svg": "...", "etiqueta": "..."}} para dibujar algo nuevo: SVG plano estilo icono
+  cartoon, siluetas grandes y muy reconocibles: SOLO <g>, <path>, <circle>, <ellipse>, <rect>, <line>, <polyline>, <polygon>; centrado en 0,0
+  dentro de ±250; colores #ff4fd8 #3ff0ff #ffd400 #7ed957 #f2c09a #ffffff #8a5a2b #2a0b45 con stroke="#14041f" stroke-width="8"; 8-35 formas; sin texto.
+- {{"tipo": "escena", "fondo": uno de {FONDOS}, "objeto": icono del kit o null, "personaje": true, "accion": "senalar"|"coger"|"andar", "etiqueta": "..."}} para un sitio o una acción del personaje.
+- {{"tipo": "dato", "valor": "70000", "unidad": "$", "etiqueta": "..."}} para una cifra (ancla = la cifra).
+- {{"tipo": "codigo", "valor": "7304", "etiqueta": "..."}} para un código (ancla = el código).
+- {{"tipo": "ajuste", "menu": "...", "opcion": "...", "valor": "..."}} para un ajuste del menú.
+- {{"tipo": "lugar", "texto": "NOMBRE DEL SITIO"}} cuando se dice un nombre de lugar del mapa sin más detalle.
+Etiquetas en el idioma del texto, en MAYÚSCULAS. No repitas el mismo visual en beats seguidos.
+Responde SOLO con JSON: {{"beats": [...]}}
+ESCENAS:
+{json.dumps(escenas, ensure_ascii=False)}"""
+    try:
+        m = re.search(r"\{.*\}", gemini(prompt), re.S); r = json.loads(m.group(0))
+    except Exception as ex:
+        print("beats: sin respuesta (", str(ex)[:120], ")"); return g
+    norm = lambda x: " ".join(re.sub(r"[^a-z0-9ñ ]", " ", (x or "").lower().translate(str.maketrans("áéíóúü", "aeiouu"))).split())
+    beats, nuevos = [], 0
+    for b in r.get("beats") or []:
+        try: i = int(b.get("escena")); e = g["escenas"][i]
+        except (ValueError, TypeError, IndexError): continue
+        v, ancla = b.get("visual") if isinstance(b.get("visual"), dict) else {}, str(b.get("ancla", "")).strip()
+        if not ancla or norm(ancla) not in norm(e.get("texto", "")) or v.get("tipo") not in VISUALES: continue
+        t = v["tipo"]
+        if t == "icono" and v.get("icono") not in ICONOS: continue
+        if t == "dibujo":
+            nombre = re.sub(r"[^a-z0-9ñáéíóú ]", "", str(v.get("nombre", "")).lower()).strip()[:40]
+            svg = sanear_svg(v.get("svg")) if v.get("svg") else libreria.get(nombre)
+            if not svg: continue
+            if nombre and nombre not in libreria and v.get("svg"): libreria[nombre] = svg; nuevos += 1
+            v = {"tipo": "dibujo", "svg": svg, "etiqueta": v.get("etiqueta", "")}
+        if t == "escena":
+            if v.get("fondo") not in FONDOS: v["fondo"] = "calle"
+            if v.get("objeto") not in ICONOS: v.pop("objeto", None)
+            v.pop("svg", None); v["personaje"] = True
+            if v.get("accion") not in ("senalar", "coger", "andar"): v["accion"] = "senalar"
+        if t == "dato" and not re.match(r"^\d+([.,]\d+)?$", str(v.get("valor", "")).replace(".", "").strip()): continue
+        if t == "dato": v["valor"] = str(v["valor"]).replace(".", "")
+        if t == "codigo":
+            v["valor"] = re.sub(r"\D", "", str(v.get("valor", "")))[:6]
+            if len(v["valor"]) < 2 or v["valor"] not in re.sub(r"\D", "", e.get("texto", "")): continue
+        if t == "ajuste":
+            v = {"tipo": "ajuste", **{k: re.sub(r"[<>&\"]", "", str(v.get(k, ""))).upper()[:28] for k in ("menu", "opcion", "valor")}}
+        if t in ("lista", "comparacion"): continue  # en beats, una cosa cada vez
+        if isinstance(v.get("etiqueta"), str): v["etiqueta"] = re.sub(r"[<>&\"]", "", v["etiqueta"]).upper()[:30]
+        beats.append({"escena": i, "ancla": ancla, "visual": v})
+    g["beats"] = beats
+    if nuevos:
+        poner("propios_dibujos", json.dumps(dict(list(libreria.items())[-300:]), ensure_ascii=False))
+    print(f"beats: {len(beats)} imágenes sincronizadas con la voz | dibujos nuevos en la librería: {nuevos}")
+    return g
+
 def guion_nuevo(hechos, n=0):
     hoy = datetime.date.today()
     formato = FORMATOS[(hoy.toordinal() * 2 + n) % len(FORMATOS)]  # los 2 vídeos del día con formatos distintos
@@ -265,7 +331,7 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
     g = json.loads(m.group(0))
     pal = sum(len(e.get("texto", "").split()) for e in g.get("escenas", []))
     if not (3 <= len(g.get("escenas", [])) <= 8) or not (85 <= pal <= 200): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
-    g = arte(revisar(g, bloque))
+    g = arte_palabras(arte(revisar(g, bloque)))
     for e in g["escenas"]:
         if e.get("icono") not in ICONOS: e["icono"] = "mando"
         v = e.get("visual") if isinstance(e.get("visual"), dict) else {}
@@ -306,7 +372,8 @@ Return ONLY valid JSON with keys: tema, titulo, pregunta, hashtags, escenas.
             if k in (b_.get("visual") or {}): a_["visual"][k] = b_["visual"][k]
         a_["icono"] = b_.get("icono", "mando"); a_["rotulo"] = re.sub(r"[^\w ?!.,:%$'-]", "", a_.get("rotulo", "")).upper()[:60]
     en = {**g, **{k: e.get(k, g.get(k)) for k in ("titulo", "pregunta", "hashtags", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}
-    en["caption"] = componer_caption(en, "Tell me 👇"); return en
+    en["caption"] = componer_caption(en, "Tell me 👇")
+    en.pop("beats", None); return arte_palabras(en)
 
 def poner_en_cola(g, mp4, creador_id):
     remoto = subir(mp4, f"clips/propios/{g['id']}.mp4")

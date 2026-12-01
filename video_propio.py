@@ -101,6 +101,22 @@ def musica(dur, salida):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"aevalsrc='{expr}':s=44100:d={dur:.2f}",
                     "-af", "lowpass=f=1800,afade=t=in:d=1,afade=t=out:st=" + f"{max(0, dur - 1.5):.2f}" + ":d=1.5", str(salida)], check=True)
 
+def tiempos_beats(g, pal):
+    """Cada beat aparece cuando la voz dice su «ancla» (las palabras del guion ya alineadas con el audio)."""
+    limpia = lambda w: re.sub(r"[^\wÁÉÍÓÚÜÑáéíóúüñ0-9%$'-]", "", w)
+    n = lambda w: re.sub(r"[^a-z0-9ñ]", "", w.lower().translate(str.maketrans("áéíóúü", "aeiouu")))
+    out, off = [], 0
+    for i, e in enumerate(g["escenas"]):
+        ws = [n(w) for w in (limpia(x) for x in e["texto"].split()) if w]; desde = 0
+        for b in (x for x in g.get("beats") or [] if x.get("escena") == i):
+            a = [n(w) for w in (limpia(x) for x in b["ancla"].split()) if w]
+            a = [w for w in a if w]
+            k = next((k for k in range(desde, len(ws) - len(a) + 1) if a and ws[k:k + len(a)] == a), None)
+            if k is None or off + k >= len(pal): continue
+            out.append({"escena": i, "t": max(0.0, pal[off + k]["t0"] - 0.12), "visual": b["visual"]}); desde = k + 1
+        off += len(ws)
+    return sorted(out, key=lambda x: x["t"])
+
 def main(ruta):
     g = json.loads(pathlib.Path(ruta).read_text(encoding="utf-8"))
     out_dir = RAIZ / "propios" / "salida"; out_dir.mkdir(parents=True, exist_ok=True)
@@ -120,6 +136,7 @@ def main(ruta):
     ajustes = any((e.get("visual") or {}).get("tipo") == "ajuste" for e in g["escenas"])
     en = g.get("idioma") == "en"
     datos = {"escenas": esc, "palabras": pal, "duracion": dur, "marca": MARCAS.get(g.get("idioma", "es"), ""),
+             "beats": tiempos_beats(g, pal),
              "etiqueta_ruta": ("SETTING" if en else "AJUSTE") if ajustes else ("STEP" if en else "PASO")}
     html = (RAIZ / "propios" / "plantilla.html").read_text(encoding="utf-8").replace("<script>", "<script>const DATOS=" + json.dumps(datos, ensure_ascii=False) + ";", 1)
     pagina = RAIZ / "propios" / f"_render_{g['id']}.html"; pagina.write_text(html, encoding="utf-8")
