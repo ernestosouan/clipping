@@ -1,0 +1,90 @@
+{
+ "tema": "Mejoras y Tesoros Secretos",
+ "fuente": "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+ "titulo": "GTA 6 Permanent Stamina Boost and 6 Secret Treasures",
+ "pregunta": "Did you know about these Leonida secrets?",
+ "hashtags": "#gta6 #gtavi #gta6leaks #gamingtips #gta6news",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "In GTA 6, you can grab a permanent stamina boost and six valuable treasures if you visit these two secret spots.",
+   "rotulo": "STAMINA AND TREASURES",
+   "icono": "mando",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SECRET AREAS"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "Head over to the southeast shore of Lake Tallaloko, north of Millport. There, you'll spot an excavation site with an open orange container. Go inside and look for a box with an eye drawn on it sitting on the workbench.",
+   "rotulo": "LAKE TALLALOKO",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "LAKE TALLALOKO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "Once you use it, you'll be transported to a neon-lit maze. Just follow the hallways and floating platforms to the exit to unlock that permanent stamina upgrade and a brand new tattoo design.",
+   "rotulo": "STAMINA UPGRADE",
+   "icono": "mando",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "PERMANENT UPGRADE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "After that, head west of Cayo Bobcat and dive down with your metal detector. There are six hidden treasures under the sea, like a naval hourglass or a pirate buckle, which you can sell for some serious cash.",
+   "rotulo": "FIND THE 6 TREASURES",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "cueva",
+    "objeto": "tesoro",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "6 TREASURES"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Send this to that friend who is always broke in the game.",
+   "rotulo": "SEND TO YOUR SQUAD",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SEND TO A FRIEND"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "the trip starts on the southeast shore of lake tallaloko north of millport",
+  "2": "find your way out and rockstar games pays you back with a permanent stamina upgrade",
+  "3": "get all six finds by sweeping the search circle in a loop"
+ },
+ "caption": "GTA 6 Permanent Stamina Boost and 6 Secret Treasures\n\nDid you know about these Leonida secrets? Tell me 👇\n\nIn GTA 6, you can grab a permanent stamina boost and six valuable treasures if you visit these two secret spots. Head over to the southeast shore of Lake Tallaloko, north of Millport. There, you'll spot an excavation site with an open orange container. Go inside and look for a box with an eye drawn on it sitting on the workbench. Once you use it, you'll be transported to a neon-lit maze. Just follow the hallways and floating platforms to the exit to unlock that permanent stamina upgrade and a brand new tattoo design. After that, head west of Cayo Bobcat and dive down with your metal detector. There are six hidden treasures under the sea, like a naval hourglass or a pirate buckle, which you can sell for some serious cash. Send this to that friend who is always broke in the game.\n\n#gta6 #gtavi #gta6leaks #gamingtips #gta6news",
+ "id": "propio-20261201-8797-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+  "https://www.gtaboom.com/gta-6-mushroom-trip-location-and-rewards-how-to-get-a-permanent-stamina-boost-467c",
+  "https://www.gtaboom.com/gta-6-bobcat-dive-site-treasure-locations-4db2",
+  "https://www.gtaboom.com/gta-6-maritime-disputes-kenton-walkthrough-43f9",
+  "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+  "https://www.gtaboom.com/gta-6-walker-farm-robbery-safe-mushroom-stash-215b",
+  "https://www.gtaboom.com/gta-6-andy-cellerica-climbing-the-cellerichain-peach-walkthrough-ba42"
+ ]
+}

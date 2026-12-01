@@ -204,6 +204,19 @@ ESCENAS:
             if antes.get("tipo") == "escena":  # antes del teclado se ve la escena (el sitio, el personaje y la caja fuerte)
                 e["visual"].update({k: antes[k] for k in ("fondo", "objeto") if antes.get(k)})
             if e.get("icono") not in ("caja_fuerte", "puerta", "llave", "movil", "coche"): e["icono"] = "caja_fuerte"
+    # REGLA FIJA: cada paso de la ruta es una escena dibujada (lo que mejor funciona); cifras, códigos y ajustes se respetan
+    claves = [("cueva|bajo el mar|bucea|submarin|underwater|cave|dive", "cueva"), ("playa|isla|costa|beach|island|cayo|key", "playa"),
+              ("muelle|puerto|contenedor|astillero|dock|port|container|shipping", "muelle"), ("tejado|azotea|roof", "tejado"),
+              ("bosque|pantano|lago|selva|forest|swamp|lake|excavaci", "bosque"), ("tienda|minisúper|supermercado|gasolinera|store|shop", "tienda"),
+              ("garaje|taller|garage", "garaje"), ("casa|mansión|chalet|house|mansion", "casa"), ("dentro|oficina|habitación|almacén|inside|office|room", "interior")]
+    for e in g["escenas"]:
+        v = e.get("visual") or {}
+        if e.get("tipo") != "punto" or v.get("tipo") in ("escena", "codigo", "ajuste", "dato", "comparacion"): continue
+        txt = e.get("texto", "").lower()
+        fondo = next((f for pat, f in claves if re.search(pat, txt)), "calle")
+        e["visual"] = {"tipo": "escena", "fondo": fondo, "personaje": True, "accion": "senalar", "etiqueta": v.get("etiqueta", ""),
+                       **({"objeto": e["icono"]} if e.get("icono") not in (None, "mando", "compartir", "estrella", "mapa") else {}),
+                       **({"svg": v["svg"]} if v.get("svg") else {})}
     print("arte: visuales decididos", cambios, "| escenas", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "escena"), "| dibujos", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "dibujo"))
     return g
 
@@ -327,7 +340,7 @@ def uno(n=0):
     if not creador: print("sin creador propio"); return
     try: hechos = json.loads(ajuste("propios_temas", "[]") or "[]")
     except ValueError: hechos = []
-    for intento in range(3):
+    for intento in range(4):
         try: g = guion_nuevo(hechos, n); break
         except Exception as e: print("guion:", e); time.sleep(20)
     else: raise RuntimeError("no se pudo escribir el guion")

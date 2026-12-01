@@ -1,0 +1,90 @@
+{
+ "tema": "Mejoras y Tesoros Secretos",
+ "fuente": "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+ "titulo": "GTA 6: Mejora de resistencia y 6 tesoros ocultos",
+ "pregunta": "¿Conocías estos dos secretos de Leonida?",
+ "hashtags": "#gta6 #gtavi #gta6guia #leonida #gta6trucos",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 puedes conseguir una mejora de resistencia permanente y seis tesoros valiosos si visitas estas dos zonas secretas.",
+   "rotulo": "RESISTENCIA Y TESOROS",
+   "icono": "mando",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "ZONAS SECRETAS"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "Ve a la orilla sureste del Lago Tallaloko, al norte de Millport. Allí verás una excavación con un contenedor naranja abierto. Entra y busca una caja con un ojo dibujado sobre el banco de trabajo.",
+   "rotulo": "LAGO TALLALOKO",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "LAGO TALLALOKO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "Al usarla, aparecerás en un laberinto de luces de neón. Sigue los pasillos y las plataformas flotantes hasta la salida para desbloquear la mejora de resistencia y un nuevo diseño de tatuaje.",
+   "rotulo": "MEJORA DE RESISTENCIA",
+   "icono": "mando",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "MEJORA PERMANENTE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "Después, ve al oeste de Cayo Bobcat y bucea con tu detector de metales. Hay seis tesoros ocultos bajo el mar, como un reloj de arena naval o una hebilla de pirata, que puedes vender.",
+   "rotulo": "BUSCA LOS 6 TESOROS",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "cueva",
+    "objeto": "tesoro",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "6 TESOROS"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que siempre va corto de pasta en el juego.",
+   "rotulo": "ENVÍASELO A TU COLEGA",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "ENVÍA A UN AMIGO"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "the trip starts on the southeast shore of lake tallaloko north of millport",
+  "2": "find your way out and rockstar games pays you back with a permanent stamina upgrade",
+  "3": "get all six finds by sweeping the search circle in a loop"
+ },
+ "caption": "GTA 6: Mejora de resistencia y 6 tesoros ocultos\n\n¿Conocías estos dos secretos de Leonida? Te leo 👇\n\nEn GTA 6 puedes conseguir una mejora de resistencia permanente y seis tesoros valiosos si visitas estas dos zonas secretas. Ve a la orilla sureste del Lago Tallaloko, al norte de Millport. Allí verás una excavación con un contenedor naranja abierto. Entra y busca una caja con un ojo dibujado sobre el banco de trabajo. Al usarla, aparecerás en un laberinto de luces de neón. Sigue los pasillos y las plataformas flotantes hasta la salida para desbloquear la mejora de resistencia y un nuevo diseño de tatuaje. Después, ve al oeste de Cayo Bobcat y bucea con tu detector de metales. Hay seis tesoros ocultos bajo el mar, como un reloj de arena naval o una hebilla de pirata, que puedes vender. Envíaselo a ese amigo que siempre va corto de pasta en el juego.\n\n#gta6 #gtavi #gta6guia #leonida #gta6trucos",
+ "id": "propio-20261201-8797",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+  "https://www.gtaboom.com/gta-6-mushroom-trip-location-and-rewards-how-to-get-a-permanent-stamina-boost-467c",
+  "https://www.gtaboom.com/gta-6-bobcat-dive-site-treasure-locations-4db2",
+  "https://www.gtaboom.com/gta-6-maritime-disputes-kenton-walkthrough-43f9",
+  "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+  "https://www.gtaboom.com/gta-6-walker-farm-robbery-safe-mushroom-stash-215b",
+  "https://www.gtaboom.com/gta-6-andy-cellerica-climbing-the-cellerichain-peach-walkthrough-ba42"
+ ]
+}
