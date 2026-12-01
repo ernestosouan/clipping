@@ -10,19 +10,17 @@
    "rotulo": "3 SECRETS YOU NEED TO KNOW",
    "icono": "mando",
    "visual": {
-    "tipo": "icono",
-    "etiqueta": "GTA 6 SECRETS"
+    "tipo": "icono"
    }
   },
   {
    "tipo": "punto",
    "texto": "In Balsero, head to the roof of Saber Shipping. Punch in code 11 22 on the safe to snag a free suppressed SMG.",
    "rotulo": "FREE SMG IN BALSERO",
-   "icono": "caja_fuerte",
+   "icono": "mando",
    "visual": {
-    "tipo": "codigo",
-    "valor": "1122",
-    "etiqueta": "SAFE COMBINATION"
+    "tipo": "lugar",
+    "texto": "SABER SHIPPING FACILITY"
    }
   },
   {
@@ -48,7 +46,7 @@
    "tipo": "punto",
    "texto": "Make easy cash with Kenton. Find his six underwater treasures at Bobcat Key, like the Ivory Sundial, and sell them at his shop.",
    "rotulo": "CASH FROM SEA TREASURES",
-   "icono": "tesoro",
+   "icono": "mando",
    "visual": {
     "tipo": "dato",
     "valor": "6",
@@ -62,8 +60,7 @@
    "rotulo": "SEND THIS TO THAT FRIEND",
    "icono": "compartir",
    "visual": {
-    "tipo": "icono",
-    "etiqueta": "SHARE WITH A FRIEND"
+    "tipo": "icono"
    }
   }
  ],
