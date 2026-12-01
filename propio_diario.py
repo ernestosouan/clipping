@@ -80,7 +80,7 @@ def guion_nuevo(hechos, n=0):
     patrones = sb("GET", "patrones?activo=eq.true&categoria=in.(gancho_texto,titulo,caption)&order=peso.desc&limit=8&select=patron")
     prompt = f"""Eres guionista de una cuenta de TikTok/Reels en español de España sobre GTA 6 (salió el 19 de noviembre de 2026; hoy es {hoy}).
 Usa SOLO datos que aparezcan en estas fuentes recientes (no añadas nada que no esté en ellas; si una fuente no es fiable o es un rumor, ignórala):
-{FUENTES}
+{{FUENTES}}
 Formato de hoy: {formato}.
 NO repitas estos temas ya publicados: {json.dumps(hechos[-40:], ensure_ascii=False)}
 Reglas: nada inventado ni rumores presentados como hechos; sin spoilers de la historia; nada de contenido sexual; tono de colega, frases cortas;
@@ -143,10 +143,13 @@ def subir(local, remoto):
     r.raise_for_status(); return remoto
 
 def main():
-    for n in range(int(ajuste("propios_por_dia", "2"))):
+    fallos, total = 0, int(ajuste("propios_por_dia", "2"))
+    for n in range(total):
         print(f"=== vídeo propio {n + 1}")
         try: uno(n)
-        except Exception as e: print("vídeo propio", n + 1, "falló:", e)
+        except Exception as e: print("vídeo propio", n + 1, "falló:", e); fallos += 1
+    poner("propios_ultimo", json.dumps({"fecha": time.strftime("%Y-%m-%d %H:%M"), "hechos": total - fallos, "fallos": fallos}))
+    if fallos == total: raise SystemExit("ningún vídeo propio salió hoy")  # la ejecución sale en rojo y el Vigía lo ve
 
 def uno(n=0):
     if ajuste("stop") == "true" or ajuste("propios_activo", "true") != "true": print("propios desactivados"); return
