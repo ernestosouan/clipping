@@ -74,6 +74,31 @@ def gemini(prompt, buscar=False):
         return "".join(p.get("text", "") for p in j["content"]["parts"])
     raise RuntimeError("Gemini sin respuesta")
 
+def revisar(g, bloque):
+    """REVISOR: segunda pasada que comprueba el guion antes de animarlo. Corrige lo que pueda; si no, lo rechaza."""
+    prompt = f"""Eres el revisor de calidad de una cuenta de TikTok en español de España sobre GTA 6. Revisa este guion con estas fuentes.
+Comprueba UNO A UNO:
+1) Cada dato aparece en las fuentes (si uno no está, quítalo o cámbialo por otro que sí esté).
+2) Todo el texto (texto, rotulo, titulo, caption) está en español de España, sin frases en inglés (salvo nombres propios como Jason, Lucia, Leonida).
+3) Nada de drogas, sexo, desnudos ni violencia explícita.
+4) Nada que caduque: ni «hoy», «esta noche», «mañana», fechas límite u horas.
+5) Nada de exageraciones sin prueba («nunca», «el primero», «en toda su historia»).
+6) Ortografía y gramática perfectas; frases naturales para leer en voz alta.
+7) Sigue siendo un vídeo de 25-40 s (65-100 palabras), con gancho al principio y «Mándaselo a ese amigo que…» al final.
+Si hay que cambiar algo, corrígelo manteniendo la estructura (mismas claves y tipos de escena).
+Responde SOLO con JSON: {{"veredicto": "OK" o "CORREGIDO" o "RECHAZADO", "motivo": "…", "guion": <guion final completo>}}.
+FUENTES:
+{bloque[:9000]}
+GUION:
+{json.dumps({k: g[k] for k in g if k in ("tema", "titulo", "caption", "escenas")}, ensure_ascii=False)}"""
+    m = re.search(r"\{.*\}", gemini(prompt), re.S)
+    r = json.loads(m.group(0))
+    print("revisor:", r.get("veredicto"), "-", str(r.get("motivo", ""))[:200])
+    if r.get("veredicto") == "RECHAZADO" or not isinstance(r.get("guion"), dict): raise ValueError("revisor: " + str(r.get("motivo", ""))[:200])
+    nuevo = {**g, **{k: v for k, v in r["guion"].items() if k in ("tema", "titulo", "caption", "escenas")}}
+    if not (3 <= len(nuevo.get("escenas", [])) <= 8): raise ValueError("revisor devolvió un guion sin escenas válidas")
+    return nuevo
+
 def guion_nuevo(hechos, n=0):
     hoy = datetime.date.today()
     formato = FORMATOS[(hoy.toordinal() * 2 + n) % len(FORMATOS)]  # los 2 vídeos del día con formatos distintos
@@ -83,7 +108,10 @@ Usa SOLO datos que aparezcan en estas fuentes recientes (no añadas nada que no 
 {{FUENTES}}
 Formato de hoy: {formato}.
 NO repitas estos temas ya publicados: {json.dumps(hechos[-40:], ensure_ascii=False)}
-Reglas: nada inventado ni rumores presentados como hechos; sin spoilers de la historia; nada de contenido sexual; tono de colega, frases cortas;
+Reglas: nada inventado ni rumores presentados como hechos; sin spoilers de la historia; TODO el texto en español de España (los patrones
+de abajo pueden venir en inglés: copia la idea, nunca las palabras); prohibido hablar de drogas, sexo, desnudos o violencia explícita
+(las redes recortan el alcance); nada que caduque (nada de «hoy», «esta noche», «cierra el día X», «quedan N horas»: el vídeo se ve durante
+semanas); nada de exageraciones sin prueba («nunca en la historia», «el primero»); ortografía perfecta; tono de colega, frases cortas;
 el vídeo dura 25-40 s → entre 65 y 100 palabras en total. La primera escena es el gancho (máx. 12 palabras, que obligue a seguir viendo).
 La última escena SIEMPRE invita a compartir con un amigo concreto («Mándaselo a ese amigo que…»).
 Patrones virales a seguir: {'; '.join(p['patron'] for p in patrones)}
@@ -107,6 +135,7 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
     g = json.loads(m.group(0))
     pal = sum(len(e.get("texto", "").split()) for e in g.get("escenas", []))
     if not (3 <= len(g.get("escenas", [])) <= 8) or not (45 <= pal <= 130): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
+    g = revisar(g, bloque)
     for e in g["escenas"]:
         if e.get("icono") not in ICONOS: e["icono"] = "mando"
         e["rotulo"] = re.sub(r"[^\w ÁÉÍÓÚÜÑáéíóúüñ0-9¿?¡!.,:%$'-]", "", e.get("rotulo", "")).upper()[:60]
