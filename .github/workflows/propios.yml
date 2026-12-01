@@ -36,6 +36,6 @@ jobs:
           ls propios/salida/*.mp4 >/dev/null 2>&1 || exit 0
           git config user.name "gta-factory" && git config user.email "gta-factory@users.noreply.github.com"
           mkdir -p /tmp/m && cp propios/salida/*.mp4 /tmp/m/ && cp propios/guiones/*.json /tmp/m/ 2>/dev/null || true
-          git fetch -q origin muestras && git checkout -q -B muestras origin/muestras || git checkout --orphan muestras
+          git stash -q -u || true; git fetch -q origin muestras && git checkout -q -f -B muestras origin/muestras || git checkout -q -f --orphan muestras
           git rm -rq --cached . 2>/dev/null || true; mkdir -p videos && cp /tmp/m/* videos/ && git add -f videos/*
           git commit -qm "vídeo propio" && git push -qf origin muestras
