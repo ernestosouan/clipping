@@ -1,0 +1,41 @@
+name: Vídeo propio diario
+on:
+  workflow_dispatch:
+    inputs:
+      guion: {description: "Ruta de un guion concreto (vacío = generar uno nuevo y ponerlo en la cola)", required: false, default: ""}
+      rehacer: {description: "IDs de vídeos propios en cola para reanimar con el director de arte (separados por espacios)", required: false, default: ""}
+permissions: {contents: write}
+concurrency: {group: propios, cancel-in-progress: false}
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p fuentes && curl -sfL -o fuentes/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf || true
+          pip install -q requests numpy faster-whisper playwright && python -m playwright install --with-deps chromium
+      - name: Reanimar vídeos en cola (director de arte)
+        if: ${{ github.event.inputs.rehacer != '' }}
+        run: python rehacer_propio.py ${{ github.event.inputs.rehacer }}
+      - name: Guion concreto (prueba)
+        if: ${{ github.event.inputs.guion != '' && github.event.inputs.rehacer == '' }}
+        run: python video_propio.py "${{ github.event.inputs.guion }}"
+      - name: Vídeo del día (guion nuevo → cola de publicación)
+        if: ${{ github.event.inputs.guion == '' && github.event.inputs.rehacer == '' }}
+        run: python propio_diario.py
+      - name: Copia en la rama «muestras» (para revisarlo)
+        if: always()
+        run: |
+          ls propios/salida/*.mp4 >/dev/null 2>&1 || exit 0
+          git config user.name "gta-factory" && git config user.email "gta-factory@users.noreply.github.com"
+          mkdir -p /tmp/m && cp propios/salida/*.mp4 /tmp/m/ && cp propios/guiones/*.json /tmp/m/ 2>/dev/null || true
+          git fetch -q origin muestras && git checkout -q -B muestras origin/muestras || git checkout --orphan muestras
+          git rm -rq --cached . 2>/dev/null || true; mkdir -p videos && cp /tmp/m/* videos/ && git add -f videos/*
+          git commit -qm "vídeo propio" && git push -qf origin muestras

@@ -1,0 +1,22 @@
+name: Muestras de voz (vídeos propios)
+on:
+  workflow_dispatch:
+    inputs:
+      voces: {description: "Voces separadas por comas (vacío = las de por defecto)", required: false, default: ""}
+permissions: {contents: write}
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q requests
+      - run: python voces_prueba.py
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          VOCES: ${{ github.event.inputs.voces }}
+      - name: Guardar las muestras en la rama «muestras»
+        run: |
+          git config user.name "gta-factory" && git config user.email "gta-factory@users.noreply.github.com"
+          git checkout --orphan muestras && git rm -rq --cached . && git add -f voces/*.mp3
+          git commit -qm "muestras de voz" && git push -qf origin muestras

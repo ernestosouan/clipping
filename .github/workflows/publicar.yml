@@ -1,0 +1,25 @@
+name: gta-publicar
+# Publica UNA vez por hora a los :25 (lo lanza Supabase, pg_cron; 7:25–23:25 Madrid). Gratis: sin Claude. El ENVIADOR pasa a los :41
+# y envía los enlaces a la campaña dentro del plazo de 30 min.
+on:
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: gta-publicar, cancel-in-progress: false}
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - name: Publicar
+        run: python publicador.py
+        env: {PUBLICAR_AHORA: "si"}
+      - name: Recoger enlaces (para que el ENVIADOR los tenga)
+        run: python esperar_enlaces.py

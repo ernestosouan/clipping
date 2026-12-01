@@ -1,0 +1,86 @@
+{
+ "tema": "objetos y desbloqueos ocultos",
+ "fuente": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+ "titulo": "3 GTA 6 SECRETS YOU NEED TO KNOW RIGHT NOW 🤯",
+ "caption": "Don't start the game without these items 💀\nSend this to that friend who misses everything\n#gta6 #gtavi #rockstargames #gamingtips #leonida",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "Yo, listen up! These three GTA 6 secrets are gonna give you a massive head start.",
+   "rotulo": "3 SECRETS YOU NEED TO KNOW",
+   "icono": "mando",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "GTA 6 SECRETS"
+   }
+  },
+  {
+   "tipo": "punto",
+   "texto": "In Balsero, head to the roof of Saber Shipping. Punch in code 11 22 on the safe to snag a free suppressed SMG.",
+   "rotulo": "FREE SMG IN BALSERO",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "1122",
+    "etiqueta": "SAFE COMBINATION"
+   }
+  },
+  {
+   "tipo": "punto",
+   "texto": "Want a unique ride? Go to the Saber Shipping Yard in Little Cuba. Enter code 80 46 to unlock the red Cherry Bomb Chino.",
+   "rotulo": "FREE CAR AT THE DOCKS",
+   "icono": "coche",
+   "visual": {
+    "tipo": "lista",
+    "items": [
+     {
+      "icono": "coche",
+      "texto": "RED CHINO"
+     },
+     {
+      "icono": "mando",
+      "texto": "CODE 8046"
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "punto",
+   "texto": "Make easy cash with Kenton. Find his six underwater treasures at Bobcat Key, like the Ivory Sundial, and sell them at his shop.",
+   "rotulo": "CASH FROM SEA TREASURES",
+   "icono": "tesoro",
+   "visual": {
+    "tipo": "dato",
+    "valor": "6",
+    "unidad": "TREASURES",
+    "etiqueta": "BOBCAT KEY"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Send this to that friend who is always broke and has zero gear.",
+   "rotulo": "SEND THIS TO THAT FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SHARE WITH A FRIEND"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "saber shipping facility balsero 1122 take the b g ark royal ashore watch and guardia brothers vf5 smg",
+  "2": "saber shipping yard little cuba 8046 take the guardian es18 pistol and cherry bomb chino",
+  "3": "ivory sundial swim west to the barrel beside the broken pieces of a ship"
+ },
+ "id": "propio-20261201-6606-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+  "https://www.gtaboom.com/gta-6-bobcat-dive-site-treasure-locations-4db2",
+  "https://www.gtaboom.com/gta-6-maritime-disputes-kenton-walkthrough-43f9",
+  "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+  "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+  "https://www.gtaboom.com/gta-6-walker-farm-robbery-safe-mushroom-stash-215b",
+  "https://www.gtaboom.com/gta-6-andy-cellerica-climbing-the-cellerichain-peach-walkthrough-ba42"
+ ]
+}

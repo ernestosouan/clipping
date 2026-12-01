@@ -1,0 +1,83 @@
+{
+ "tema": "objetos y desbloqueos ocultos",
+ "fuente": "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+ "titulo": "TRES SECRETOS DE GTA 6 QUE DEBES CONOCER 🤯",
+ "caption": "No te pases el juego sin estos objetos 💀\nMándaselo a ese amigo que no encuentra nada\n#gta6 #gtavi #gta6tips #leonida",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "Oye, atento a estos tres secretos de GTA 6 que te van a dar una ventaja brutal.",
+   "rotulo": "3 SECRETOS QUE DEBES CONOCER",
+   "icono": "mando",
+   "visual": {
+    "tipo": "icono"
+   }
+  },
+  {
+   "tipo": "punto",
+   "texto": "En Balsero, entra por el tejado de Saber Shipping. Usa el código 11 22 en la caja fuerte y llévate un subfusil con silenciador gratis.",
+   "rotulo": "SUBFUSIL GRATIS EN BALSERO",
+   "icono": "mando",
+   "visual": {
+    "tipo": "lugar",
+    "texto": "SABER SHIPPING FACILITY"
+   }
+  },
+  {
+   "tipo": "punto",
+   "texto": "Para conseguir un coche único, ve al Saber Shipping Yard de Little Cuba. Pon el código 80 46 y desbloquea el Cherry Bomb Chino rojo.",
+   "rotulo": "COCHE GRATIS EN EL MUELLE",
+   "icono": "coche",
+   "visual": {
+    "tipo": "lista",
+    "items": [
+     {
+      "icono": "coche",
+      "texto": "CHINO ROJO"
+     },
+     {
+      "icono": "mando",
+      "texto": "CÓDIGO 8046"
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "punto",
+   "texto": "Haz dinero con Kenton. Recupera sus seis tesoros bajo el mar en Bobcat Key, como el Reloj de Sol de Marfil, y véndeselos en su tienda.",
+   "rotulo": "DINERO CON TESOROS MARINOS",
+   "icono": "mando",
+   "visual": {
+    "tipo": "dato",
+    "valor": "6",
+    "unidad": "TESOROS",
+    "etiqueta": "BOBCAT KEY"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Mándaselo a ese amigo que siempre va pelado de equipo.",
+   "rotulo": "MÁNDASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "saber shipping facility balsero 1122 take the b g ark royal ashore watch and guardia brothers vf5 smg",
+  "2": "saber shipping yard little cuba 8046 take the guardian es18 pistol and cherry bomb chino",
+  "3": "ivory sundial swim west to the barrel beside the broken pieces of a ship"
+ },
+ "id": "propio-20261201-6606",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+  "https://www.gtaboom.com/gta-6-bobcat-dive-site-treasure-locations-4db2",
+  "https://www.gtaboom.com/gta-6-maritime-disputes-kenton-walkthrough-43f9",
+  "https://www.gtaboom.com/gta-6-saber-shipping-robberies-safe-codes-casa-guardia-yard-22f4",
+  "https://www.gtaboom.com/gta-6-parlor-apartments-robbery-san4san-gorse-425-675c",
+  "https://www.gtaboom.com/gta-6-walker-farm-robbery-safe-mushroom-stash-215b",
+  "https://www.gtaboom.com/gta-6-andy-cellerica-climbing-the-cellerichain-peach-walkthrough-ba42"
+ ]
+}
