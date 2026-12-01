@@ -61,14 +61,14 @@ def leer_fuentes(usadas, n=6):
 
 def gemini(prompt, buscar=False):
     for intento in range(6):
-        modelo = MODELOS[min(intento, len(MODELOS) - 1)]
+        modelo = MODELOS[intento % len(MODELOS)]
         cuerpo = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.8}}
         if buscar: cuerpo["tools"] = [{"google_search": {}}]
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
                           headers={"x-goog-api-key": KEY, "Content-Type": "application/json"}, timeout=240, json=cuerpo)
-        if r.status_code in (400, 404, 429):
+        if r.status_code in (400, 404, 429) or r.status_code >= 500:  # retirado, sin cupo o saturado: siguiente modelo
             print(modelo, r.status_code, r.text[:160].replace("\n", " "))
-            if r.status_code == 429: time.sleep(20)
+            if r.status_code == 429 or r.status_code >= 500: time.sleep(15)
             continue
         r.raise_for_status(); j = r.json()["candidates"][0]
         return "".join(p.get("text", "") for p in j["content"]["parts"])
