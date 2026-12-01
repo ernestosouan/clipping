@@ -32,6 +32,22 @@ def tts(texto, salida_wav, idioma="es"):
         os.remove(crudo); return
     raise RuntimeError("TTS sin respuesta (límite de Gemini)")
 
+def voz_guardada(texto, voz, idioma):
+    """La voz se guarda en Storage por texto: rehacer un vídeo (otra animación) no vuelve a gastar cupo de voz de Gemini."""
+    import hashlib
+    sb, sk = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    h = {"apikey": sk} if sk.startswith("sb_") else {"apikey": sk, "Authorization": f"Bearer {sk}"}
+    ruta = f"clips/propios/voz/{hashlib.sha1((VOZ + idioma + texto).encode()).hexdigest()[:20]}.wav"
+    if sb and sk:
+        try:
+            r = requests.get(f"{sb}/storage/v1/object/{ruta}", headers=h, timeout=60)
+            if r.status_code == 200 and len(r.content) > 10000: open(voz, "wb").write(r.content); print("voz reutilizada"); return
+        except Exception as e: print("voz guardada:", e)
+    tts(texto, voz, idioma)
+    if sb and sk:
+        try: requests.post(f"{sb}/storage/v1/object/{ruta}", headers={**h, "Content-Type": "audio/wav", "x-upsert": "true"}, data=open(voz, "rb"), timeout=120)
+        except Exception as e: print("guardar voz:", e)
+
 def palabras(wav, idioma):
     from faster_whisper import WhisperModel
     m = WhisperModel(os.environ.get("WHISPER_PROPIOS", "small"), device="cpu", compute_type="int8")
@@ -90,7 +106,7 @@ def main(ruta):
     out_dir = RAIZ / "propios" / "salida"; out_dir.mkdir(parents=True, exist_ok=True)
     tmp = out_dir / g["id"]; tmp.mkdir(exist_ok=True)
     texto = "\n\n".join(e["texto"] for e in g["escenas"])
-    voz = tmp / "voz.wav"; tts(texto, voz, g.get("idioma", "es"))
+    voz = tmp / "voz.wav"; voz_guardada(texto, voz, g.get("idioma", "es"))
     dur = duracion(voz) + 0.8
     pal = alinear(texto, palabras(voz, g.get("idioma", "es")))
     # Escenas: se reparten según cuántas palabras tiene cada una (proporcional a lo que entendió Whisper)
