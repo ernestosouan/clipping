@@ -48,6 +48,29 @@ def palabras(wav, idioma):
             if t: out.append({"w": t, "t0": round(w.start, 3), "t1": round(w.end, 3)})
     return out
 
+def alinear(texto, oidas):
+    """Subtítulos con las palabras EXACTAS del guion (nombres bien escritos) y los tiempos de lo que dijo la voz."""
+    import difflib
+    limpia = lambda w: re.sub(r"[^\wÁÉÍÓÚÜÑáéíóúüñ0-9%$'-]", "", w)
+    guion = [w for w in (limpia(x) for x in texto.split()) if w]
+    if not oidas or not guion: return oidas
+    n = lambda w: re.sub(r"[^a-z0-9ñ]", "", w.lower().translate(str.maketrans("áéíóúü", "aeiouu")))
+    sm = difflib.SequenceMatcher(None, [n(w) for w in guion], [n(o["w"]) for o in oidas], autojunk=False)
+    t = [None] * len(guion)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1):
+            for k in range(i2 - i1): t[i1 + k] = (oidas[j1 + k]["t0"], oidas[j1 + k]["t1"])
+        elif tag == "replace" and j2 > j1:  # distinto número de palabras: se reparte el tramo oído
+            a, b = oidas[j1]["t0"], oidas[j2 - 1]["t1"]; paso = (b - a) / (i2 - i1)
+            for k in range(i2 - i1): t[i1 + k] = (a + k * paso, a + (k + 1) * paso)
+    # huecos sin tiempo: interpolar entre vecinos
+    for i in range(len(t)):
+        if t[i] is None:
+            prev = next((t[j][1] for j in range(i - 1, -1, -1) if t[j]), 0.0)
+            nxt = next((t[j][0] for j in range(i + 1, len(t)) if t[j]), prev + 0.4)
+            t[i] = (prev, max(prev + 0.15, min(nxt, prev + 0.4)))
+    return [{"w": w, "t0": round(a, 3), "t1": round(b, 3)} for w, (a, b) in zip(guion, t)]
+
 def duracion(f):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
                                 capture_output=True, text=True).stdout.strip())
@@ -69,7 +92,7 @@ def main(ruta):
     texto = "\n\n".join(e["texto"] for e in g["escenas"])
     voz = tmp / "voz.wav"; tts(texto, voz, g.get("idioma", "es"))
     dur = duracion(voz) + 0.8
-    pal = palabras(voz, g.get("idioma", "es"))
+    pal = alinear(texto, palabras(voz, g.get("idioma", "es")))
     # Escenas: se reparten según cuántas palabras tiene cada una (proporcional a lo que entendió Whisper)
     cuentas = [len(e["texto"].split()) for e in g["escenas"]]; total = sum(cuentas) or 1
     escala = (len(pal) or total) / total; acum = 0; esc = []
