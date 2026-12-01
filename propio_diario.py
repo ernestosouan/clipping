@@ -9,7 +9,9 @@ import video_propio
 
 SB, SK, KEY = os.environ["SUPABASE_URL"].rstrip("/"), os.environ["SUPABASE_SERVICE_KEY"], os.environ["LLM_API_KEY"]
 H = {"apikey": SK} if SK.startswith("sb_") else {"apikey": SK, "Authorization": f"Bearer {SK}"}
-ICONOS = ["dinero", "reloj", "policia", "mapa", "coche", "movil", "estrella", "casa", "mando", "compartir"]
+ICONOS = ["dinero", "reloj", "policia", "mapa", "coche", "movil", "estrella", "casa", "mando", "compartir", "tesoro", "meteorito",
+          "tele", "consola", "casino", "avion", "barco", "personaje"]
+VISUALES = ("icono", "dato", "lugar", "lista", "comparacion")
 FORMATOS = ["«N cosas que GTA 6 no te explica» (3 a 5 trucos o mecánicas útiles)",
             "«¿Sabías que…?» (una sola curiosidad o secreto sorprendente, contado con intriga y con 2-3 detalles)",
             "«N secretos / easter eggs de GTA 6» (3 a 4, sin spoilers de la historia)",
@@ -129,13 +131,19 @@ semanas); nada de exageraciones sin prueba («nunca en la historia», «el prime
 el vídeo dura 25-40 s → entre 65 y 100 palabras en total. La primera escena es el gancho (máx. 12 palabras, que obligue a seguir viendo).
 La última escena SIEMPRE invita a compartir con un amigo concreto («Mándaselo a ese amigo que…»).
 Patrones virales a seguir: {'; '.join(p['patron'] for p in patrones)}
-Iconos disponibles para cada escena (elige el que mejor encaje): {', '.join(ICONOS)}.
+Iconos disponibles (elige el que mejor encaje con lo que se dice): {', '.join(ICONOS)}.
+VISUAL de cada escena (lo que se ve tiene que EXPLICAR lo que se dice; usa variedad, no repitas el mismo tipo seguido):
+- {{"tipo": "dato", "valor": "210", "unidad": "GB", "etiqueta": "2-4 PALABRAS"}} → cuando se dice una cifra (tamaño, dinero, tiempo, cantidad).
+- {{"tipo": "lugar", "texto": "NOMBRE DEL SITIO"}} → cuando se dice dónde está algo en el mapa.
+- {{"tipo": "lista", "items": [{{"icono": "...", "texto": "1-2 PALABRAS"}}, …]}} → 2-3 cosas que se enumeran en la frase.
+- {{"tipo": "comparacion", "a": {{"icono": "...", "texto": "..."}}, "b": {{"icono": "...", "texto": "..."}}}} → antes/después, esto vs aquello.
+- {{"tipo": "icono", "etiqueta": "2-4 PALABRAS"}} → una sola cosa (usa el "icono" de la escena).
 Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
 {{"tema": "frase corta que identifique el tema para no repetirlo", "fuente": "url de la fuente principal usada",
   "titulo": "título para YouTube/post, 40-70 caracteres, con 1 emoji al final",
   "caption": "1.ª línea gancho con emoji\\nlínea que invite a compartir\\n#gta6 #gtavi + 2-3 hashtags de nicho (máx. 5)",
   "escenas": [{{"tipo": "titulo", "texto": "lo que dice la voz", "rotulo": "TEXTO EN PANTALLA MAYÚSCULAS (máx. 6 palabras)", "icono": "mando"}},
-              {{"tipo": "punto", "n": 1, "de": 3, "texto": "...", "rotulo": "...", "icono": "..."}},
+              {{"tipo": "punto", "n": 1, "de": 3, "texto": "...", "rotulo": "...", "icono": "...", "visual": {{"tipo": "dato", "valor": "...", "unidad": "...", "etiqueta": "..."}}}},
               {{"tipo": "cierre", "texto": "Mándaselo a ese amigo que...", "rotulo": "MÁNDASELO A ESE AMIGO", "icono": "compartir"}}]}}
 (En el formato «¿Sabías que…?» usa escenas tipo "punto" sin "n" ni "de".)"""
     usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
@@ -152,6 +160,13 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
     g = revisar(g, bloque)
     for e in g["escenas"]:
         if e.get("icono") not in ICONOS: e["icono"] = "mando"
+        v = e.get("visual") if isinstance(e.get("visual"), dict) else {}
+        if v.get("tipo") not in VISUALES: v = {"tipo": "icono"}
+        for it in (v.get("items") or []) + [v.get("a") or {}, v.get("b") or {}]:
+            if isinstance(it, dict) and it and it.get("icono") not in ICONOS: it["icono"] = e["icono"]
+        if v["tipo"] == "dato" and not re.match(r"^\d+([.,]\d+)?$", str(v.get("valor", "")).strip()): v = {"tipo": "icono", "etiqueta": v.get("etiqueta", "")}
+        if v["tipo"] == "lista" and len(v.get("items") or []) < 2: v = {"tipo": "icono"}
+        e["visual"] = v
         e["rotulo"] = re.sub(r"[^\w ÁÉÍÓÚÜÑáéíóúüñ0-9¿?¡!.,:%$'-]", "", e.get("rotulo", "")).upper()[:60]
     g.update({"id": f"propio-{hoy:%Y%m%d}-{int(time.time()) % 10000}", "idioma": "es", "fuentes": ([g["fuente"]] if g.get("fuente") else []) + fuentes[:6]})
     return g
@@ -159,7 +174,8 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
 def version_ingles(g):
     """Misma historia, adaptada al inglés natural de TikTok (sin añadir datos)."""
     prompt = f"""Adapt this Spanish TikTok script about GTA 6 into natural, casual American English for a gaming facts account.
-Keep EXACTLY the same facts and scene structure (same number of scenes, same "tipo", "n", "de", "icono"); do not add or change any fact.
+Keep EXACTLY the same facts and scene structure (same number of scenes, same "tipo", "n", "de", "icono" and "visual" structure); do not add or change any fact.
+Translate only the visible words inside "visual" (etiqueta, texto, unidad) into short UPPERCASE English; keep numbers and icons.
 Same length (spoken 25-40 s). "rotulo" in UPPERCASE English, max 6 words. Last scene: "Send this to that friend who..." style.
 "titulo": 40-70 characters with 1 emoji at the end. "caption": hook line with emoji, a line inviting to share, then #gta6 #gtavi + 2-3 niche English hashtags (max 5).
 Return ONLY valid JSON with keys: tema, titulo, caption, escenas.
@@ -168,6 +184,7 @@ Return ONLY valid JSON with keys: tema, titulo, caption, escenas.
     e = json.loads(m.group(0))
     if len(e.get("escenas", [])) != len(g["escenas"]): raise ValueError("la versión inglesa no tiene las mismas escenas")
     for a_, b_ in zip(e["escenas"], g["escenas"]):
+        if not isinstance(a_.get("visual"), dict) or a_["visual"].get("tipo") != (b_.get("visual") or {}).get("tipo"): a_["visual"] = b_.get("visual", {"tipo": "icono"})
         a_["icono"] = b_.get("icono", "mando"); a_["rotulo"] = re.sub(r"[^\w ?!.,:%$'-]", "", a_.get("rotulo", "")).upper()[:60]
     return {**g, **{k: e[k] for k in ("titulo", "caption", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}
 

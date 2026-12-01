@@ -109,10 +109,77 @@ function icono(nombre, t, t0) {
   if (nombre === "casa") return g(halo + `<path d="M-170 0 L 0 -150 L 170 0" fill="none" stroke="#ff4fd8" stroke-width="22" stroke-linejoin="round"/>
      <rect x="-130" y="0" width="260" height="170" fill="#2a0b45" stroke="#3ff0ff" stroke-width="10"/><rect x="-35" y="70" width="70" height="100" fill="#ffd27a"/>
      <rect x="-105" y="30" width="55" height="45" fill="#ffd27a"/><rect x="50" y="30" width="55" height="45" fill="#ffd27a"/>`);
+  if (nombre === "tesoro") return g(halo + `<rect x="-170" y="-20" width="340" height="170" rx="18" fill="#8a5a2b" stroke="#14041f" stroke-width="10"/>
+     <path d="M-170 -20 C -170 -140 170 -140 170 -20 Z" fill="#a8703a" stroke="#14041f" stroke-width="10" transform="rotate(${-12 * ease((t - t0) / .6)} -170 -20)"/>
+     <rect x="-30" y="10" width="60" height="70" rx="8" fill="#ffd400" stroke="#14041f" stroke-width="8"/>
+     ${[...Array(6)].map((_, i) => `<circle cx="${-120 + i * 48}" cy="${-30 - 20 * Math.abs(Math.sin((t - t0) * 3 + i))}" r="16" fill="#ffd400" stroke="#14041f" stroke-width="5"/>`).join("")}`);
+  if (nombre === "meteorito") { const y = -260 + 260 * ease((t - t0) / .8);
+     return g(halo + `<path d="M${-40} ${y - 40} L -260 ${y - 260}" stroke="#ff8a3d" stroke-width="40" stroke-linecap="round" opacity=".6"/>
+     <circle cx="0" cy="${y}" r="90" fill="#6b4a7a" stroke="#14041f" stroke-width="10"/><circle cx="-25" cy="${y - 20}" r="18" fill="#4a3157"/><circle cx="30" cy="${y + 25}" r="14" fill="#4a3157"/>
+     <circle cx="0" cy="${y}" r="110" fill="none" stroke="#3ff0ff" stroke-width="6" opacity="${.5 + .5 * Math.sin((t - t0) * 8)}"/>`); }
+  if (nombre === "tele") return g(halo + `<rect x="-200" y="-140" width="400" height="260" rx="26" fill="#2a0b45" stroke="#3ff0ff" stroke-width="12"/>
+     <rect x="-170" y="-110" width="340" height="200" rx="12" fill="#7ed957"/><path d="M-120 60 C -60 0 0 30 40 -10 S 140 -40 160 30 L 160 90 L -120 90 Z" fill="#3a8a2a"/>
+     <circle cx="${-60 + 30 * Math.sin((t - t0) * 2)}" cy="-40" r="30" fill="#ffd400"/><path d="M-60 120 L -100 170 M60 120 L 100 170" stroke="#3ff0ff" stroke-width="12"/>`);
+  if (nombre === "consola") { const p = Math.min(1, (t - t0) / 1.8);
+     return g(halo + `<rect x="-200" y="-90" width="400" height="200" rx="30" fill="#f4f4f4" stroke="#14041f" stroke-width="10"/>
+     <rect x="-150" y="20" width="300" height="34" rx="17" fill="#2a0b45"/><rect x="-150" y="20" width="${300 * p}" height="34" rx="17" fill="#3ff0ff"/>
+     <text x="0" y="-15" text-anchor="middle" font-family="Anton" font-size="70" fill="#14041f">${Math.round(p * 100)}%</text>`); }
+  if (nombre === "casino") return g(halo + `<g transform="rotate(${(t - t0) * 40})"><circle r="130" fill="#ff3b5c" stroke="#14041f" stroke-width="10"/>
+     ${[...Array(8)].map((_, i) => `<rect x="-18" y="-128" width="36" height="40" fill="#fff" transform="rotate(${i * 45})"/>`).join("")}<circle r="70" fill="#ffd400" stroke="#14041f" stroke-width="8"/></g>
+     <g transform="translate(160,110) rotate(15)"><rect x="-55" y="-55" width="110" height="110" rx="18" fill="#fff" stroke="#14041f" stroke-width="8"/><circle cx="-25" cy="-25" r="11"/><circle r="11"/><circle cx="25" cy="25" r="11"/></g>`);
+  if (nombre === "avion") return g(halo + `<g transform="translate(${-60 + 120 * ((t - t0) % 2) / 2},${-20 * Math.sin((t - t0) * 2)}) rotate(-12)">
+     <path d="M-200 0 L 180 -20 Q 220 0 180 20 Z" fill="#f4f4f4" stroke="#14041f" stroke-width="10"/><path d="M-20 -10 L -90 -140 L -40 -140 L 60 -10 Z M-20 10 L -90 140 L -40 140 L 60 10 Z" fill="#3ff0ff" stroke="#14041f" stroke-width="8"/>
+     <path d="M-200 0 L -230 -70 L -180 -70 L -150 -5 Z" fill="#ff4fd8" stroke="#14041f" stroke-width="8"/></g>`);
+  if (nombre === "barco") return g(halo + `<g transform="translate(0,${8 * Math.sin((t - t0) * 3)}) rotate(${4 * Math.sin((t - t0) * 2)})"><path d="M-220 20 L 220 20 L 160 110 L -160 110 Z" fill="#f4f4f4" stroke="#14041f" stroke-width="10"/>
+     <rect x="-100" y="-60" width="180" height="80" rx="10" fill="#3ff0ff" stroke="#14041f" stroke-width="8"/><rect x="-70" y="-40" width="40" height="30" fill="#2a0b45"/><rect x="0" y="-40" width="40" height="30" fill="#2a0b45"/></g>
+     <path d="M-260 130 Q -200 110 -140 130 T -20 130 T 100 130 T 220 130" stroke="#3ff0ff" stroke-width="10" fill="none"/>`);
+  if (nombre === "personaje") return g(halo + `<circle cy="-90" r="70" fill="#f2c09a" stroke="#14041f" stroke-width="10"/><path d="M-70 -110 Q 0 -190 70 -110 Q 40 -150 0 -150 Q -40 -150 -70 -110 Z" fill="#14041f"/>
+     <rect x="-28" y="-80" width="56" height="10" rx="5" fill="#14041f"/><path d="M-150 160 Q -140 0 0 0 Q 140 0 150 160 Z" fill="#ff4fd8" stroke="#14041f" stroke-width="10"/>`);
   // título: mando
   return g(halo + `<path d="M-190 -40 C -230 -60 -260 120 -200 150 C -150 175 -120 90 -60 90 L 60 90 C 120 90 150 175 200 150 C 260 120 230 -60 190 -40 C 120 -90 -120 -90 -190 -40 Z" fill="#2a0b45" stroke="#3ff0ff" stroke-width="12"/>
      <circle cx="-110" cy="10" r="38" fill="#3ff0ff"/><circle cx="110" cy="-20" r="20" fill="#ff4fd8"/><circle cx="150" cy="20" r="20" fill="#ffd400"/>
      <circle cx="110" cy="60" r="20" fill="#7ed957"/><circle cx="70" cy="20" r="20" fill="#3ff0ff"/>`);
+}
+
+function base(nombre, t, t0, x, y, esc) {  // un icono en una posición y tamaño concretos (para listas y comparaciones)
+  const svg = icono(nombre, t, t0); return svg.replace(/translate\(([-\d.]+),([-\d.]+)\) rotate\(([-\d.]+)\) scale\(([-\d.]+)\)/,
+    (m, a, b, r, k) => `translate(${x + (+a - 540)},${y + (+b - 830)}) rotate(${r}) scale(${(+k) * esc})`);
+}
+function etiqueta(txt, x, y, t, t0, color = "#ffd400") {
+  const k = pop(t, t0, .3); if (k <= 0) return "";
+  return `<div style="position:absolute;left:${x - 300}px;width:600px;top:${y}px;text-align:center;transform:scale(${k});font-size:58px;color:#14041f">
+    <span style="background:${color};padding:4px 22px 0;border-radius:14px;box-shadow:0 6px 0 #14041f">${txt}</span></div>`;
+}
+function visual(e, t) {
+  const v = e.visual || {}, d = Math.max(1.2, e.t1 - e.t0), t0 = e.t0;
+  if (v.tipo === "dato") {  // número grande que sube
+    const num = parseFloat(String(v.valor).replace(",", ".")) || 0, p = ease((t - t0) / Math.min(1.4, d * .5));
+    const dec = String(v.valor).includes(".") || String(v.valor).includes(",") ? 1 : 0, k = pop(t, t0, .4);
+    return base(e.icono || "mando", t, t0, 540, 640, .55) + `<div style="position:absolute;left:0;right:0;top:820px;text-align:center;transform:scale(${k});
+      font-size:260px;line-height:1;color:#fff;text-shadow:0 0 30px #3ff0ff,0 10px 0 #2a0b45">${(num * p).toFixed(dec)}<span style="font-size:120px;color:#ffd400"> ${v.unidad || ""}</span></div>`
+      + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .5) : "");
+  }
+  if (v.tipo === "lugar") {  // mapa con chincheta que cae y nombre del sitio
+    const caida = ease((t - t0 - .2) / .5), y = 760 - 260 * (1 - caida);
+    return `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(540,860) scale(${pop(t, t0, .4)})">
+      <path d="M-330 -200 L -110 -260 L 110 -200 L 330 -260 L 330 220 L 110 280 L -110 220 L -330 280 Z" fill="#7ed9c8" stroke="#14041f" stroke-width="12"/>
+      <path d="M-260 60 C -150 -60 -40 100 60 0 S 230 -80 280 40" stroke="#3aa0c8" stroke-width="40" fill="none" opacity=".6"/>
+      <path d="M-110 -260 L -110 220 M110 -200 L 110 280" stroke="#14041f" stroke-width="8" opacity=".35"/></g>
+      <g transform="translate(560,${y})"><path d="M0 90 C -80 0 -80 -50 -80 -80 A 80 80 0 1 1 80 -80 C 80 -50 80 0 0 90 Z" fill="#ff4fd8" stroke="#14041f" stroke-width="10"/><circle cy="-80" r="30" fill="#fff"/></g>
+      <ellipse cx="560" cy="${860 + 100}" rx="${60 * caida}" ry="${16 * caida}" fill="#14041f" opacity=".35"/></svg>` + etiqueta(v.texto || "", 540, 1130, t, t0 + .6, "#3ff0ff");
+  }
+  if (v.tipo === "lista") {  // 2-3 elementos que aparecen uno tras otro
+    const it = (v.items || []).slice(0, 3), n = it.length || 1, paso = Math.min(.9, d / (n + 1));
+    return it.map((x, i) => { const ti = t0 + .2 + i * paso, cx = n === 1 ? 540 : 200 + i * (680 / (n - 1));
+      return t < ti ? "" : base(x.icono || "mando", t, ti, cx, 800, n === 3 ? .5 : .62) + etiqueta(x.texto || "", cx, 1010, t, ti + .15); }).join("");
+  }
+  if (v.tipo === "comparacion") {  // A vs B
+    const a = v.a || {}, b = v.b || {}, tb = t0 + Math.min(1, d * .4), kv = pop(t, tb - .1, .3);
+    return base(a.icono || "mando", t, t0, 290, 800, .58) + etiqueta(a.texto || "", 290, 1010, t, t0 + .2) +
+      (t >= tb ? base(b.icono || "mando", t, tb, 790, 800, .58) + etiqueta(b.texto || "", 790, 1010, t, tb + .2, "#ff8ae6") : "") +
+      `<div style="position:absolute;left:0;right:0;top:760px;text-align:center;font-size:120px;color:#fff;transform:scale(${kv});text-shadow:0 0 24px #ff2fb4">VS</div>`;
+  }
+  return icono(e.icono || "mando", t, t0) + (v.etiqueta ? etiqueta(v.etiqueta, 540, 1110, t, t0 + .6) : "");
 }
 
 function subtitulos(t) {
@@ -125,7 +192,7 @@ window.render = function (t) {
   const e = DATOS.escenas.find(x => t >= x.t0 && t < x.t1) || DATOS.escenas[DATOS.escenas.length - 1];
   const k = ease((t - e.t0) / .35);
   const zoom = 1 + 0.04 * ((t % 8) / 8) + 0.03 * ease((t - e.t0) / .5) * (1 - ease((t - e.t0 - .5) / 2));
-  let h = `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>" + icono(e.icono || "mando", t, e.t0);
+  let h = `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>" + visual(e, t);
   h += `<div class="rotulo" style="opacity:${k};transform:translateY(${(1 - k) * 40}px)">${e.rotulo || ""}</div>`;
   if (e.n) h += `<div class="contador" style="transform:rotate(-6deg) scale(${pop(t, e.t0)})">${e.n}/${e.de}</div>`;
   h += subtitulos(t) + `<div class="marca">${DATOS.marca || "@MANTKCLIPS"}</div>`;
