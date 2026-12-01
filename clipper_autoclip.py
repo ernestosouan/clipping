@@ -691,7 +691,7 @@ def main():
     lleno = ajuste("cupo_lleno") == time.strftime("%Y-%m-%d")  # con el cupo lleno solo se procesan campañas IMPRESCINDIBLES
     if ajuste("motor_clips", "autoclip") != "autoclip": print("Motor configurado: Klap (clipper.py)."); return
     hoy = time.strftime("%Y-%m-%d"); maxv = int(ajuste("max_videos_dia", "3")); nexp = int(ajuste("max_exports_por_video", "2"))
-    hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&select=id"))
+    hechos = len(sb("GET", f"videos?estado=eq.CLIPS_LISTOS&creado=gte.{hoy}&creador_id=neq.11&select=id"))
     cola = sb("GET", "videos?estado=eq.APROBADO&order=creado.asc&limit=20&select=*,creadores(activo,permiso_caduca,idioma,version_idioma,prioritaria_hasta,reglas)")
     es_imp = lambda v: bool((v.get("creadores") or {}).get("prioritaria_hasta") and v["creadores"]["prioritaria_hasta"] >= hoy)
     cola = sorted(cola, key=lambda v: not es_imp(v))[:2]  # las IMPRESCINDIBLES primero; 2 vídeos por ejecución
