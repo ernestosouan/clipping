@@ -12,10 +12,11 @@ H = {"apikey": SK} if SK.startswith("sb_") else {"apikey": SK, "Authorization": 
 ICONOS = ["dinero", "reloj", "policia", "mapa", "coche", "movil", "estrella", "casa", "mando", "compartir", "tesoro", "meteorito",
           "tele", "consola", "casino", "avion", "barco", "personaje", "caja_fuerte", "llave", "puerta"]
 VISUALES = ("icono", "dato", "lugar", "lista", "comparacion", "codigo", "dibujo")
-FORMATOS = ["«N cosas que GTA 6 no te explica» (3 a 5 trucos o mecánicas útiles)",
-            "«¿Sabías que…?» (una sola curiosidad o secreto sorprendente, contado con intriga y con 2-3 detalles)",
-            "«N secretos / easter eggs de GTA 6» (3 a 4, sin spoilers de la historia)",
-            "«Noticia de GTA 6» (lo último de Rockstar: actualización, evento, récord, dato oficial), contada con gancho"]
+FORMATOS = [  # patrón de @d3trasdelmundo (dic 2026): lo que se puede HACER con premio concreto arrasa; las curiosidades sueltas no
+    "«Ruta a un premio»: un premio concreto (dinero con cifra, arma, coche o objeto único) y los pasos EXACTOS para conseguirlo en 4-6 pasos: sitio, por dónde entrar sin que te vean, código, qué coger; y un detalle misterioso por el camino",
+    "«Ajustes que arreglan un problema» (3-4 ajustes con el menú exacto, p. ej. «por esto chocas tanto: 4 ajustes para conducir mejor»)",
+    "«Misión o lugar secreto con premio», contado como mini historia con intriga (qué pasa, qué tienes que hacer) y el premio con cifra al final",
+    "«Ruta a un premio» (dinero, coche o arma gratis), con los pasos exactos y algún código o truco para no cruzarte con nadie"]
 
 def sb(m, ruta, **kw):
     r = requests.request(m, f"{SB}/rest/v1/{ruta}", headers={**H, "Content-Type": "application/json", "Prefer": "return=representation"}, timeout=60, **kw)
@@ -86,7 +87,7 @@ Comprueba UNO A UNO:
 4) Nada que caduque: ni «hoy», «esta noche», «mañana», fechas límite u horas.
 5) Nada de exageraciones sin prueba («nunca», «el primero», «en toda su historia»).
 6) Ortografía y gramática perfectas; frases naturales para leer en voz alta.
-7) Sigue siendo un vídeo de 25-40 s (65-100 palabras), con gancho al principio y «Mándaselo a ese amigo que…» al final.
+7) Sigue siendo un vídeo de 45-65 s (110-170 palabras), con el premio y la cifra en la primera frase y «Envíaselo a ese amigo que…» al final.
 Si hay que cambiar algo, corrígelo manteniendo la estructura (mismas claves y tipos de escena).
 8) Cada dato es de GTA 6 (no de GTA 5, GTA Online ni otro juego). Si la fuente habla de otro juego, ese dato fuera.
 PRUEBAS OBLIGATORIAS: para CADA escena de tipo "punto" del guion final copia, LITERALMENTE y sin cambiar ni una palabra, la frase de las
@@ -96,12 +97,12 @@ Responde SOLO con JSON: {{"veredicto": "OK" o "CORREGIDO" o "RECHAZADO", "motivo
 FUENTES:
 {bloque[:9000]}
 GUION:
-{json.dumps({k: g[k] for k in g if k in ("tema", "titulo", "caption", "escenas")}, ensure_ascii=False)}"""
+{json.dumps({k: g[k] for k in g if k in ("tema", "titulo", "pregunta", "hashtags", "escenas")}, ensure_ascii=False)}"""
     m = re.search(r"\{.*\}", gemini(prompt), re.S)
     r = json.loads(m.group(0))
     print("revisor:", r.get("veredicto"), "-", str(r.get("motivo", ""))[:200])
     if r.get("veredicto") == "RECHAZADO" or not isinstance(r.get("guion"), dict): raise ValueError("revisor: " + str(r.get("motivo", ""))[:200])
-    nuevo = {**g, **{k: v for k, v in r["guion"].items() if k in ("tema", "titulo", "caption", "escenas")}}
+    nuevo = {**g, **{k: v for k, v in r["guion"].items() if k in ("tema", "titulo", "pregunta", "hashtags", "escenas")}}
     if not (3 <= len(nuevo.get("escenas", [])) <= 8): raise ValueError("revisor devolvió un guion sin escenas válidas")
     # COMPROBACIÓN SIN IA: cada escena «punto» necesita una cita que exista de verdad en el texto de las fuentes
     norm = lambda x: re.sub(r"[^a-z0-9áéíóúüñ]+", " ", (x or "").lower()).strip()
@@ -186,7 +187,7 @@ ESCENAS:
 def guion_nuevo(hechos, n=0):
     hoy = datetime.date.today()
     formato = FORMATOS[(hoy.toordinal() * 2 + n) % len(FORMATOS)]  # los 2 vídeos del día con formatos distintos
-    patrones = sb("GET", "patrones?activo=eq.true&categoria=in.(gancho_texto,titulo,caption)&order=peso.desc&limit=8&select=patron")
+    patrones = sb("GET", "patrones?activo=eq.true&categoria=in.(propios,gancho_texto,titulo,caption)&order=peso.desc&limit=10&select=patron")
     prompt = f"""Eres guionista de una cuenta de TikTok/Reels en español de España sobre GTA 6 (salió el 19 de noviembre de 2026; hoy es {hoy}).
 Usa SOLO datos que aparezcan en estas fuentes recientes (no añadas nada que no esté en ellas; si una fuente no es fiable o es un rumor, ignórala):
 {{FUENTES}}
@@ -196,8 +197,9 @@ Reglas: nada inventado ni rumores presentados como hechos; sin spoilers de la hi
 de abajo pueden venir en inglés: copia la idea, nunca las palabras); prohibido hablar de drogas, sexo, desnudos o violencia explícita
 (las redes recortan el alcance); nada que caduque (nada de «hoy», «esta noche», «cierra el día X», «quedan N horas»: el vídeo se ve durante
 semanas); nada de exageraciones sin prueba («nunca en la historia», «el primero»); ortografía perfecta; tono de colega, frases cortas;
-el vídeo dura 25-40 s → entre 65 y 100 palabras en total. La primera escena es el gancho (máx. 12 palabras, que obligue a seguir viendo).
-La última escena SIEMPRE invita a compartir con un amigo concreto («Mándaselo a ese amigo que…»).
+el vídeo dura 45-65 s → entre 110 y 170 palabras en total. La primera escena es el gancho: el PREMIO con cifra + un giro («En GTA 6 hay 70.000 dólares en una casa, y no hace falta sacar el arma»); nunca empieces con «¿Sabías que…?».
+Los pasos van en orden, con nombres de sitios y códigos exactos de las fuentes; cada escena «punto» es un paso de la ruta (n de N).
+La última escena SIEMPRE invita a compartir con un amigo concreto («Envíaselo a ese amigo que…»).
 Patrones virales a seguir: {'; '.join(p['patron'] for p in patrones)}
 Iconos disponibles (elige el que mejor encaje con lo que se dice): {', '.join(ICONOS)}.
 VISUAL de cada escena (lo que se ve tiene que EXPLICAR lo que se dice; usa variedad, no repitas el mismo tipo seguido):
@@ -209,12 +211,13 @@ VISUAL de cada escena (lo que se ve tiene que EXPLICAR lo que se dice; usa varie
 - {{"tipo": "icono", "etiqueta": "2-4 PALABRAS"}} → una sola cosa (usa el "icono" de la escena).
 Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
 {{"tema": "frase corta que identifique el tema para no repetirlo", "fuente": "url de la fuente principal usada",
-  "titulo": "título para YouTube/post, 40-70 caracteres, con 1 emoji al final",
-  "caption": "1.ª línea gancho con emoji\\nlínea que invite a compartir\\n#gta6 #gtavi + 2-3 hashtags de nicho (máx. 5)",
+  "titulo": "titular 40-80 caracteres con el premio y la cifra, estilo «GTA 6: 70.000 $ y una sala secreta en la casa del lago», sin emojis",
+  "pregunta": "pregunta corta para comentar, estilo «¿Habías entrado ya en esa casa?»",
+  "hashtags": "#gta6 #gtavi + 3 hashtags de nicho (5 en total)",
   "escenas": [{{"tipo": "titulo", "texto": "lo que dice la voz", "rotulo": "TEXTO EN PANTALLA MAYÚSCULAS (máx. 6 palabras)", "icono": "mando"}},
               {{"tipo": "punto", "n": 1, "de": 3, "texto": "...", "rotulo": "...", "icono": "...", "visual": {{"tipo": "dato", "valor": "...", "unidad": "...", "etiqueta": "..."}}}},
-              {{"tipo": "cierre", "texto": "Mándaselo a ese amigo que...", "rotulo": "MÁNDASELO A ESE AMIGO", "icono": "compartir"}}]}}
-(En el formato «¿Sabías que…?» usa escenas tipo "punto" sin "n" ni "de".)"""
+              {{"tipo": "cierre", "texto": "Envíaselo a ese amigo que...", "rotulo": "ENVÍASELO A ESE AMIGO", "icono": "compartir"}}]}}
+(Todas las escenas «punto» llevan "n" y "de".)"""
     usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
     fs = leer_fuentes(set(usadas))
     if not any(f["texto"] for f in fs): raise ValueError("sin fuentes legibles hoy")
@@ -225,7 +228,7 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
     if not m: raise ValueError("sin JSON: " + texto[:300])
     g = json.loads(m.group(0))
     pal = sum(len(e.get("texto", "").split()) for e in g.get("escenas", []))
-    if not (3 <= len(g.get("escenas", [])) <= 8) or not (45 <= pal <= 130): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
+    if not (3 <= len(g.get("escenas", [])) <= 8) or not (85 <= pal <= 200): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
     g = arte(revisar(g, bloque))
     for e in g["escenas"]:
         if e.get("icono") not in ICONOS: e["icono"] = "mando"
@@ -239,18 +242,25 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
         if v["tipo"] == "dibujo" and not v.get("svg"): v = {"tipo": "icono", "etiqueta": v.get("etiqueta", "")}
         e["visual"] = v
         e["rotulo"] = re.sub(r"[^\w ÁÉÍÓÚÜÑáéíóúüñ0-9¿?¡!.,:%$'-]", "", e.get("rotulo", "")).upper()[:60]
+    g["caption"] = componer_caption(g, "Te leo 👇")
     g.update({"id": f"propio-{hoy:%Y%m%d}-{int(time.time()) % 10000}", "idioma": "es", "fuentes": ([g["fuente"]] if g.get("fuente") else []) + fuentes[:6]})
     return g
+
+def componer_caption(g, cola):
+    """Como @d3trasdelmundo: 1.ª línea el titular (también es el título de YouTube), la pregunta, el guion entero y 5 hashtags."""
+    tags = " ".join(re.findall(r"#\w+", g.get("hashtags") or "")[:5]) or "#gta6 #gtavi"
+    guion = " ".join(e.get("texto", "").strip() for e in g["escenas"])
+    return f"{g.get('titulo', '').strip()}\n\n{(g.get('pregunta') or '').strip()} {cola}\n\n{guion}\n\n{tags}"[:2150]
 
 def version_ingles(g):
     """Misma historia, adaptada al inglés natural de TikTok (sin añadir datos)."""
     prompt = f"""Adapt this Spanish TikTok script about GTA 6 into natural, casual American English for a gaming facts account.
 Keep EXACTLY the same facts and scene structure (same number of scenes, same "tipo", "n", "de", "icono" and "visual" structure); do not add or change any fact.
 Translate only the visible words inside "visual" (etiqueta, texto, unidad) into short UPPERCASE English; keep numbers, icons and any "svg" untouched.
-Same length (spoken 25-40 s). "rotulo" in UPPERCASE English, max 6 words. Last scene: "Send this to that friend who..." style.
-"titulo": 40-70 characters with 1 emoji at the end. "caption": hook line with emoji, a line inviting to share, then #gta6 #gtavi + 2-3 niche English hashtags (max 5).
-Return ONLY valid JSON with keys: tema, titulo, caption, escenas.
-{json.dumps({k: g[k] for k in ("tema", "titulo", "caption", "escenas")}, ensure_ascii=False)}"""
+Same length (spoken 45-65 s). "rotulo" in UPPERCASE English, max 6 words. Last scene: "Send this to that friend who..." style.
+"titulo": headline 40-80 characters with the prize and number, no emojis. "pregunta": short question to spark comments. "hashtags": #gta6 #gtavi + 3 niche English hashtags.
+Return ONLY valid JSON with keys: tema, titulo, pregunta, hashtags, escenas.
+{json.dumps({k: g.get(k, "") for k in ("tema", "titulo", "pregunta", "hashtags", "escenas")}, ensure_ascii=False)}"""
     m = re.search(r"\{.*\}", gemini(prompt), re.S)
     e = json.loads(m.group(0))
     if len(e.get("escenas", [])) != len(g["escenas"]): raise ValueError("la versión inglesa no tiene las mismas escenas")
@@ -259,7 +269,8 @@ Return ONLY valid JSON with keys: tema, titulo, caption, escenas.
         for k in ("svg", "valor"):  # el dibujo y el código se copian tal cual del guion español (ya saneados)
             if k in (b_.get("visual") or {}): a_["visual"][k] = b_["visual"][k]
         a_["icono"] = b_.get("icono", "mando"); a_["rotulo"] = re.sub(r"[^\w ?!.,:%$'-]", "", a_.get("rotulo", "")).upper()[:60]
-    return {**g, **{k: e[k] for k in ("titulo", "caption", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}
+    en = {**g, **{k: e.get(k, g.get(k)) for k in ("titulo", "pregunta", "hashtags", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}
+    en["caption"] = componer_caption(en, "Tell me 👇"); return en
 
 def poner_en_cola(g, mp4, creador_id):
     remoto = subir(mp4, f"clips/propios/{g['id']}.mp4")
