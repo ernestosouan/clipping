@@ -86,7 +86,11 @@ Comprueba UNO A UNO:
 6) Ortografía y gramática perfectas; frases naturales para leer en voz alta.
 7) Sigue siendo un vídeo de 25-40 s (65-100 palabras), con gancho al principio y «Mándaselo a ese amigo que…» al final.
 Si hay que cambiar algo, corrígelo manteniendo la estructura (mismas claves y tipos de escena).
-Responde SOLO con JSON: {{"veredicto": "OK" o "CORREGIDO" o "RECHAZADO", "motivo": "…", "guion": <guion final completo>}}.
+8) Cada dato es de GTA 6 (no de GTA 5, GTA Online ni otro juego). Si la fuente habla de otro juego, ese dato fuera.
+PRUEBAS OBLIGATORIAS: para CADA escena de tipo "punto" del guion final copia, LITERALMENTE y sin cambiar ni una palabra, la frase de las
+fuentes que demuestra lo que dice (mínimo 8 palabras seguidas, en el idioma de la fuente). Si no encuentras esa frase, la escena no vale.
+Responde SOLO con JSON: {{"veredicto": "OK" o "CORREGIDO" o "RECHAZADO", "motivo": "…", "guion": <guion final completo>,
+"pruebas": [{{"escena": <índice de la escena empezando en 0>, "cita": "frase literal de la fuente"}}]}}.
 FUENTES:
 {bloque[:9000]}
 GUION:
@@ -97,6 +101,16 @@ GUION:
     if r.get("veredicto") == "RECHAZADO" or not isinstance(r.get("guion"), dict): raise ValueError("revisor: " + str(r.get("motivo", ""))[:200])
     nuevo = {**g, **{k: v for k, v in r["guion"].items() if k in ("tema", "titulo", "caption", "escenas")}}
     if not (3 <= len(nuevo.get("escenas", [])) <= 8): raise ValueError("revisor devolvió un guion sin escenas válidas")
+    # COMPROBACIÓN SIN IA: cada escena «punto» necesita una cita que exista de verdad en el texto de las fuentes
+    norm = lambda x: re.sub(r"[^a-z0-9áéíóúüñ]+", " ", (x or "").lower()).strip()
+    fuente_n = norm(bloque); citas = {}
+    for pr in r.get("pruebas") or []:
+        c = norm(pr.get("cita"))
+        if len(c.split()) >= 8 and c in fuente_n: citas.setdefault(int(pr.get("escena", -1)), c)
+    sin = [i for i, e in enumerate(nuevo["escenas"]) if e.get("tipo") == "punto" and i not in citas]
+    if sin: raise ValueError(f"escenas sin prueba literal en las fuentes: {sin}")
+    nuevo["pruebas"] = {str(i): c[:300] for i, c in citas.items()}
+    print("pruebas comprobadas:", len(citas))
     return nuevo
 
 def guion_nuevo(hechos, n=0):
