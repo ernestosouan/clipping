@@ -267,7 +267,7 @@ ESCENAS:
         if t == "icono" and v.get("icono") not in ICONOS: continue
         if t == "dibujo":
             nombre = re.sub(r"[^a-z0-9ñáéíóú ]", "", str(v.get("nombre", "")).lower()).strip()[:40]
-            svg = sanear_svg(v.get("svg")) if v.get("svg") else libreria.get(nombre)
+            svg = sanear_svg(v.get("svg") or libreria.get(nombre))
             if not svg or (v.get("svg") and svg.count("<") - svg.count("</") < 5): continue  # dibujos con poco detalle no valen
             if nombre and nombre not in libreria and v.get("svg"): libreria[nombre] = svg; nuevos += 1
             v = {"tipo": "dibujo", "svg": svg, "etiqueta": v.get("etiqueta", "")}
