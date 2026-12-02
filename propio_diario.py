@@ -354,6 +354,12 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
     m = re.search(r"\{.*\}", texto, re.S)
     if not m: raise ValueError("sin JSON: " + texto[:300])
     g = json.loads(m.group(0))
+    if encargo and encargo.get("puntos"):  # en una serie, cada paso es un objeto distinto (p. ej. un reloj por escena)
+        n_p = sum(1 for e in g.get("escenas", []) if e.get("tipo") == "punto")
+        nombres = [x for x in encargo.get("nombres", []) if x]
+        textos = " ".join(e.get("texto", "") for e in g.get("escenas", [])).lower()
+        faltan = [x for x in nombres if x.lower() not in textos]
+        if n_p != encargo["puntos"] or faltan: raise ValueError(f"encargo mal cubierto: {n_p} pasos, faltan {faltan}")
     pal = sum(len(e.get("texto", "").split()) for e in g.get("escenas", []))
     if not (3 <= len(g.get("escenas", [])) <= 8) or not (85 <= pal <= 200): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
     g = arte_palabras(arte(revisar(g, bloque)))
