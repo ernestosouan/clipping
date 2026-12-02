@@ -1,22 +1,22 @@
 {
  "tema": "ajustes control capitulo 4",
  "fuente": "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
- "titulo": "GTA 6: 4 ajustes de control para dominar el Capítulo 4",
+ "titulo": "GTA 6: 4 trucos para no fallar en las misiones del Capítulo 4",
  "pregunta": "¿Cuál de estas misiones de sigilo te costó más?",
  "hashtags": "#gta6 #gtavi #gta6tips #gta6guide #vicecity",
  "escenas": [
   {
    "tipo": "titulo",
-   "texto": "En GTA 6 hay 4 ajustes de control para el Capítulo 4, y así dominarás cada misión sin problemas.",
-   "rotulo": "4 AJUSTES PARA EL CAPÍTULO 4",
+   "texto": "En GTA 6, el Capítulo 4 tiene cuatro momentos donde casi todo el mundo falla, y con estos trucos los pasas a la primera.",
+   "rotulo": "4 TRUCOS PARA EL CAPÍTULO 4",
    "icono": "mando",
    "visual": {
     "tipo": "escena",
-    "fondo": "interior",
+    "fondo": "casa",
     "objeto": "mando",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "AJUSTES GTA 6"
+    "etiqueta": "4 TRUCOS GTA 6"
    }
   },
   {
@@ -60,7 +60,7 @@
    "icono": "mapa",
    "visual": {
     "tipo": "escena",
-    "fondo": "interior",
+    "fondo": "garaje",
     "objeto": "dinero",
     "personaje": true,
     "accion": "coger",
@@ -77,7 +77,7 @@
    "visual": {
     "tipo": "escena",
     "fondo": "interior",
-    "svg": "<rect x=\"-40\" y=\"-60\" width=\"80\" height=\"120\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-20\" y=\"-40\" width=\"40\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"25\" r=\"20\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" />",
+    "svg": "<g><rect x=\"-50\" y=\"-70\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"-50\" width=\"60\" height=\"50\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"30\" r=\"25\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
     "personaje": true,
     "accion": "senalar",
     "etiqueta": "ALARMA 90 SEG"
@@ -104,61 +104,53 @@
   "3": "pick up bundles from the pile and use triangle on playstation or y on xbox to put them in the bags",
   "4": "andrea gives you about 90 seconds before fire and rescue arrives so don t spend that window testing the shared desks"
  },
+ "caption": "GTA 6: 4 trucos para no fallar en las misiones del Capítulo 4\n\n¿Cuál de estas misiones de sigilo te costó más? Te leo 👇\n\nEn GTA 6, el Capítulo 4 tiene cuatro momentos donde casi todo el mundo falla, y con estos trucos los pasas a la primera. Primero, para ganar el combate en la jaula de Ajax Gym: no pegues a lo loco. Esquiva con Equis o A y contraataca con Cuadrado o Equis mientras el rival se recupera. Segundo, en el aeropuerto, pulsa Círculo o B para agacharte y moverte por la derecha del edificio; si vas de pie, los trabajadores te detectarán y fallarás el robo. Tercero, al preparar el botín en la sala de planificación, usa Triángulo o Y para meter los fajos en las bolsas rápidamente hasta que la escena termine. Y para infiltrarte en seguridad, activa la alarma de incendios tras la recepción; tendrás noventa segundos para subir al despacho antes de que llegue el equipo de rescate. Envíaselo a ese amigo que siempre la lía en las misiones de sigilo.\n\n#gta6 #gtavi #gta6tips #gta6guide #vicecity",
+ "id": "propio-20261202-337",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
+  "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
+  "https://www.gtaboom.com/gta-6-fully-catered-walkthrough-e13b",
+  "https://www.gtaboom.com/gta-6-delivery-method-walkthrough-6aaa",
+  "https://www.gtaboom.com/gta-6-power-play-walkthrough-c1cb",
+  "https://www.gtaboom.com/gta-6-dirty-work-walkthrough-7bf8",
+  "https://www.gtaboom.com/gta-6-close-surveillance-walkthrough-367c"
+ ],
  "beats": [
   {
    "escena": 0,
-   "ancla": "GTA 6",
-   "visual": {
-    "tipo": "lugar",
-    "texto": "VICE CITY"
-   }
-  },
-  {
-   "escena": 0,
-   "ancla": "4 ajustes",
-   "visual": {
-    "tipo": "dato",
-    "valor": "4",
-    "unidad": "AJUSTES",
-    "etiqueta": "AJUSTES"
-   }
-  },
-  {
-   "escena": 0,
-   "ancla": "Capítulo 4",
-   "visual": {
-    "tipo": "dato",
-    "valor": "4",
-    "unidad": "CAP",
-    "etiqueta": "CAPÍTULO"
-   }
-  },
-  {
-   "escena": 0,
-   "ancla": "misión",
+   "ancla": "cuatro momentos",
    "visual": {
     "tipo": "icono",
     "icono": "estrella",
-    "etiqueta": "MISIÓN"
+    "etiqueta": "4 MOMENTOS"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "trucos",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mando",
+    "etiqueta": "TRUCOS"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "combate",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-100\" y=\"-80\" width=\"160\" height=\"140\" rx=\"30\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"60\" y=\"-60\" width=\"60\" height=\"100\" rx=\"20\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-30\" y1=\"-80\" x2=\"-30\" y2=\"60\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"20\" y1=\"-80\" x2=\"20\" y2=\"60\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "COMBATE"
    }
   },
   {
    "escena": 1,
    "ancla": "Ajax Gym",
    "visual": {
-    "tipo": "lugar",
-    "texto": "AJAX GYM"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "no pegues",
-   "visual": {
-    "tipo": "escena",
-    "fondo": "interior",
-    "personaje": true,
-    "accion": "senalar",
-    "etiqueta": "NO PEGAR"
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-100\" width=\"300\" height=\"200\" rx=\"20\" fill=\"#2a0b45\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><circle cx=\"-60\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"60\" cy=\"0\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-100 60 L100 60\" stroke=\"#ff4fd8\" stroke-width=\"8\" stroke-linecap=\"round\" /></g>",
+    "etiqueta": "AJAX GYM"
    }
   },
   {
@@ -167,12 +159,12 @@
    "visual": {
     "tipo": "icono",
     "icono": "mando",
-    "etiqueta": "ESQUIVAR"
+    "etiqueta": "ESQUIVA"
    }
   },
   {
    "escena": 1,
-   "ancla": "rival",
+   "ancla": "el rival",
    "visual": {
     "tipo": "icono",
     "icono": "personaje",
@@ -190,19 +182,10 @@
   },
   {
    "escena": 2,
-   "ancla": "Círculo o B",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mando",
-    "etiqueta": "AGACHARSE"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "derecha del edificio",
+   "ancla": "agacharte",
    "visual": {
     "tipo": "escena",
-    "fondo": "calle",
+    "fondo": "interior",
     "personaje": true,
     "accion": "andar",
     "etiqueta": "SIGILO"
@@ -213,13 +196,13 @@
    "ancla": "trabajadores",
    "visual": {
     "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" /></g>",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
     "etiqueta": "TRABAJADORES"
    }
   },
   {
    "escena": 2,
-   "ancla": "el robo",
+   "ancla": "robo",
    "visual": {
     "tipo": "icono",
     "icono": "tesoro",
@@ -228,7 +211,7 @@
   },
   {
    "escena": 3,
-   "ancla": "el botín",
+   "ancla": "botín",
    "visual": {
     "tipo": "icono",
     "icono": "dinero",
@@ -239,21 +222,9 @@
    "escena": 3,
    "ancla": "sala de planificación",
    "visual": {
-    "tipo": "escena",
-    "fondo": "interior",
-    "objeto": "mapa",
-    "personaje": true,
-    "accion": "senalar",
-    "etiqueta": "PLANIFICAR"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "Triángulo o Y",
-   "visual": {
     "tipo": "icono",
-    "icono": "mando",
-    "etiqueta": "COGER"
+    "icono": "mapa",
+    "etiqueta": "PLANIFICACIÓN"
    }
   },
   {
@@ -261,25 +232,34 @@
    "ancla": "fajos",
    "visual": {
     "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-120\" y=\"-60\" width=\"240\" height=\"120\" rx=\"10\" fill=\"#7ed957\" /><rect x=\"-100\" y=\"-40\" width=\"200\" height=\"80\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.4\" /><line x1=\"-40\" y1=\"-60\" x2=\"-40\" y2=\"60\" /><line x1=\"40\" y1=\"-60\" x2=\"40\" y2=\"60\" /></g>",
-    "etiqueta": "DINERO"
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-120\" y=\"-60\" width=\"240\" height=\"120\" rx=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-100\" y=\"-40\" width=\"200\" height=\"80\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.4\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><line x1=\"-40\" y1=\"-60\" x2=\"-40\" y2=\"60\" /><line x1=\"40\" y1=\"-60\" x2=\"40\" y2=\"60\" /></g>",
+    "etiqueta": "FAJOS"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "bolsas",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-80\" width=\"300\" height=\"160\" rx=\"40\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-70 -80 L-70 -130 L70 -130 L70 -80\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"-150\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "BOLSAS"
    }
   },
   {
    "escena": 4,
    "ancla": "seguridad",
    "visual": {
-    "tipo": "icono",
-    "icono": "policia",
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M0 -150 L120 -100 L120 50 C120 150 0 200 0 200 C0 200 -120 150 -120 50 L-120 -100 Z\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M0 -100 L60 -80 L60 20 C60 80 0 110 0 110 C0 110 -60 80 -60 20 L-60 -80 Z\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
     "etiqueta": "SEGURIDAD"
    }
   },
   {
    "escena": 4,
-   "ancla": "alarma",
+   "ancla": "alarma de incendios",
    "visual": {
     "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" /><circle cx=\"0\" cy=\"-20\" r=\"40\" fill=\"#ffffff\" /><rect x=\"-30\" y=\"40\" width=\"60\" height=\"20\" fill=\"#2a0b45\" /></g>",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"0\" cy=\"-20\" r=\"40\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-30\" y=\"40\" width=\"60\" height=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
     "etiqueta": "ALARMA"
    }
   },
@@ -299,50 +279,19 @@
    "visual": {
     "tipo": "escena",
     "fondo": "interior",
-    "objeto": "caja_fuerte",
     "personaje": true,
     "accion": "andar",
     "etiqueta": "DESPACHO"
    }
   },
   {
-   "escena": 5,
-   "ancla": "Envíaselo",
+   "escena": 4,
+   "ancla": "equipo de rescate",
    "visual": {
     "tipo": "icono",
-    "icono": "compartir",
-    "etiqueta": "ENVIAR"
-   }
-  },
-  {
-   "escena": 5,
-   "ancla": "amigo",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><circle cx=\"0\" cy=\"-100\" r=\"50\" fill=\"#f2c09a\" /><rect x=\"-70\" y=\"-50\" width=\"140\" height=\"150\" fill=\"#3ff0ff\" /><path d=\"M-70,0 L-120,50 M70,0 L120,50\" stroke=\"#14041f\" stroke-width=\"12\" /></g>",
-    "etiqueta": "AMIGO"
-   }
-  },
-  {
-   "escena": 5,
-   "ancla": "misiones de sigilo",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-70\" y=\"-20\" width=\"140\" height=\"120\" rx=\"10\" fill=\"#ffd400\" /><path d=\"M-50,-20 L-50,-70 A50,50 0 0,1 50,-70 L50,-20\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"20\" /><circle cx=\"0\" cy=\"30\" r=\"15\" fill=\"#2a0b45\" /><rect x=\"-5\" y=\"30\" width=\"10\" height=\"30\" fill=\"#2a0b45\" /></g>",
-    "etiqueta": "SIGILO"
+    "icono": "policia",
+    "etiqueta": "RESCATE"
    }
   }
- ],
- "caption": "GTA 6: 4 ajustes de control para dominar el Capítulo 4\n\n¿Cuál de estas misiones de sigilo te costó más? Te leo 👇\n\nEn GTA 6 hay 4 ajustes de control para el Capítulo 4, y así dominarás cada misión sin problemas. Primero, para ganar el combate en la jaula de Ajax Gym: no pegues a lo loco. Esquiva con Equis o A y contraataca con Cuadrado o Equis mientras el rival se recupera. Segundo, en el aeropuerto, pulsa Círculo o B para agacharte y moverte por la derecha del edificio; si vas de pie, los trabajadores te detectarán y fallarás el robo. Tercero, al preparar el botín en la sala de planificación, usa Triángulo o Y para meter los fajos en las bolsas rápidamente hasta que la escena termine. Y para infiltrarte en seguridad, activa la alarma de incendios tras la recepción; tendrás noventa segundos para subir al despacho antes de que llegue el equipo de rescate. Envíaselo a ese amigo que siempre la lía en las misiones de sigilo.\n\n#gta6 #gtavi #gta6tips #gta6guide #vicecity",
- "id": "propio-20261202-337",
- "idioma": "es",
- "fuentes": [
-  "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
-  "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
-  "https://www.gtaboom.com/gta-6-fully-catered-walkthrough-e13b",
-  "https://www.gtaboom.com/gta-6-delivery-method-walkthrough-6aaa",
-  "https://www.gtaboom.com/gta-6-power-play-walkthrough-c1cb",
-  "https://www.gtaboom.com/gta-6-dirty-work-walkthrough-7bf8",
-  "https://www.gtaboom.com/gta-6-close-surveillance-walkthrough-367c"
  ]
 }

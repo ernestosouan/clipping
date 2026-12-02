@@ -1,22 +1,22 @@
 {
  "tema": "ajustes control capitulo 4",
  "fuente": "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
- "titulo": "GTA 6: 4 control settings to master Chapter 4",
+ "titulo": "GTA 6: 4 tricks to beat the Chapter 4 missions first try",
  "pregunta": "Which of these stealth missions was the hardest for you?",
  "hashtags": "#gta6 #gtavi #gta6leaks #rockstargames #gamingtips",
  "escenas": [
   {
    "tipo": "titulo",
-   "texto": "GTA 6 has 4 control settings for Chapter 4 that'll help you crush every mission without breaking a sweat.",
-   "rotulo": "4 SETTINGS FOR CHAPTER 4",
+   "texto": "In GTA 6, Chapter 4 has four moments where almost everyone fails, and these tricks get you through first try.",
+   "rotulo": "4 TRICKS FOR CHAPTER 4",
    "icono": "mando",
    "visual": {
     "tipo": "escena",
-    "fondo": "interior",
+    "fondo": "casa",
     "objeto": "mando",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "GTA 6 SETTINGS"
+    "etiqueta": "CHAPTER 4 TRICKS"
    }
   },
   {
@@ -32,7 +32,7 @@
     "objeto": "personaje",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "AJAX GYM COMBAT"
+    "etiqueta": "AJAX GYM FIGHT"
    }
   },
   {
@@ -41,7 +41,7 @@
    "de": 4,
    "texto": "Second, at the airport, press Circle or B to crouch and move along the right side of the building; if you're standing up, the workers will spot you and you'll fail the heist.",
    "rotulo": "AIRPORT STEALTH GUIDE",
-   "icono": "policia",
+   "icono": "avion",
    "visual": {
     "tipo": "escena",
     "fondo": "muelle",
@@ -57,14 +57,14 @@
    "de": 4,
    "texto": "Third, when prepping the loot in the planning room, use Triangle or Y to pack the cash into the bags quickly until the cutscene ends.",
    "rotulo": "PACK THE CASH FAST",
-   "icono": "mapa",
+   "icono": "dinero",
    "visual": {
     "tipo": "escena",
-    "fondo": "interior",
+    "fondo": "garaje",
     "objeto": "dinero",
     "personaje": true,
     "accion": "coger",
-    "etiqueta": "PACK MONEY"
+    "etiqueta": "PACK THE CASH"
    }
   },
   {
@@ -73,14 +73,14 @@
    "de": 4,
    "texto": "And to infiltrate security, pull the fire alarm behind the front desk; you’ll have ninety seconds to get up to the office before the rescue team shows up.",
    "rotulo": "USE THE FIRE ALARM",
-   "icono": "movil",
+   "icono": "reloj",
    "visual": {
     "tipo": "escena",
     "fondo": "interior",
     "svg": "<rect x=\"-40\" y=\"-60\" width=\"80\" height=\"120\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-20\" y=\"-40\" width=\"40\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"25\" r=\"20\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" />",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "90 SEC ALARM"
+    "etiqueta": "FIRE ALARM"
    }
   },
   {
@@ -94,7 +94,7 @@
     "objeto": "movil",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "SEND IT NOW"
+    "etiqueta": "SHARE WITH FRIENDS"
    }
   }
  ],
@@ -104,7 +104,7 @@
   "3": "pick up bundles from the pile and use triangle on playstation or y on xbox to put them in the bags",
   "4": "andrea gives you about 90 seconds before fire and rescue arrives so don t spend that window testing the shared desks"
  },
- "caption": "GTA 6: 4 control settings to master Chapter 4\n\nWhich of these stealth missions was the hardest for you? Tell me 👇\n\nGTA 6 has 4 control settings for Chapter 4 that'll help you crush every mission without breaking a sweat. First, to win the Ajax Gym cage fight: don't just mash buttons. Dodge using X or A and counter-attack with Square or X while your opponent is recovering. Second, at the airport, press Circle or B to crouch and move along the right side of the building; if you're standing up, the workers will spot you and you'll fail the heist. Third, when prepping the loot in the planning room, use Triangle or Y to pack the cash into the bags quickly until the cutscene ends. And to infiltrate security, pull the fire alarm behind the front desk; you’ll have ninety seconds to get up to the office before the rescue team shows up. Send this to that friend who always messes up the stealth missions.\n\n#gta6 #gtavi #gta6leaks #rockstargames #gamingtips",
+ "caption": "GTA 6: 4 tricks to beat the Chapter 4 missions first try\n\nWhich of these stealth missions was the hardest for you? Tell me 👇\n\nIn GTA 6, Chapter 4 has four moments where almost everyone fails, and these tricks get you through first try. First, to win the Ajax Gym cage fight: don't just mash buttons. Dodge using X or A and counter-attack with Square or X while your opponent is recovering. Second, at the airport, press Circle or B to crouch and move along the right side of the building; if you're standing up, the workers will spot you and you'll fail the heist. Third, when prepping the loot in the planning room, use Triangle or Y to pack the cash into the bags quickly until the cutscene ends. And to infiltrate security, pull the fire alarm behind the front desk; you’ll have ninety seconds to get up to the office before the rescue team shows up. Send this to that friend who always messes up the stealth missions.\n\n#gta6 #gtavi #gta6leaks #rockstargames #gamingtips",
  "id": "propio-20261202-337-en",
  "idioma": "en",
  "fuentes": [
@@ -118,44 +118,6 @@
  ],
  "beats": [
   {
-   "escena": 0,
-   "ancla": "GTA 6",
-   "visual": {
-    "tipo": "icono",
-    "icono": "consola",
-    "etiqueta": "GTA 6"
-   }
-  },
-  {
-   "escena": 0,
-   "ancla": "control settings",
-   "visual": {
-    "tipo": "ajuste",
-    "menu": "CONTROLS",
-    "opcion": "PRESET",
-    "valor": "4"
-   }
-  },
-  {
-   "escena": 0,
-   "ancla": "Chapter 4",
-   "visual": {
-    "tipo": "dato",
-    "valor": "4",
-    "unidad": "CH",
-    "etiqueta": "CHAPTER 4"
-   }
-  },
-  {
-   "escena": 0,
-   "ancla": "mission",
-   "visual": {
-    "tipo": "icono",
-    "icono": "estrella",
-    "etiqueta": "MISSION"
-   }
-  },
-  {
    "escena": 1,
    "ancla": "Ajax Gym",
    "visual": {
@@ -165,40 +127,11 @@
   },
   {
    "escena": 1,
-   "ancla": "cage fight",
-   "visual": {
-    "tipo": "escena",
-    "fondo": "interior",
-    "personaje": true,
-    "accion": "andar",
-    "etiqueta": "CAGE FIGHT"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "mash buttons",
+   "ancla": "buttons",
    "visual": {
     "tipo": "icono",
     "icono": "mando",
-    "etiqueta": "BUTTONS"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "Dodge",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><path d=\"M0 -150 L120 -100 L120 50 C120 150 0 200 0 200 C0 200 -120 150 -120 50 L-120 -100 Z\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M0 -100 L60 -80 L60 20 C60 80 0 110 0 110 C0 110 -60 80 -60 20 L-60 -80 Z\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "DODGE"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "counter-attack",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-100\" y=\"-80\" width=\"160\" height=\"140\" rx=\"30\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"60\" y=\"-60\" width=\"60\" height=\"100\" rx=\"20\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-30\" y1=\"-80\" x2=\"-30\" y2=\"60\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"20\" y1=\"-80\" x2=\"20\" y2=\"60\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "COUNTER"
+    "etiqueta": "MANDO"
    }
   },
   {
@@ -212,20 +145,13 @@
   },
   {
    "escena": 2,
-   "ancla": "Circle or B",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mando",
-    "etiqueta": "CIRCLE / B"
-   }
-  },
-  {
-   "escena": 2,
    "ancla": "building",
    "visual": {
-    "tipo": "icono",
-    "icono": "casa",
-    "etiqueta": "BUILDING"
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "EDIFICIO"
    }
   },
   {
@@ -233,26 +159,8 @@
    "ancla": "workers",
    "visual": {
     "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" /></g>",
-    "etiqueta": "WORKERS"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "fail the heist",
-   "visual": {
-    "tipo": "icono",
-    "icono": "tesoro",
-    "etiqueta": "HEIST"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "loot",
-   "visual": {
-    "tipo": "icono",
-    "icono": "dinero",
-    "etiqueta": "LOOT"
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "TRABAJADOR"
    }
   },
   {
@@ -264,24 +172,15 @@
     "objeto": "mapa",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "PLANNING ROOM"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "Triangle or Y",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mando",
-    "etiqueta": "TRIANGLE / Y"
+    "etiqueta": "PLANNING"
    }
   },
   {
    "escena": 3,
    "ancla": "cash",
    "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-120\" y=\"-60\" width=\"240\" height=\"120\" rx=\"10\" fill=\"#7ed957\" /><rect x=\"-100\" y=\"-40\" width=\"200\" height=\"80\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.4\" /><line x1=\"-40\" y1=\"-60\" x2=\"-40\" y2=\"60\" /><line x1=\"40\" y1=\"-60\" x2=\"40\" y2=\"60\" /></g>",
+    "tipo": "icono",
+    "icono": "dinero",
     "etiqueta": "CASH"
    }
   },
@@ -296,19 +195,10 @@
   },
   {
    "escena": 4,
-   "ancla": "security",
-   "visual": {
-    "tipo": "icono",
-    "icono": "policia",
-    "etiqueta": "SECURITY"
-   }
-  },
-  {
-   "escena": 4,
    "ancla": "fire alarm",
    "visual": {
     "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" /><circle cx=\"0\" cy=\"-20\" r=\"40\" fill=\"#ffffff\" /><rect x=\"-30\" y=\"40\" width=\"60\" height=\"20\" fill=\"#2a0b45\" /></g>",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"0\" cy=\"-20\" r=\"40\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-30\" y=\"40\" width=\"60\" height=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
     "etiqueta": "FIRE ALARM"
    }
   },
@@ -318,19 +208,16 @@
    "visual": {
     "tipo": "dato",
     "valor": "90",
-    "unidad": "SEC",
-    "etiqueta": "TIME LIMIT"
+    "unidad": "s",
+    "etiqueta": "SECONDS"
    }
   },
   {
    "escena": 4,
    "ancla": "office",
    "visual": {
-    "tipo": "escena",
-    "fondo": "interior",
-    "objeto": "tele",
-    "personaje": true,
-    "accion": "andar",
+    "tipo": "icono",
+    "icono": "casa",
     "etiqueta": "OFFICE"
    }
   },
@@ -339,35 +226,8 @@
    "ancla": "rescue team",
    "visual": {
     "tipo": "icono",
-    "icono": "coche",
+    "icono": "policia",
     "etiqueta": "RESCUE TEAM"
-   }
-  },
-  {
-   "escena": 5,
-   "ancla": "Send this",
-   "visual": {
-    "tipo": "icono",
-    "icono": "compartir",
-    "etiqueta": "SEND THIS"
-   }
-  },
-  {
-   "escena": 5,
-   "ancla": "friend",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><circle cx=\"0\" cy=\"-100\" r=\"50\" fill=\"#f2c09a\" /><rect x=\"-70\" y=\"-50\" width=\"140\" height=\"150\" fill=\"#3ff0ff\" /><path d=\"M-70,0 L-120,50 M70,0 L120,50\" stroke=\"#14041f\" stroke-width=\"12\" /></g>",
-    "etiqueta": "FRIEND"
-   }
-  },
-  {
-   "escena": 5,
-   "ancla": "stealth missions",
-   "visual": {
-    "tipo": "icono",
-    "icono": "estrella",
-    "etiqueta": "STEALTH"
    }
   }
  ]
