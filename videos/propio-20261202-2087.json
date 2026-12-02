@@ -25,10 +25,12 @@
    "rotulo": "CROWEX KAONA EN DECOR DISTRICT",
    "icono": "caja_fuerte",
    "visual": {
-    "tipo": "dato",
-    "valor": "28.000",
-    "unidad": "$",
-    "etiqueta": "PRECIO VENTA"
+    "tipo": "escena",
+    "fondo": "tienda",
+    "objeto": "caja_fuerte",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "DECOR DISTRICT"
    }
   },
   {
@@ -41,7 +43,9 @@
    "visual": {
     "tipo": "codigo",
     "valor": "5853",
-    "etiqueta": "CODIGO CAJA"
+    "fondo": "interior",
+    "objeto": "caja_fuerte",
+    "etiqueta": "CODIGO 5853"
    }
   },
   {
@@ -54,7 +58,9 @@
    "visual": {
     "tipo": "codigo",
     "valor": "955214",
-    "etiqueta": "CODIGO HOTEL"
+    "fondo": "tejado",
+    "objeto": "caja_fuerte",
+    "etiqueta": "CODIGO 955214"
    }
   },
   {
@@ -81,7 +87,7 @@
     "tipo": "dato",
     "valor": "28000",
     "unidad": "$",
-    "etiqueta": "DÓLARES"
+    "etiqueta": "28.000 DÓLARES"
    }
   },
   {
@@ -94,23 +100,11 @@
    }
   },
   {
-   "escena": 0,
-   "ancla": "ruta",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mapa",
-    "etiqueta": "RUTA"
-   }
-  },
-  {
    "escena": 1,
    "ancla": "Yasmani",
    "visual": {
-    "tipo": "escena",
-    "fondo": "tienda",
-    "objeto": "caja_fuerte",
-    "personaje": true,
-    "accion": "andar",
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
     "etiqueta": "YASMANI"
    }
   },
@@ -121,16 +115,7 @@
     "tipo": "dato",
     "valor": "5000",
     "unidad": "$",
-    "etiqueta": "PRECIO"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "tres joyerías",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-150\" y=\"-100\" width=\"300\" height=\"200\" rx=\"20\" fill=\"#2a0b45\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><circle cx=\"-60\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"60\" cy=\"0\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-100 60 L100 60\" stroke=\"#ff4fd8\" stroke-width=\"8\" stroke-linecap=\"round\" /></g>",
-    "etiqueta": "JOYERÍAS"
+    "etiqueta": "5.000 DÓLARES"
    }
   },
   {
@@ -139,6 +124,24 @@
    "visual": {
     "tipo": "codigo",
     "valor": "1632",
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "0502",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "0502",
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "7256",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "7256",
     "etiqueta": "CÓDIGO"
    }
   },
@@ -158,24 +161,27 @@
     "tipo": "dato",
     "valor": "28000",
     "unidad": "$",
-    "etiqueta": "VENTA"
+    "etiqueta": "28.000 DÓLARES"
    }
   },
   {
    "escena": 2,
-   "ancla": "reloj Novak",
+   "ancla": "Yasmani",
    "visual": {
-    "tipo": "icono",
-    "icono": "reloj",
-    "etiqueta": "RELOJ NOVAK"
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "YASMANI"
    }
   },
   {
    "escena": 2,
-   "ancla": "Ocean Beach",
+   "ancla": "trastienda",
    "visual": {
-    "tipo": "lugar",
-    "texto": "OCEAN BEACH"
+    "tipo": "escena",
+    "fondo": "tienda",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "TRASTIENDA"
    }
   },
   {
@@ -193,7 +199,16 @@
    "visual": {
     "tipo": "codigo",
     "valor": "5853",
-    "etiqueta": "CÓDIGO"
+    "etiqueta": "5853"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "caja fuerte",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
    }
   },
   {
@@ -202,7 +217,6 @@
    "visual": {
     "tipo": "escena",
     "fondo": "casa",
-    "objeto": "llave",
     "personaje": true,
     "accion": "andar",
     "etiqueta": "HOTEL"
@@ -215,7 +229,7 @@
     "tipo": "escena",
     "fondo": "tejado",
     "personaje": true,
-    "accion": "senalar",
+    "accion": "andar",
     "etiqueta": "AZOTEA"
    }
   },
@@ -225,7 +239,47 @@
    "visual": {
     "tipo": "codigo",
     "valor": "955214",
-    "etiqueta": "CÓDIGO"
+    "etiqueta": "955214"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Decor District",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "DECOR DISTRICT",
+    "x": 0.7255,
+    "y": 0.435
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Little Cuba",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "LITTLE CUBA",
+    "x": 0.663,
+    "y": 0.5325
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Ocean Beach",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "OCEAN BEACH",
+    "x": 0.8615,
+    "y": 0.523
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Crosstown",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "CROSSTOWN",
+    "x": 0.7015,
+    "y": 0.4955
    }
   }
  ],
