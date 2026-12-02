@@ -14,5 +14,8 @@ for vid in sys.argv[1:]:
     ruta.write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     mp4 = video_propio.main(str(ruta))
     p.subir(mp4, f"clips/propios/{vid}.mp4")
-    if g.get("caption"): p.sb("PATCH", f"clips?klap_project_id=eq.{vid}", json={"titulo": g["caption"][:2000]})
+    cambios = {"titulo": g["caption"][:2000]} if g.get("caption") else {}
+    jpg = pathlib.Path(str(mp4)).with_suffix(".jpg")
+    if jpg.exists(): cambios["portada"] = p.subir_img(jpg, f"clips/propios/{vid}.jpg")
+    if cambios: p.sb("PATCH", f"clips?klap_project_id=eq.{vid}", json=cambios)
     print("sustituido:", vid)

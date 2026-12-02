@@ -139,7 +139,14 @@ def main(ruta):
     for i, e in enumerate(esc): e["t1"] = esc[i + 1]["t0"] if i + 1 < len(esc) else dur + 1
     ajustes = any((e.get("visual") or {}).get("tipo") == "ajuste" for e in g["escenas"])
     en = g.get("idioma") == "en"
-    datos = {"escenas": esc, "palabras": pal, "duracion": dur, "marca": MARCAS.get(g.get("idioma", "es"), ""),
+    # datos de la portada: titular corto + la cifra del gancho (o su objeto) + parte de la serie
+    b0 = next((b for b in (g.get("beats") or []) if b.get("escena") == 0 and (b.get("visual") or {}).get("tipo") == "dato"), None)
+    v0 = (b0 or {}).get("visual") or (g["escenas"][0].get("visual") or {})
+    m_parte = re.search(r"(?:parte|part)\s*(\d)\s*(?:de|of)\s*(\d)", " ".join(e.get("texto", "") for e in g["escenas"]), re.I)
+    portada = {"texto": g.get("portada") or g["escenas"][0].get("rotulo") or g.get("titulo", "")[:30],
+               "valor": re.sub(r"\D", "", str(v0.get("valor", ""))) if v0.get("tipo") == "dato" else "", "unidad": v0.get("unidad", ""),
+               "icono": g["escenas"][0].get("icono"), "parte": (("PART " if g.get("idioma") == "en" else "PARTE ") + f"{m_parte.group(1)}/{m_parte.group(2)}") if m_parte else ""}
+    datos = {"portada": portada, "escenas": esc, "palabras": pal, "duracion": dur, "marca": MARCAS.get(g.get("idioma", "es"), ""),
              "beats": tiempos_beats(g, pal),
              "etiqueta_ruta": ("SETTING" if en else "AJUSTE") if ajustes else ("STEP" if en else "PASO")}
     html = (RAIZ / "propios" / "plantilla.html").read_text(encoding="utf-8").replace("<script>", "<script>const DATOS=" + json.dumps(datos, ensure_ascii=False) + ";", 1)
@@ -156,6 +163,8 @@ def main(ruta):
         for f in range(int(dur * FPS)):
             p.evaluate(f"render({f / FPS:.4f})")
             ff.stdin.write(p.screenshot(type="jpeg", quality=92))
+        p.evaluate("portada()"); p.wait_for_timeout(300)
+        (out_dir / f"{g['id']}.jpg").write_bytes(p.screenshot(type="jpeg", quality=90))  # miniatura
         nav.close()
     ff.stdin.close(); ff.wait()
     fondo = tmp / "musica.wav"; musica(dur, fondo)

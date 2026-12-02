@@ -98,12 +98,12 @@ Responde SOLO con JSON: {{"veredicto": "OK" o "CORREGIDO" o "RECHAZADO", "motivo
 FUENTES:
 {bloque[:9000]}
 GUION:
-{json.dumps({k: g[k] for k in g if k in ("tema", "titulo", "pregunta", "hashtags", "escenas")}, ensure_ascii=False)}"""
+{json.dumps({k: g[k] for k in g if k in ("tema", "titulo", "pregunta", "hashtags", "portada", "escenas")}, ensure_ascii=False)}"""
     m = re.search(r"\{.*\}", gemini(prompt), re.S)
     r = json.loads(m.group(0))
     print("revisor:", r.get("veredicto"), "-", str(r.get("motivo", ""))[:200])
     if r.get("veredicto") == "RECHAZADO" or not isinstance(r.get("guion"), dict): raise ValueError("revisor: " + str(r.get("motivo", ""))[:200])
-    nuevo = {**g, **{k: v for k, v in r["guion"].items() if k in ("tema", "titulo", "pregunta", "hashtags", "escenas")}}
+    nuevo = {**g, **{k: v for k, v in r["guion"].items() if k in ("tema", "titulo", "pregunta", "hashtags", "portada", "escenas")}}
     if not (3 <= len(nuevo.get("escenas", [])) <= 8): raise ValueError("revisor devolvió un guion sin escenas válidas")
     # COMPROBACIÓN SIN IA: cada escena «punto» necesita una cita que exista de verdad en el texto de las fuentes
     norm = lambda x: re.sub(r"[^a-z0-9áéíóúüñ]+", " ", (x or "").lower()).strip()
@@ -357,6 +357,7 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
 {{"tema": "frase corta que identifique el tema para no repetirlo", "fuente": "url de la fuente principal usada",
   "titulo": "titular 40-80 caracteres que diga EXACTAMENTE lo que hay en el vídeo (nada de prometer «ajustes» si son consejos), con el premio y la cifra, estilo «GTA 6: 70.000 $ y una sala secreta en la casa del lago», sin emojis",
   "pregunta": "pregunta corta para comentar, estilo «¿Habías entrado ya en esa casa?»",
+  "portada": "texto de la MINIATURA: 2-4 palabras en MAYÚSCULAS que digan de qué va y den ganas de pulsar (p. ej. «RELOJES DE LUJO GRATIS», «LA SALA SECRETA»); sin la cifra (va aparte)",
   "hashtags": "#gta6 #gtavi + 3 hashtags de nicho (5 en total)",
   "escenas": [{{"tipo": "titulo", "texto": "lo que dice la voz", "rotulo": "TEXTO EN PANTALLA MAYÚSCULAS (máx. 6 palabras)", "icono": "mando"}},
               {{"tipo": "punto", "n": 1, "de": 3, "texto": "...", "rotulo": "...", "icono": "...", "visual": {{"tipo": "dato", "valor": "...", "unidad": "...", "etiqueta": "..."}}}},
@@ -415,9 +416,9 @@ def version_ingles(g):
 Keep EXACTLY the same facts and scene structure (same number of scenes, same "tipo", "n", "de", "icono" and "visual" structure); do not add or change any fact.
 Translate only the visible words inside "visual" (etiqueta, texto, unidad, menu, opcion, and valor only when it is a word) into short UPPERCASE English; keep numbers, icons and any "svg" untouched.
 Same length (spoken 45-65 s). "rotulo" in UPPERCASE English, max 6 words. Last scene: "Send this to that friend who..." style.
-"titulo": headline 40-80 characters with the prize and number, no emojis. "pregunta": short question to spark comments. "hashtags": #gta6 #gtavi + 3 niche English hashtags.
-Return ONLY valid JSON with keys: tema, titulo, pregunta, hashtags, escenas.
-{json.dumps({k: g.get(k, "") for k in ("tema", "titulo", "pregunta", "hashtags", "escenas")}, ensure_ascii=False)}"""
+"titulo": headline 40-80 characters with the prize and number, no emojis. "pregunta": short question to spark comments. "hashtags": #gta6 #gtavi + 3 niche English hashtags. "portada": 2-4 punchy UPPERCASE words for the thumbnail.
+Return ONLY valid JSON with keys: tema, titulo, pregunta, hashtags, portada, escenas.
+{json.dumps({k: g.get(k, "") for k in ("tema", "titulo", "pregunta", "hashtags", "portada", "escenas")}, ensure_ascii=False)}"""
     m = re.search(r"\{.*\}", gemini(prompt), re.S)
     e = json.loads(m.group(0))
     if len(e.get("escenas", [])) != len(g["escenas"]): raise ValueError("la versión inglesa no tiene las mismas escenas")
@@ -426,7 +427,7 @@ Return ONLY valid JSON with keys: tema, titulo, pregunta, hashtags, escenas.
         for k in ("svg", "valor", "fondo", "objeto", "personaje", "accion"):  # dibujo, código y escena se copian tal cual del guion español (ya saneados)
             if k in (b_.get("visual") or {}): a_["visual"][k] = b_["visual"][k]
         a_["icono"] = b_.get("icono", "mando"); a_["rotulo"] = re.sub(r"[^\w ?!.,:%$'-]", "", a_.get("rotulo", "")).upper()[:60]
-    en = {**g, **{k: e.get(k, g.get(k)) for k in ("titulo", "pregunta", "hashtags", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}
+    en = {**g, **{k: e.get(k, g.get(k)) for k in ("titulo", "pregunta", "hashtags", "portada", "escenas")}, "id": g["id"] + "-en", "idioma": "en"}
     en["caption"] = componer_caption(en, "Tell me 👇")
     en.pop("beats", None); return arte_palabras(en)
 
@@ -435,9 +436,19 @@ def poner_en_cola(g, mp4, creador_id):
     v = sb("POST", "videos?on_conflict=plataforma,source_id", json={"creador_id": creador_id, "plataforma": "propio", "source_id": g["id"],
            "url": g["fuentes"][0] if g["fuentes"] else "propio", "titulo": g["tema"][:300], "estado": "CLIPS_LISTOS",
            "motivo": "vídeo propio: " + " | ".join(g["fuentes"][:3])[:280]})
-    sb("POST", "clips", json={"video_id": v[0]["id"], "klap_project_id": g["id"], "titulo": g["caption"][:2000], "viralidad": 85, "mp4_url": remoto,
+    portada = None
+    jpg = pathlib.Path(str(mp4)).with_suffix(".jpg")
+    if jpg.exists():
+        try: portada = subir_img(jpg, f"clips/propios/{g['id']}.jpg")
+        except Exception as ex: print("portada:", ex)
+    sb("POST", "clips", json={"video_id": v[0]["id"], "klap_project_id": g["id"], "titulo": g["caption"][:2000], "viralidad": 85, "mp4_url": remoto, "portada": portada,
                               "estado": "LISTO", "idioma": g["idioma"], "motivo": f"propio · {g['tema']}"[:300]})
     print("en cola:", g["id"], g["idioma"])
+
+def subir_img(local, remoto):
+    with open(local, "rb") as f:
+        r = requests.post(f"{SB}/storage/v1/object/{remoto}", headers={**H, "Content-Type": "image/jpeg", "x-upsert": "true"}, data=f, timeout=120)
+    r.raise_for_status(); return remoto
 
 def subir(local, remoto):
     for intento in range(4):  # el almacenamiento a veces falla un momento: se reintenta

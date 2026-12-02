@@ -67,6 +67,13 @@ def subir(local, remoto):
         r = requests.post(f"{SB}/storage/v1/object/clips/{remoto}", data=f, timeout=300,
                           headers={**_auth(KEY), "Content-Type": "video/mp4", "x-upsert": "true"})
     if r.status_code >= 300: raise RuntimeError(f"Storage {r.status_code}: {r.text[:200]}")
+    try:  # miniatura: el fotograma del segundo 1,5, con el gancho amarillo ya en pantalla, al lado del vídeo (mismo nombre .jpg)
+        jpg = str(local).rsplit(".", 1)[0] + "_portada.jpg"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(local), "-frames:v", "1", "-q:v", "3", jpg], check=True, timeout=60)
+        with open(jpg, "rb") as f:
+            requests.post(f"{SB}/storage/v1/object/clips/{remoto.rsplit('.', 1)[0]}.jpg", data=f, timeout=120,
+                          headers={**_auth(KEY), "Content-Type": "image/jpeg", "x-upsert": "true"})
+    except Exception as e: print("portada:", e)
     return f"clips/{remoto}"
 
 def firmar(ruta, segundos=86400):  # enlace temporal (24 h) para que Ernesto vea el clip antes de publicar

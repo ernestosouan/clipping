@@ -22,7 +22,7 @@ PRIVACIDAD = {  # 'privado' hasta que Ernesto diga lo contrario
     "privado": {"tiktok": {"privacy_level": "SELF_ONLY"}, "youtube": {"privacyStatus": "private"}},
     "publico": {"tiktok": {"privacy_level": "PUBLIC_TO_EVERYONE"}, "youtube": {"privacyStatus": "public"}},
 }
-def subir(perfil, redes, video, titulo, clave, privacidad="privado", descripcion=None, marca=False):
+def subir(perfil, redes, video, titulo, clave, privacidad="privado", descripcion=None, marca=False, portada=None):
     datos = [("user", perfil), ("title", titulo[:95] if redes == ["youtube"] else titulo[:2200]), ("async_upload", "true"), ("request_id", clave)]
     if descripcion: datos.append(("description", descripcion[:4900]))
     datos += [("platform[]", r) for r in redes]
@@ -33,8 +33,13 @@ def subir(perfil, redes, video, titulo, clave, privacidad="privado", descripcion
         datos += [("selfDeclaredMadeForKids", "false"), ("categoryId", "20"), ("defaultLanguage", idioma), ("defaultAudioLanguage", idioma)]
     if "instagram" in redes: datos += [("media_type", "REELS"), ("thumb_offset", "1500")]  # portada: un fotograma con el gancho ya en pantalla, no el primero en negro
     if "tiktok" in redes and marca: datos.append(("brand_content_toggle", "true"))  # «Colaboración pagada»: obligatorio en campañas pagadas (TikTok y normas UE)
+    archivos = {"video": ("clip.mp4", video, "video/mp4")}
+    if portada:  # portada/miniatura propia: lo primero que ve la gente antes de pulsar
+        campo = {"instagram": "cover_image", "tiktok": "tiktok_cover_image", "youtube": "thumbnail"}
+        for r_ in redes:
+            if r_ in campo: archivos[campo[r_]] = ("portada.jpg", portada, "image/jpeg")
     r = requests.post("https://api.upload-post.com/api/upload", timeout=120, data=datos,
-                      files={"video": ("clip.mp4", video, "video/mp4")},
+                      files=archivos,
                       headers={"Authorization": f"Apikey {UP}", "Idempotency-Key": clave})
     return r.status_code, (r.json() if r.headers.get("content-type", "").startswith("application/json") else {"texto": r.text[:300]})
 
@@ -170,11 +175,13 @@ def main():
                     titulo = (c.get("gancho") or titulo).strip().capitalize()
                     plantilla = cr.get("plantilla_caption_version") or plantilla
                 texto = plantilla.replace("{titulo}", titulo)
+                try: portada = bajar(c.get("portada") or c["mp4_url"].rsplit(".", 1)[0] + ".jpg")  # la de la fábrica va al lado del vídeo
+                except Exception: portada = None
                 if red == "youtube":  # título corto + descripción con el texto completo de la campaña
-                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto)
+                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto, portada=portada)
                 else:
                     code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv,
-                                      marca=marca and int(cr.get("prioridad") or 5) >= 3)  # relleno sin pago (prioridad < 3): sin «Paid partnership», que hace a TikTok silenciar la música
+                                      marca=marca and int(cr.get("prioridad") or 5) >= 3, portada=portada)  # relleno sin pago (prioridad < 3): sin «Paid partnership», que hace a TikTok silenciar la música
                 ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
                 sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
                    json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",

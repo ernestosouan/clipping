@@ -388,6 +388,27 @@ function subtitulos(t) {
   return `<div class="subs">${grupo.map((p, k) => `<span class="${ini + k === i ? 'on' : ''}">${p.w.toUpperCase()}</span>`).join(" ")}</div>`;
 }
 
+// PORTADA (miniatura): fondo neón, titular enorme, la cifra o el objeto protagonista y «PARTE n/N» si es una serie
+window.portada = function () {
+  const P = DATOS.portada || {}, t = 2.2;
+  let h = `<div style="position:absolute;inset:0;transform:scale(1.08);transform-origin:540px 900px">` + fondo(t) + "</div>";
+  h += `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><radialGradient id="pv" cx=".5" cy=".5" r=".6"><stop offset=".5" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#pv)"/></svg>`;
+  if (P.valor) {
+    const cifra = Number(P.valor).toLocaleString(DATOS.marca === "@CLIPSMANTKEN" ? "en-US" : "es-ES");
+    h += base(P.icono || "dinero", 1, 0, 540, 1000, .9) + `<div style="position:absolute;left:0;right:0;top:1150px;text-align:center;white-space:nowrap;font-size:${cifra.length > 5 ? 210 : 270}px;line-height:1;
+      color:#ffd400;-webkit-text-stroke:6px #14041f;text-shadow:0 0 40px #ffd400,0 14px 0 #2a0b45">${cifra}<span style="font-size:.55em;color:#7ed957"> ${P.unidad || ""}</span></div>`;
+  } else h += base(P.icono || "mando", 1, 0, 540, 1080, 1.25);
+  h += `<div style="position:absolute;left:50px;right:50px;top:230px;text-align:center;font-size:${(P.texto || "").length > 18 ? 132 : 160}px;line-height:1.02;color:#fff;
+    -webkit-text-stroke:6px #14041f;text-shadow:0 0 30px #ff2fb4,0 0 60px #ff2fb4,0 12px 0 #3a0a5c">${(P.texto || "").toUpperCase()}</div>`;
+  if (P.parte) h += `<div style="position:absolute;right:40px;top:40px;background:#ffd400;color:#14041f;font-size:70px;padding:10px 30px 4px;border-radius:20px;
+    transform:rotate(4deg);box-shadow:0 10px 0 #9a6f00">${P.parte}</div>`;
+  h += `<div style="position:absolute;left:40px;top:40px;background:#ff4fd8;color:#14041f;font-size:64px;padding:10px 26px 4px;border-radius:20px;transform:rotate(-4deg);
+    box-shadow:0 10px 0 #7a1f6a">GTA 6</div>`;
+  document.getElementById("mapa").style.display = "none";
+  L.innerHTML = h;
+};
+
 window.render = function (t) {
   const e = DATOS.escenas.find(x => t >= x.t0 && t < x.t1) || DATOS.escenas[DATOS.escenas.length - 1];
   // LO QUE SE OYE, SE VE: dentro de la escena manda la última imagen cuya palabra ya ha dicho la voz
