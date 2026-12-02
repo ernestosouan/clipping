@@ -1,0 +1,348 @@
+{
+ "tema": "ajustes control capitulo 4",
+ "fuente": "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
+ "titulo": "GTA 6: 4 ajustes de control para dominar el Capítulo 4",
+ "pregunta": "¿Cuál de estas misiones de sigilo te costó más?",
+ "hashtags": "#gta6 #gtavi #gta6tips #gta6guide #vicecity",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 hay 4 ajustes de control para el Capítulo 4, y así dominarás cada misión sin problemas.",
+   "rotulo": "4 AJUSTES PARA EL CAPÍTULO 4",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "mando",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "AJUSTES GTA 6"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 4,
+   "texto": "Primero, para ganar el combate en la jaula de Ajax Gym: no pegues a lo loco. Esquiva con Equis o A y contraataca con Cuadrado o Equis mientras el rival se recupera.",
+   "rotulo": "GANA EN LA JAULA FÁCIL",
+   "icono": "personaje",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "personaje",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "COMBATE AJAX GYM"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 4,
+   "texto": "Segundo, en el aeropuerto, pulsa Círculo o B para agacharte y moverte por la derecha del edificio; si vas de pie, los trabajadores te detectarán y fallarás el robo.",
+   "rotulo": "SIGILO EN EL AEROPUERTO",
+   "icono": "policia",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "avion",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "SIGILO AEROPUERTO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 4,
+   "texto": "Tercero, al preparar el botín en la sala de planificación, usa Triángulo o Y para meter los fajos en las bolsas rápidamente hasta que la escena termine.",
+   "rotulo": "EMPAQUETA EL DINERO",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "dinero",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "EMPAQUETA DINERO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 4,
+   "texto": "Y para infiltrarte en seguridad, activa la alarma de incendios tras la recepción; tendrás noventa segundos para subir al despacho antes de que llegue el equipo de rescate.",
+   "rotulo": "USA LA ALARMA",
+   "icono": "movil",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "svg": "<rect x=\"-40\" y=\"-60\" width=\"80\" height=\"120\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-20\" y=\"-40\" width=\"40\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"25\" r=\"20\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" />",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "ALARMA 90 SEG"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que siempre la lía en las misiones de sigilo.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "movil",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "ENVÍALO AHORA"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "when an opponent starts to swing dodge with x on playstation or a on xbox",
+  "2": "crouch with circle on playstation or b on xbox and go southwest along the right side of the building",
+  "3": "pick up bundles from the pile and use triangle on playstation or y on xbox to put them in the bags",
+  "4": "andrea gives you about 90 seconds before fire and rescue arrives so don t spend that window testing the shared desks"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "GTA 6",
+   "visual": {
+    "tipo": "lugar",
+    "texto": "VICE CITY"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "4 ajustes",
+   "visual": {
+    "tipo": "dato",
+    "valor": "4",
+    "unidad": "AJUSTES",
+    "etiqueta": "AJUSTES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "Capítulo 4",
+   "visual": {
+    "tipo": "dato",
+    "valor": "4",
+    "unidad": "CAP",
+    "etiqueta": "CAPÍTULO"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "misión",
+   "visual": {
+    "tipo": "icono",
+    "icono": "estrella",
+    "etiqueta": "MISIÓN"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Ajax Gym",
+   "visual": {
+    "tipo": "lugar",
+    "texto": "AJAX GYM"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "no pegues",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "NO PEGAR"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Equis o A",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mando",
+    "etiqueta": "ESQUIVAR"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "rival",
+   "visual": {
+    "tipo": "icono",
+    "icono": "personaje",
+    "etiqueta": "RIVAL"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "aeropuerto",
+   "visual": {
+    "tipo": "icono",
+    "icono": "avion",
+    "etiqueta": "AEROPUERTO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Círculo o B",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mando",
+    "etiqueta": "AGACHARSE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "derecha del edificio",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "SIGILO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "trabajadores",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" /></g>",
+    "etiqueta": "TRABAJADORES"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "el robo",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "ROBO"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "el botín",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "BOTÍN"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "sala de planificación",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "mapa",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "PLANIFICAR"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Triángulo o Y",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mando",
+    "etiqueta": "COGER"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "fajos",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-120\" y=\"-60\" width=\"240\" height=\"120\" rx=\"10\" fill=\"#7ed957\" /><rect x=\"-100\" y=\"-40\" width=\"200\" height=\"80\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.4\" /><line x1=\"-40\" y1=\"-60\" x2=\"-40\" y2=\"60\" /><line x1=\"40\" y1=\"-60\" x2=\"40\" y2=\"60\" /></g>",
+    "etiqueta": "DINERO"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "seguridad",
+   "visual": {
+    "tipo": "icono",
+    "icono": "policia",
+    "etiqueta": "SEGURIDAD"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "alarma",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" /><circle cx=\"0\" cy=\"-20\" r=\"40\" fill=\"#ffffff\" /><rect x=\"-30\" y=\"40\" width=\"60\" height=\"20\" fill=\"#2a0b45\" /></g>",
+    "etiqueta": "ALARMA"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "noventa segundos",
+   "visual": {
+    "tipo": "dato",
+    "valor": "90",
+    "unidad": "SEG",
+    "etiqueta": "TIEMPO"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "subir al despacho",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "caja_fuerte",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "DESPACHO"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "Envíaselo",
+   "visual": {
+    "tipo": "icono",
+    "icono": "compartir",
+    "etiqueta": "ENVIAR"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "amigo",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><circle cx=\"0\" cy=\"-100\" r=\"50\" fill=\"#f2c09a\" /><rect x=\"-70\" y=\"-50\" width=\"140\" height=\"150\" fill=\"#3ff0ff\" /><path d=\"M-70,0 L-120,50 M70,0 L120,50\" stroke=\"#14041f\" stroke-width=\"12\" /></g>",
+    "etiqueta": "AMIGO"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "misiones de sigilo",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-70\" y=\"-20\" width=\"140\" height=\"120\" rx=\"10\" fill=\"#ffd400\" /><path d=\"M-50,-20 L-50,-70 A50,50 0 0,1 50,-70 L50,-20\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"20\" /><circle cx=\"0\" cy=\"30\" r=\"15\" fill=\"#2a0b45\" /><rect x=\"-5\" y=\"30\" width=\"10\" height=\"30\" fill=\"#2a0b45\" /></g>",
+    "etiqueta": "SIGILO"
+   }
+  }
+ ],
+ "caption": "GTA 6: 4 ajustes de control para dominar el Capítulo 4\n\n¿Cuál de estas misiones de sigilo te costó más? Te leo 👇\n\nEn GTA 6 hay 4 ajustes de control para el Capítulo 4, y así dominarás cada misión sin problemas. Primero, para ganar el combate en la jaula de Ajax Gym: no pegues a lo loco. Esquiva con Equis o A y contraataca con Cuadrado o Equis mientras el rival se recupera. Segundo, en el aeropuerto, pulsa Círculo o B para agacharte y moverte por la derecha del edificio; si vas de pie, los trabajadores te detectarán y fallarás el robo. Tercero, al preparar el botín en la sala de planificación, usa Triángulo o Y para meter los fajos en las bolsas rápidamente hasta que la escena termine. Y para infiltrarte en seguridad, activa la alarma de incendios tras la recepción; tendrás noventa segundos para subir al despacho antes de que llegue el equipo de rescate. Envíaselo a ese amigo que siempre la lía en las misiones de sigilo.\n\n#gta6 #gtavi #gta6tips #gta6guide #vicecity",
+ "id": "propio-20261202-337",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
+  "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
+  "https://www.gtaboom.com/gta-6-fully-catered-walkthrough-e13b",
+  "https://www.gtaboom.com/gta-6-delivery-method-walkthrough-6aaa",
+  "https://www.gtaboom.com/gta-6-power-play-walkthrough-c1cb",
+  "https://www.gtaboom.com/gta-6-dirty-work-walkthrough-7bf8",
+  "https://www.gtaboom.com/gta-6-close-surveillance-walkthrough-367c"
+ ]
+}
