@@ -440,8 +440,11 @@ def poner_en_cola(g, mp4, creador_id):
     print("en cola:", g["id"], g["idioma"])
 
 def subir(local, remoto):
-    with open(local, "rb") as f:
-        r = requests.post(f"{SB}/storage/v1/object/{remoto}", headers={**H, "Content-Type": "video/mp4", "x-upsert": "true"}, data=f, timeout=600)
+    for intento in range(4):  # el almacenamiento a veces falla un momento: se reintenta
+        with open(local, "rb") as f:
+            r = requests.post(f"{SB}/storage/v1/object/{remoto}", headers={**H, "Content-Type": "video/mp4", "x-upsert": "true"}, data=f, timeout=600)
+        if r.ok: return remoto
+        print("subida:", r.status_code, r.text[:200]); time.sleep(15 * (intento + 1))
     r.raise_for_status(); return remoto
 
 def main():
