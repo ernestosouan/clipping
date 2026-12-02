@@ -292,6 +292,19 @@ ESCENAS:
     print(f"beats: {len(beats)} imágenes sincronizadas con la voz | dibujos nuevos en la librería: {nuevos}")
     return g
 
+def siguiente_encargo():
+    """Series pedidas a mano (ajustes.propios_encargos): [{"id", "tema", "indicaciones", "hechos", "fuentes", "hecho": false}]."""
+    try: lista = json.loads(ajuste("propios_encargos", "[]") or "[]")
+    except ValueError: return None
+    return next((x for x in lista if not x.get("hecho")), None)
+
+def marcar_encargo(eid):
+    try: lista = json.loads(ajuste("propios_encargos", "[]") or "[]")
+    except ValueError: return
+    for x in lista:
+        if x.get("id") == eid: x["hecho"] = True
+    poner("propios_encargos", json.dumps(lista, ensure_ascii=False))
+
 def guion_nuevo(hechos, n=0):
     hoy = datetime.date.today()
     formato = FORMATOS[(hoy.toordinal() * 2 + n) % len(FORMATOS)]  # los 2 vídeos del día con formatos distintos
@@ -326,18 +339,25 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
               {{"tipo": "punto", "n": 1, "de": 3, "texto": "...", "rotulo": "...", "icono": "...", "visual": {{"tipo": "dato", "valor": "...", "unidad": "...", "etiqueta": "..."}}}},
               {{"tipo": "cierre", "texto": "Envíaselo a ese amigo que...", "rotulo": "ENVÍASELO A ESE AMIGO", "icono": "compartir"}}]}}
 (Todas las escenas «punto» llevan "n" y "de".)"""
-    usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
-    fs = leer_fuentes(set(usadas))
+    encargo = siguiente_encargo()
+    if encargo:  # serie pedida por Ernesto: hechos ya comprobados + indicaciones, en vez de las noticias del día
+        print("encargo:", encargo["id"], encargo.get("tema", ""))
+        prompt = prompt.replace(f"Formato de hoy: {formato}.", "Formato de hoy: " + encargo["indicaciones"])
+        fs = [{"titulo": encargo.get("tema", ""), "url": u, "texto": encargo["hechos"] if i == 0 else ""} for i, u in enumerate(encargo["fuentes"])]
+    else:
+        usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
+        fs = leer_fuentes(set(usadas))
     if not any(f["texto"] for f in fs): raise ValueError("sin fuentes legibles hoy")
-    bloque = "\n\n".join(f"[{i + 1}] {f['titulo']} ({f.get('url_final') or f['url']})\n{f['texto'][:3500]}" for i, f in enumerate(fs) if f["texto"])
+    bloque = "\n\n".join(f"[{i + 1}] {f['titulo']} ({f.get('url_final') or f['url']})\n{f['texto'][:6000]}" for i, f in enumerate(fs) if f["texto"])
     texto = gemini(prompt.replace("{FUENTES}", bloque))
-    fuentes = [f.get("url_final") or f["url"] for f in fs if f["texto"]]
+    fuentes = [f.get("url_final") or f["url"] for f in fs if f["texto"] or encargo]
     m = re.search(r"\{.*\}", texto, re.S)
     if not m: raise ValueError("sin JSON: " + texto[:300])
     g = json.loads(m.group(0))
     pal = sum(len(e.get("texto", "").split()) for e in g.get("escenas", []))
     if not (3 <= len(g.get("escenas", [])) <= 8) or not (85 <= pal <= 200): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
     g = arte_palabras(arte(revisar(g, bloque)))
+    if encargo: g["encargo"] = encargo["id"]
     for e in g["escenas"]:
         if e.get("icono") not in ICONOS: e["icono"] = "mando"
         v = e.get("visual") if isinstance(e.get("visual"), dict) else {}
@@ -399,6 +419,7 @@ def main():
     fallos, total = 0, int(ajuste("propios_por_dia", "2"))
     en_cola = len(sb("GET", "clips?estado=eq.LISTO&idioma=eq.es&klap_project_id=like.propio-*&select=id"))
     total = max(0, total - en_cola)  # si ya hay vídeos propios esperando, se hacen solo los que faltan (ahorra minutos)
+    if siguiente_encargo(): total = max(total, 1)  # una serie encargada avanza al menos un vídeo por día
     if not total: print(f"ya hay {en_cola} vídeos propios en cola: hoy no hace falta generar"); return
     for n in range(total):
         print(f"=== vídeo propio {n + 1}")
@@ -427,6 +448,7 @@ def uno(n=0):
             ruta_en = RAIZ / "propios" / "guiones" / f"{en['id']}.json"; ruta_en.write_text(json.dumps(en, ensure_ascii=False, indent=1), encoding="utf-8")
             poner_en_cola(en, video_propio.main(str(ruta_en)), creador[0]["id"])
         except Exception as e: print("versión inglesa:", e)
+    if g.get("encargo"): marcar_encargo(g["encargo"])
     poner("propios_temas", json.dumps((hechos + [g["tema"]])[-80:], ensure_ascii=False))
     try: usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
     except ValueError: usadas = []
