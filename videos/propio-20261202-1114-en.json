@@ -1,0 +1,214 @@
+{
+ "tema": "relojes de lujo coleccionables de GTA 6 parte 1",
+ "fuente": "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+ "titulo": "GTA 6: Make 28000 dollars with the Crowex Kaona watch in Vice City",
+ "pregunta": "Have you found any of these safes yet?",
+ "hashtags": "#gta6 #gtavi #vicecity #gamingfacts #gtasecrets",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "In GTA 6 you can make twenty-eight thousand dollars with a rare watch, and you just need to search three jewelry stores in the Decor District.",
+   "rotulo": "MAKE 28K WITH A RARE WATCH",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "icono"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "Step one. Head to Little Cuba and pay five thousand dollars to the fence Yasmani for the Crowex Kaona tip. It is inside one of the Decor Plaza safes.",
+   "rotulo": "BUY THE TIP FROM YASMANI",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "dato",
+    "valor": "5000",
+    "unidad": "$",
+    "etiqueta": "YASMANI TIP"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "Step two. At Roval Jewelry use the Snap Gun on the staff door. The safe is in the back with code 7256. Grab the watch from the red box.",
+   "rotulo": "CODE 7256 AT ROVAL JEWELRY",
+   "icono": "llave",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "7256",
+    "etiqueta": "ROVAL SAFE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "Step three. If the cops spot you, change clothes at Ferruccio Tucci Finery. Return to Yasmani and sell it to pocket twenty-eight thousand dollars.",
+   "rotulo": "CHANGE OUTFIT AND SELL IT",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "",
+    "objeto": "dinero"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "This is part one of three. Follow me for part two. Send this to that friend who is always broke in Vice City.",
+   "rotulo": "SEND THIS TO THAT FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "lo pide yasmani el perista que tiene una tienda de tabaco smoke shop en little cuba vice city le compras el soplo por 5 000 dólares",
+  "2": "abres con la snap gun la puerta staff only y la caja está en la oficina del fondo junto a los archivadores el reloj iba en una cajita roja",
+  "3": "si la policía te reconoce cámbiate de ropa por ejemplo en ferruccio tucci finery cerca cuando pierdes a la policía vuelves a yasmani y se lo vendes 28 000 dólares"
+ },
+ "encargo": "relojes-1",
+ "caption": "GTA 6: Make 28000 dollars with the Crowex Kaona watch in Vice City\n\nHave you found any of these safes yet? Tell me 👇\n\nIn GTA 6 you can make twenty-eight thousand dollars with a rare watch, and you just need to search three jewelry stores in the Decor District. Step one. Head to Little Cuba and pay five thousand dollars to the fence Yasmani for the Crowex Kaona tip. It is inside one of the Decor Plaza safes. Step two. At Roval Jewelry use the Snap Gun on the staff door. The safe is in the back with code 7256. Grab the watch from the red box. Step three. If the cops spot you, change clothes at Ferruccio Tucci Finery. Return to Yasmani and sell it to pocket twenty-eight thousand dollars. This is part one of three. Follow me for part two. Send this to that friend who is always broke in Vice City.\n\n#gta6 #gtavi #vicecity #gamingfacts #gtasecrets",
+ "id": "propio-20261202-1114-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+  "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+  "https://www.gta-xtreme.com/en/gta-6-where-to-sell-watches",
+  "https://gta6info.com/wiki/Luxury_Watches"
+ ],
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "twenty-eight thousand dollars",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28000",
+    "unidad": "$",
+    "etiqueta": "DÓLARES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "rare watch",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "RELOJ"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "jewelry stores",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tienda",
+    "objeto": "tesoro",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "JOYERÍA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Little Cuba",
+   "visual": {
+    "tipo": "lugar",
+    "texto": "LITTLE CUBA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "five thousand dollars",
+   "visual": {
+    "tipo": "dato",
+    "valor": "5000",
+    "unidad": "$",
+    "etiqueta": "PAGO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Decor Plaza safes",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Roval Jewelry",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tienda",
+    "objeto": "tesoro",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "ROVAL JEWELRY"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Snap Gun",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-110\" y=\"-70\" width=\"220\" height=\"60\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-110\" y=\"-10\" width=\"70\" height=\"110\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"40\" height=\"40\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-20,10 L-10,30\" stroke=\"#14041f\" stroke-width=\"8\" fill=\"none\" /><rect x=\"70\" y=\"-90\" width=\"30\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"-90\" width=\"30\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-110\" y1=\"-40\" x2=\"110\" y2=\"-40\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"10\" width=\"50\" height=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"40\" width=\"50\" height=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "PISTOLA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "code 7256",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "7256",
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "red box",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-80\" width=\"300\" height=\"160\" rx=\"40\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-70 -80 L-70 -130 L70 -130 L70 -80\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"-150\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "CAJA ROJA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "cops",
+   "visual": {
+    "tipo": "icono",
+    "icono": "policia",
+    "etiqueta": "POLICÍA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "change clothes",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tienda",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "ROPA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "twenty-eight thousand dollars",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28000",
+    "unidad": "$",
+    "etiqueta": "GANANCIA"
+   }
+  }
+ ]
+}

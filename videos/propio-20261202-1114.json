@@ -1,0 +1,200 @@
+{
+ "tema": "relojes de lujo coleccionables de GTA 6 parte 1",
+ "fuente": "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+ "titulo": "GTA 6: 28.000 dólares por el reloj Crowex Kaona en Vice City",
+ "pregunta": "¿Ya has encontrado alguna de estas cajas fuertes?",
+ "hashtags": "#gta6 #gtavi #vicecity #coleccionables #relojes",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 puedes ganar veintiocho mil dólares con un reloj único, y solo tienes que buscar en tres joyerías del Decor District.",
+   "rotulo": "GANA 28.000 DÓLARES CON UN RELOJ",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "icono"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "Paso uno. Ve a Little Cuba y paga cinco mil dólares al perista Yasmani por el soplo del Crowex Kaona. Está en una de las cajas fuertes de Decor Plaza.",
+   "rotulo": "COMPRA EL SOPLO A YASMANI",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "dato",
+    "valor": "5000",
+    "unidad": "$",
+    "etiqueta": "SOPLO DE YASMANI"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "Paso dos. En Roval Jewelry usa la Snap Gun en la puerta de personal. La caja está al fondo con código 7256. Coge el reloj de la caja roja.",
+   "rotulo": "CÓDIGO 7256 EN ROVAL JEWELRY",
+   "icono": "llave",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "7256",
+    "etiqueta": "CAJA FUERTE ROVAL"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "Paso tres. Si la policía te reconoce, cámbiate de ropa en Ferruccio Tucci Finery. Vuelve con Yasmani y véndeselo para embolsarte veintiocho mil dólares.",
+   "rotulo": "CAMBIATE DE ROPA Y VÉNDELO",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "",
+    "objeto": "dinero"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Esta es la parte uno de tres. Sígueme para la parte dos. Envíaselo a ese amigo que siempre va corto de pasta en Vice City.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "lo pide yasmani el perista que tiene una tienda de tabaco smoke shop en little cuba vice city le compras el soplo por 5 000 dólares",
+  "2": "abres con la snap gun la puerta staff only y la caja está en la oficina del fondo junto a los archivadores el reloj iba en una cajita roja",
+  "3": "si la policía te reconoce cámbiate de ropa por ejemplo en ferruccio tucci finery cerca cuando pierdes a la policía vuelves a yasmani y se lo vendes 28 000 dólares"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "veintiocho mil dólares",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28000",
+    "unidad": "$",
+    "etiqueta": "DÓLARES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "reloj único",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "RELOJ"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "joyerías",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tienda",
+    "objeto": "dinero",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "JOYERÍA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Little Cuba",
+   "visual": {
+    "tipo": "lugar",
+    "texto": "LITTLE CUBA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "cinco mil dólares",
+   "visual": {
+    "tipo": "dato",
+    "valor": "5000",
+    "unidad": "$",
+    "etiqueta": "PAGO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "cajas fuertes",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "puerta",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "PUERTA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "7256",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "7256",
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "caja roja",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-80\" width=\"300\" height=\"160\" rx=\"40\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-70 -80 L-70 -130 L70 -130 L70 -80\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"-150\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "CAJA ROJA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "policía",
+   "visual": {
+    "tipo": "icono",
+    "icono": "policia",
+    "etiqueta": "POLICÍA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "ropa",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "ROPA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "veintiocho mil dólares",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28000",
+    "unidad": "$",
+    "etiqueta": "BENEFICIO"
+   }
+  }
+ ],
+ "encargo": "relojes-1",
+ "caption": "GTA 6: 28.000 dólares por el reloj Crowex Kaona en Vice City\n\n¿Ya has encontrado alguna de estas cajas fuertes? Te leo 👇\n\nEn GTA 6 puedes ganar veintiocho mil dólares con un reloj único, y solo tienes que buscar en tres joyerías del Decor District. Paso uno. Ve a Little Cuba y paga cinco mil dólares al perista Yasmani por el soplo del Crowex Kaona. Está en una de las cajas fuertes de Decor Plaza. Paso dos. En Roval Jewelry usa la Snap Gun en la puerta de personal. La caja está al fondo con código 7256. Coge el reloj de la caja roja. Paso tres. Si la policía te reconoce, cámbiate de ropa en Ferruccio Tucci Finery. Vuelve con Yasmani y véndeselo para embolsarte veintiocho mil dólares. Esta es la parte uno de tres. Sígueme para la parte dos. Envíaselo a ese amigo que siempre va corto de pasta en Vice City.\n\n#gta6 #gtavi #vicecity #coleccionables #relojes",
+ "id": "propio-20261202-1114",
+ "idioma": "es",
+ "fuentes": [
+  "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+  "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+  "https://www.gta-xtreme.com/en/gta-6-where-to-sell-watches",
+  "https://gta6info.com/wiki/Luxury_Watches"
+ ]
+}

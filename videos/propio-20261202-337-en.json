@@ -12,11 +12,11 @@
    "icono": "mando",
    "visual": {
     "tipo": "escena",
-    "fondo": "casa",
+    "fondo": "interior",
     "objeto": "mando",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "CHAPTER 4 TRICKS"
+    "etiqueta": "GTA 6 SETTINGS"
    }
   },
   {
@@ -32,7 +32,7 @@
     "objeto": "personaje",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "AJAX GYM FIGHT"
+    "etiqueta": "AJAX GYM COMBAT"
    }
   },
   {
@@ -41,7 +41,7 @@
    "de": 4,
    "texto": "Second, at the airport, press Circle or B to crouch and move along the right side of the building; if you're standing up, the workers will spot you and you'll fail the heist.",
    "rotulo": "AIRPORT STEALTH GUIDE",
-   "icono": "avion",
+   "icono": "policia",
    "visual": {
     "tipo": "escena",
     "fondo": "muelle",
@@ -57,14 +57,14 @@
    "de": 4,
    "texto": "Third, when prepping the loot in the planning room, use Triangle or Y to pack the cash into the bags quickly until the cutscene ends.",
    "rotulo": "PACK THE CASH FAST",
-   "icono": "dinero",
+   "icono": "mapa",
    "visual": {
     "tipo": "escena",
-    "fondo": "garaje",
+    "fondo": "interior",
     "objeto": "dinero",
     "personaje": true,
     "accion": "coger",
-    "etiqueta": "PACK THE CASH"
+    "etiqueta": "PACK MONEY"
    }
   },
   {
@@ -73,14 +73,14 @@
    "de": 4,
    "texto": "And to infiltrate security, pull the fire alarm behind the front desk; you’ll have ninety seconds to get up to the office before the rescue team shows up.",
    "rotulo": "USE THE FIRE ALARM",
-   "icono": "reloj",
+   "icono": "movil",
    "visual": {
     "tipo": "escena",
     "fondo": "interior",
     "svg": "<rect x=\"-40\" y=\"-60\" width=\"80\" height=\"120\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-20\" y=\"-40\" width=\"40\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"25\" r=\"20\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" />",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "FIRE ALARM"
+    "etiqueta": "90 SEC ALARM"
    }
   },
   {
@@ -94,7 +94,7 @@
     "objeto": "movil",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "SHARE WITH FRIENDS"
+    "etiqueta": "SEND IT NOW"
    }
   }
  ],
@@ -115,120 +115,5 @@
   "https://www.gtaboom.com/gta-6-power-play-walkthrough-c1cb",
   "https://www.gtaboom.com/gta-6-dirty-work-walkthrough-7bf8",
   "https://www.gtaboom.com/gta-6-close-surveillance-walkthrough-367c"
- ],
- "beats": [
-  {
-   "escena": 1,
-   "ancla": "Ajax Gym",
-   "visual": {
-    "tipo": "lugar",
-    "texto": "AJAX GYM"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "buttons",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mando",
-    "etiqueta": "MANDO"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "airport",
-   "visual": {
-    "tipo": "icono",
-    "icono": "avion",
-    "etiqueta": "AIRPORT"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "building",
-   "visual": {
-    "tipo": "escena",
-    "fondo": "calle",
-    "personaje": true,
-    "accion": "andar",
-    "etiqueta": "EDIFICIO"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "workers",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
-    "etiqueta": "TRABAJADOR"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "planning room",
-   "visual": {
-    "tipo": "escena",
-    "fondo": "interior",
-    "objeto": "mapa",
-    "personaje": true,
-    "accion": "senalar",
-    "etiqueta": "PLANNING"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "cash",
-   "visual": {
-    "tipo": "icono",
-    "icono": "dinero",
-    "etiqueta": "CASH"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "bags",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-150\" y=\"-80\" width=\"300\" height=\"160\" rx=\"40\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-70 -80 L-70 -130 L70 -130 L70 -80\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"-150\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "BAGS"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "fire alarm",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"0\" cy=\"-20\" r=\"40\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-30\" y=\"40\" width=\"60\" height=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
-    "etiqueta": "FIRE ALARM"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "ninety seconds",
-   "visual": {
-    "tipo": "dato",
-    "valor": "90",
-    "unidad": "s",
-    "etiqueta": "SECONDS"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "office",
-   "visual": {
-    "tipo": "icono",
-    "icono": "casa",
-    "etiqueta": "OFFICE"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "rescue team",
-   "visual": {
-    "tipo": "icono",
-    "icono": "policia",
-    "etiqueta": "RESCUE TEAM"
-   }
-  }
  ]
 }

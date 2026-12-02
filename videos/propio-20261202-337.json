@@ -12,11 +12,11 @@
    "icono": "mando",
    "visual": {
     "tipo": "escena",
-    "fondo": "casa",
+    "fondo": "interior",
     "objeto": "mando",
     "personaje": true,
     "accion": "senalar",
-    "etiqueta": "4 TRUCOS GTA 6"
+    "etiqueta": "AJUSTES GTA 6"
    }
   },
   {
@@ -60,7 +60,7 @@
    "icono": "mapa",
    "visual": {
     "tipo": "escena",
-    "fondo": "garaje",
+    "fondo": "interior",
     "objeto": "dinero",
     "personaje": true,
     "accion": "coger",
@@ -77,7 +77,7 @@
    "visual": {
     "tipo": "escena",
     "fondo": "interior",
-    "svg": "<g><rect x=\"-50\" y=\"-70\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"-50\" width=\"60\" height=\"50\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"30\" r=\"25\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "svg": "<rect x=\"-40\" y=\"-60\" width=\"80\" height=\"120\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-20\" y=\"-40\" width=\"40\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"25\" r=\"20\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" />",
     "personaje": true,
     "accion": "senalar",
     "etiqueta": "ALARMA 90 SEG"
@@ -115,183 +115,5 @@
   "https://www.gtaboom.com/gta-6-power-play-walkthrough-c1cb",
   "https://www.gtaboom.com/gta-6-dirty-work-walkthrough-7bf8",
   "https://www.gtaboom.com/gta-6-close-surveillance-walkthrough-367c"
- ],
- "beats": [
-  {
-   "escena": 0,
-   "ancla": "cuatro momentos",
-   "visual": {
-    "tipo": "icono",
-    "icono": "estrella",
-    "etiqueta": "4 MOMENTOS"
-   }
-  },
-  {
-   "escena": 0,
-   "ancla": "trucos",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mando",
-    "etiqueta": "TRUCOS"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "combate",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-100\" y=\"-80\" width=\"160\" height=\"140\" rx=\"30\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"60\" y=\"-60\" width=\"60\" height=\"100\" rx=\"20\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-30\" y1=\"-80\" x2=\"-30\" y2=\"60\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"20\" y1=\"-80\" x2=\"20\" y2=\"60\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "COMBATE"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "Ajax Gym",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-150\" y=\"-100\" width=\"300\" height=\"200\" rx=\"20\" fill=\"#2a0b45\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><circle cx=\"-60\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"60\" cy=\"0\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-100 60 L100 60\" stroke=\"#ff4fd8\" stroke-width=\"8\" stroke-linecap=\"round\" /></g>",
-    "etiqueta": "AJAX GYM"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "Equis o A",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mando",
-    "etiqueta": "ESQUIVA"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "el rival",
-   "visual": {
-    "tipo": "icono",
-    "icono": "personaje",
-    "etiqueta": "RIVAL"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "aeropuerto",
-   "visual": {
-    "tipo": "icono",
-    "icono": "avion",
-    "etiqueta": "AEROPUERTO"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "agacharte",
-   "visual": {
-    "tipo": "escena",
-    "fondo": "interior",
-    "personaje": true,
-    "accion": "andar",
-    "etiqueta": "SIGILO"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "trabajadores",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
-    "etiqueta": "TRABAJADORES"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "robo",
-   "visual": {
-    "tipo": "icono",
-    "icono": "tesoro",
-    "etiqueta": "ROBO"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "botín",
-   "visual": {
-    "tipo": "icono",
-    "icono": "dinero",
-    "etiqueta": "BOTÍN"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "sala de planificación",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mapa",
-    "etiqueta": "PLANIFICACIÓN"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "fajos",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-120\" y=\"-60\" width=\"240\" height=\"120\" rx=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-100\" y=\"-40\" width=\"200\" height=\"80\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.4\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><line x1=\"-40\" y1=\"-60\" x2=\"-40\" y2=\"60\" /><line x1=\"40\" y1=\"-60\" x2=\"40\" y2=\"60\" /></g>",
-    "etiqueta": "FAJOS"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "bolsas",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-150\" y=\"-80\" width=\"300\" height=\"160\" rx=\"40\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-70 -80 L-70 -130 L70 -130 L70 -80\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"-150\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "BOLSAS"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "seguridad",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><path d=\"M0 -150 L120 -100 L120 50 C120 150 0 200 0 200 C0 200 -120 150 -120 50 L-120 -100 Z\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M0 -100 L60 -80 L60 20 C60 80 0 110 0 110 C0 110 -60 80 -60 20 L-60 -80 Z\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "SEGURIDAD"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "alarma de incendios",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"0\" cy=\"-20\" r=\"40\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-30\" y=\"40\" width=\"60\" height=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
-    "etiqueta": "ALARMA"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "noventa segundos",
-   "visual": {
-    "tipo": "dato",
-    "valor": "90",
-    "unidad": "SEG",
-    "etiqueta": "TIEMPO"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "subir al despacho",
-   "visual": {
-    "tipo": "escena",
-    "fondo": "interior",
-    "personaje": true,
-    "accion": "andar",
-    "etiqueta": "DESPACHO"
-   }
-  },
-  {
-   "escena": 4,
-   "ancla": "equipo de rescate",
-   "visual": {
-    "tipo": "icono",
-    "icono": "policia",
-    "etiqueta": "RESCATE"
-   }
-  }
  ]
 }
