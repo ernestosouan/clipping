@@ -3,27 +3,35 @@
 <style>
   @font-face { font-family: Anton; src: url("../fuentes/Anton-Regular.ttf"); }
   html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #12061f; }
-  #lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Anton, "DejaVu Sans", sans-serif; }
+  #lienzo { position: absolute; left: 0; top: 0; z-index: 1; width: 1080px; height: 1920px; overflow: hidden; font-family: Anton, "DejaVu Sans", sans-serif; }
   svg { position: absolute; left: 0; top: 0; }
   .rotulo { position: absolute; left: 60px; right: 60px; top: 190px; text-align: center; color: #fff; font-size: 92px; line-height: 1.05;
             letter-spacing: 1px; text-shadow: 0 0 18px #ff2fb4, 0 0 36px #ff2fb4, 0 6px 0 #3a0a5c; }
   .contador { position: absolute; left: 70px; top: 70px; background: #ffd400; color: #1a0630; font-size: 64px; padding: 6px 26px 2px;
               border-radius: 18px; transform: rotate(-6deg); box-shadow: 0 8px 0 #9a6f00; }
-  .subs { position: absolute; left: 50px; right: 50px; top: 1430px; text-align: center; font-size: 104px; color: #fff; line-height: 1.12;
-          text-shadow: 0 6px 0 #000, 0 0 10px #000; -webkit-text-stroke: 3px #000; }
-  .subs .on { color: #1a0630; background: #ff4fd8; -webkit-text-stroke: 0; text-shadow: none; padding: 0 14px; border-radius: 14px;
-              box-shadow: 0 0 28px #ff4fd8; }
+  .subs { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; font-family: "DejaVu Sans", sans-serif; font-weight: 700;
+          font-size: 74px; color: rgba(255,255,255,.55); line-height: 1.15; text-shadow: 0 4px 18px rgba(0,0,0,.85); }
+  .subs .on { color: #fff; text-shadow: 0 0 22px rgba(255,255,255,.45), 0 4px 18px rgba(0,0,0,.9); }
   .barra { position: absolute; left: 0; top: 0; height: 14px; background: linear-gradient(90deg,#3ff0ff,#ff4fd8); box-shadow: 0 0 18px #ff4fd8; }
   .flash { position: absolute; inset: 0; background: #fff; pointer-events: none; }
   .marca { position: absolute; bottom: 70px; width: 100%; text-align: center; color: rgba(255,255,255,.55); font-size: 40px; letter-spacing: 3px; }
 </style></head>
-<body><div id="lienzo"></div>
+<body><img id="mapa" src="mapa_leonida.jpg" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none;filter:saturate(1.15) contrast(1.05)"><div id="lienzo"></div>
 <script>
 // DATOS = {escenas:[{tipo, rotulo, icono, n, de, t0, t1}], palabras:[{w, t0, t1}], duracion}
 const L = document.getElementById("lienzo");
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
 const pop = (t, t0, d = .35) => { const x = (t - t0) / d; if (x <= 0) return 0; if (x >= 1) return 1; return 1 + 0.25 * Math.sin(x * Math.PI) * (1 - x) + (ease(x) - 1); };
 
+function estudio(t) {
+  let s = `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><radialGradient id="est" cx=".5" cy=".46" r=".75"><stop offset="0" stop-color="#3a1d4a"/>
+    <stop offset=".55" stop-color="#1c0d29"/><stop offset="1" stop-color="#07030c"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#est)"/>`;
+  for (let i = 0; i < 14; i++) { const x = (i * 337 + 90) % 1080, y = (i * 211 + 300) % 1700 + 60, r = 40 + (i * 53) % 90;
+    s += `<circle cx="${x + 30 * Math.sin(t * .2 + i)}" cy="${y + 20 * Math.cos(t * .17 + i)}" r="${r}" fill="${i % 3 ? '#ff6fd8' : '#ffb35a'}" opacity="${.05 + .03 * Math.sin(t + i)}"/>`; }
+  for (let i = 0; i < 46; i++) { const x = (i * 149) % 1080, y = 1900 - ((t * (14 + i % 5 * 6) + i * 97) % 1900);
+    s += `<circle cx="${x + 12 * Math.sin(t * .8 + i)}" cy="${y}" r="${1.5 + i % 3}" fill="#ffe2b0" opacity="${.25 + .25 * Math.sin(t * 2 + i)}"/>`; }
+  return s + `<ellipse cx="540" cy="1260" rx="420" ry="60" fill="#000" opacity=".35"/></svg>`;
+}
 function fondo(t) {
   const sol = 980 - 8 * Math.sin(t * .6);
   let s = `<svg width="1080" height="1920" viewBox="0 0 1080 1920">
@@ -165,6 +173,7 @@ function etiqueta(txt, x, y, t, t0, color = "#ffd400") {
 function visual(e, t) {
   const v = e.visual || {}, d = Math.max(1.2, e.t1 - e.t0), t0 = e.t0;
   if (v.tipo === "escena") return escena(e, t);
+  if (v.tipo === "mapa") return mapa(e, t);
   if (v.tipo === "ajuste") return ajuste(e, t);
   if (v.tipo === "dato") {  // número grande que sube
     const num = parseFloat(String(v.valor).replace(",", ".")) || 0, p = ease((t - t0) / Math.min(1.4, d * .5));
@@ -340,17 +349,41 @@ function ajuste(e, t) {  // menú de ajustes: se baja hasta la opción y se camb
       else s += `<text x="400" y="${y + 18}" font-family="Anton" font-size="50" fill="#14041f" text-anchor="end">‹ ${cambio > .5 ? val.slice(0, 12) : "…"} ›</text>`; } });
   return s + `</g></svg>`;
 }
+const MW = 2805, MH = 3840;
+function mapa(e, t) {
+  const v = e.visual || {}, t0 = e.t0, im = document.getElementById("mapa");
+  const px = (v.x || .5) * MW, py = (v.y || .5) * MH, z = ease((t - t0) / 1.1);
+  const s0 = 1080 / MW, s1 = 1.05 + .06 * ease((t - t0 - 1.1) / 4), sc = s0 + (s1 - s0) * z;
+  const fx = MW / 2 + (px - MW / 2) * z, fy = MH / 2 + (py - MH / 2) * z, sy = 960 + (900 - 960) * z;
+  // sin salirse del póster (márgenes blancos): se recorta la cámara y la chincheta va donde caiga el sitio
+  const M = 90, tx = Math.min(-M * sc, Math.max(1080 - (MW - M) * sc, 540 - fx * sc)), ty = Math.min(-M * sc, Math.max(1920 - (MH - M) * sc, sy - fy * sc));
+  im.style.display = "block"; im.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
+  const cx = px * sc + tx, cy = py * sc + ty;
+  const k = pop(t, t0 + 1.0, .45), pulso = ((t - t0) % 1.2) / 1.2;
+  let s = `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><radialGradient id="vig" cx=".5" cy=".47" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient></defs><linearGradient id="arriba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <rect width="1080" height="1920" fill="url(#vig)"/><rect width="1080" height="560" fill="url(#arriba)"/>`;
+  if (k > 0) s += `<circle cx="${cx}" cy="${cy}" r="${30 + 110 * pulso}" fill="none" stroke="#ff2f6d" stroke-width="8" opacity="${(1 - pulso) * .9}"/>
+    <g transform="translate(${cx},${cy - 160 * (1 - Math.min(1, k))}) scale(${k})"><ellipse cx="0" cy="6" rx="34" ry="12" fill="#000" opacity=".35"/>
+    <path d="M0 0 C -14 -40 -62 -70 -62 -118 A 62 62 0 1 1 62 -118 C 62 -70 14 -40 0 0 Z" fill="#ff2f6d" stroke="#fff" stroke-width="8"/>
+    <circle cx="0" cy="-118" r="24" fill="#fff"/></g>`;
+  s += "</svg>";
+  if (t > t0 + 1.2 && v.sitio) { const kk = pop(t, t0 + 1.2, .35);
+    s += `<div style="position:absolute;left:${Math.max(40, Math.min(1040 - 700, cx - 350))}px;width:700px;top:${cy + 50}px;text-align:center;transform:scale(${kk})"><span style="display:inline-block;background:#fff;color:#14041f;
+      font-family:'DejaVu Sans',sans-serif;font-weight:800;font-size:54px;padding:12px 34px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.5)">${v.sitio}</span></div>`; }
+  return s;
+}
 function ruta(e, t) {  // marcador «RUTA 2/5» con puntos, como el de ellos
   if (!e.n || !e.de) return ""; const k = pop(t, e.t0, .3), nombre = (DATOS.etiqueta_ruta || "PASO") + " " + e.n + "/" + e.de;
   let dots = ""; for (let i = 1; i <= Math.min(8, e.de); i++) dots += `<span style="display:inline-block;width:26px;height:26px;border-radius:50%;margin:0 5px;background:${i <= e.n ? '#3ff0ff' : '#3a2a50'};border:4px solid #14041f"></span>`;
-  return `<div style="position:absolute;left:50px;top:40px;transform:scale(${k});transform-origin:left top;background:#1a1426;border:6px solid #ff4fd8;border-radius:22px;padding:14px 26px 12px;box-shadow:0 8px 0 #14041f">
+  return `<div style="position:absolute;left:50px;top:1640px;transform:scale(${k});transform-origin:left top;background:#1a1426;border:6px solid #ff4fd8;border-radius:22px;padding:14px 26px 12px;box-shadow:0 8px 0 #14041f">
     <div style="color:#fff;font-size:44px;line-height:1;margin-bottom:10px">${nombre}</div><div>${dots}</div></div>`;
 }
 
 function subtitulos(t) {
   const P = DATOS.palabras; let i = P.findIndex(p => t >= p.t0 && t < p.t1 + .15); if (i < 0) return "";
   const ini = Math.floor(i / 3) * 3, grupo = P.slice(ini, ini + 3);
-  return `<div class="subs">${grupo.map((p, k) => `<span class="${ini + k === i ? 'on' : ''}">${p.w.toUpperCase()}</span>`).join(" ")}</div>`;
+  return `<div class="subs">${grupo.map((p, k) => `<span class="${ini + k === i ? 'on' : ''}">${p.w}</span>`).join(" ")}</div>`;
 }
 
 window.render = function (t) {
@@ -362,9 +395,9 @@ window.render = function (t) {
   const ev = ib < 0 && bs.length ? { ...e, visual: bs[0].visual, icono: bs[0].visual.icono || e.icono, t1: bs.length > 1 ? bs[1].t : e.t1 } : ib < 0 ? e : { ...e, visual: bs[ib].visual, icono: bs[ib].visual.icono || e.icono, t0: bs[ib].t, t1: ib + 1 < bs.length ? bs[ib + 1].t : e.t1 };
   const k = ease((t - e.t0) / .35);
   const zoom = 1 + 0.04 * ((t % 8) / 8) + 0.03 * ease((t - e.t0) / .5) * (1 - ease((t - e.t0 - .5) / 2));
-  const tv = (ev.visual || {}).tipo, lleno = tv === "escena" || (tv === "codigo" && (ev.visual || {}).fondo);  // las escenas dibujadas ya traen su propio fondo
-  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>") + visual(ev, t);
-  h += `<div class="rotulo" style="opacity:${k};transform:translateY(${(1 - k) * 40}px)">${e.rotulo || ""}</div>`;
+  const tv = (ev.visual || {}).tipo, lleno = tv === "escena" || tv === "mapa" || (tv === "codigo" && (ev.visual || {}).fondo);
+  if (tv !== "mapa") document.getElementById("mapa").style.display = "none";  // las escenas dibujadas ya traen su propio fondo
+  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + estudio(t) + "</div>") + visual(ev, t);
   h += ruta(e, t);
   h += subtitulos(t) + `<div class="marca">${DATOS.marca || "@MANTKCLIPS"}</div>`;
   h += `<div class="barra" style="width:${Math.min(100, 100 * t / DATOS.duracion)}%"></div>`;

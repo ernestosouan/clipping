@@ -222,6 +222,14 @@ ESCENAS:
     print("arte: visuales decididos", cambios, "| escenas", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "escena"), "| dibujos", sum(1 for e in g["escenas"] if (e.get("visual") or {}).get("tipo") == "dibujo"))
     return g
 
+SITIOS_MAPA = json.loads((RAIZ / "propios" / "mapa_sitios.json").read_text(encoding="utf-8")) if (RAIZ / "propios" / "mapa_sitios.json").exists() else {}
+MAPA_DEMASIADO_GENERAL = {"VICE CITY", "LEONIDA", "GULF OF LEONIDA", "ATLANTIC OCEAN", "VCIA"}
+
+def visual_mapa(nombre):
+    n = re.sub(r"\s+", " ", str(nombre or "")).strip().upper()
+    if n not in SITIOS_MAPA: return None
+    x, y = SITIOS_MAPA[n]; return {"tipo": "mapa", "sitio": n, "x": x, "y": y}
+
 def arte_palabras(g):
     """IMAGEN POR PALABRA: cada cosa que se nombra (un submarino, 70.000 dólares, una puerta, un código…) aparece en el momento exacto en
     que la voz la dice. Devuelve g["beats"] = [{"escena": i, "ancla": "palabras literales del texto", "visual": {...}}]."""
@@ -243,7 +251,8 @@ Visuales posibles:
 - {{"tipo": "dato", "valor": "70000", "unidad": "$", "etiqueta": "..."}} para una cifra (ancla = la cifra).
 - {{"tipo": "codigo", "valor": "7304", "etiqueta": "..."}} para un código (ancla = el código).
 - {{"tipo": "ajuste", "menu": "...", "opcion": "...", "valor": "..."}} para un ajuste del menú.
-- {{"tipo": "lugar", "texto": "NOMBRE DEL SITIO"}} cuando se dice un nombre de lugar del mapa sin más detalle.
+- {{"tipo": "mapa", "sitio": "NOMBRE EXACTO de la lista"}} cuando se nombra un sitio que está en el mapa oficial (se hace zoom y cae una chincheta).
+  Sitios del mapa: {', '.join(sorted(SITIOS_MAPA))}.
 Los dibujos SOLO para cosas físicas concretas que se pueden dibujar (un submarino, un club, una tarjeta, una pantalla, un cuchillo);
 NUNCA para ideas abstractas (amigo, sin armas, bloqueado, sigilo, rápido): ahí usa un icono, una escena o nada.
 No hagas beats para «GTA 6», números de capítulo ni la escena final (la de «Envíaselo…»).
@@ -284,8 +293,22 @@ ESCENAS:
         if t == "ajuste":
             v = {"tipo": "ajuste", **{k: re.sub(r"[<>&\"]", "", str(v.get(k, ""))).upper()[:28] for k in ("menu", "opcion", "valor")}}
         if t in ("lista", "comparacion"): continue  # en beats, una cosa cada vez
+        if t == "mapa":
+            v = visual_mapa(v.get("sitio"))
+            if not v: continue
+        if t == "lugar" and visual_mapa(v.get("texto")): v = visual_mapa(v.get("texto"))
         if isinstance(v.get("etiqueta"), str): v["etiqueta"] = re.sub(r"[<>&\"]", "", v["etiqueta"]).upper()[:30]
         beats.append({"escena": i, "ancla": ancla, "visual": v})
+    # REGLA FIJA: cada sitio del mapa que se nombra sale en el mapa con su chincheta, cuando se dice
+    for i, e in enumerate(g["escenas"][:-1]):
+        texto, usados = norm(e.get("texto", "")), set()
+        for nombre in sorted(SITIOS_MAPA, key=len, reverse=True):
+            nn = norm(nombre)
+            if nombre in MAPA_DEMASIADO_GENERAL or len(nn) < 4 or not re.search(rf"\b{re.escape(nn)}\b", texto) or any(nn in u for u in usados): continue
+            usados.add(nn)
+            previo = next((b for b in beats if b["escena"] == i and norm(b["ancla"]) in (nn, nn.split()[0])), None)
+            if previo: previo["visual"] = visual_mapa(nombre); previo["ancla"] = nombre.title()
+            else: beats.append({"escena": i, "ancla": nombre.title(), "visual": visual_mapa(nombre)})
     g["beats"] = beats
     if nuevos:
         poner("propios_dibujos", json.dumps(dict(list(libreria.items())[-300:]), ensure_ascii=False))

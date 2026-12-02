@@ -107,13 +107,13 @@ def tiempos_beats(g, pal):
     n = lambda w: re.sub(r"[^a-z0-9ñ]", "", w.lower().translate(str.maketrans("áéíóúü", "aeiouu")))
     out, off = [], 0
     for i, e in enumerate(g["escenas"]):
-        ws = [n(w) for w in (limpia(x) for x in e["texto"].split()) if w]; desde = 0
+        ws = [n(w) for w in (limpia(x) for x in e["texto"].split()) if w]; usados = set()
         for b in (x for x in g.get("beats") or [] if x.get("escena") == i):
             a = [n(w) for w in (limpia(x) for x in b["ancla"].split()) if w]
             a = [w for w in a if w]
-            k = next((k for k in range(desde, len(ws) - len(a) + 1) if a and ws[k:k + len(a)] == a), None)
+            k = next((k for k in range(0, len(ws) - len(a) + 1) if a and ws[k:k + len(a)] == a and k not in usados), None)  # los beats pueden venir desordenados
             if k is None or off + k >= len(pal): continue
-            out.append({"escena": i, "t": max(0.0, pal[off + k]["t0"] - 0.12), "visual": b["visual"]}); desde = k + 1
+            usados.add(k); out.append({"escena": i, "t": max(0.0, pal[off + k]["t0"] - 0.12), "visual": b["visual"]})
         off += len(ws)
     return sorted(out, key=lambda x: x["t"])
 

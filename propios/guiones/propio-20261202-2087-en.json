@@ -1,0 +1,246 @@
+{
+ "tema": "ruta de relojes de lujo coleccionables de GTA 6 parte 1",
+ "fuente": "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+ "titulo": "GTA 6: Make 28000 Dollars With This Luxury Watch Collectible Route",
+ "pregunta": "Have you found any of these watches in Vice City yet?",
+ "hashtags": "#gta6 #gtavi #vicecity #gtacollectibles #gamingfacts",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "Earn 28,000 dollars with a luxury watch and follow this route in GTA 6, part 1 of 3.",
+   "rotulo": "MAKE 28K WITH LUXURY WATCHES",
+   "icono": "reloj",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28000",
+    "unidad": "$",
+    "etiqueta": "EARN 28,000 $"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "Step 1. Buy the tip from Yasmani in Little Cuba for 5,000 dollars. The Crowex Kaona spawns randomly in one of three jewelry stores in Decor District. The codes are Blanc and Giroux 1632, Covgari 0502, and Roval Jewelry 7256. Open it with the Snap Gun and take it. Sell it back to him for 28,000 dollars.",
+   "rotulo": "CROWEX KAONA IN DECOR DISTRICT",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28.000",
+    "unidad": "$",
+    "etiqueta": "SALE PRICE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "Step 2. The Novak watch is another tip from Yasmani. Go to Rococo Rich in Ocean Beach, head into the back room through Staff Only, and crack the safe using code 5853 that Yasmani gave you. Take it back to him to sell.",
+   "rotulo": "NOVAK WATCH IN OCEAN BEACH",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "5853",
+    "etiqueta": "SAFE CODE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "Step 3. The Crowex Ambassador Breakfast is inside the ground floor safe of the Marbelle Hotel, an abandoned building in Crosstown. Head up to the roof to read the old note and get the code 955214.",
+   "rotulo": "AMBASSADOR AT MARBELLE HOTEL",
+   "icono": "llave",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "955214",
+    "etiqueta": "HOTEL CODE"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Send this to that friend who is always hunting for collectibles all over the map and follow me for part 2.",
+   "rotulo": "SEND THIS TO THAT FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SHARE THE VIDEO"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "códigos de las cajas fuertes blanc giroux 1632 covgari 0502 roval jewelry 7256",
+  "2": "el código de la caja es 5853 te lo da yasmani con el encargo",
+  "3": "el código de la caja 955214 está en una nota vieja old note en la azotea"
+ },
+ "encargo": "relojes-1",
+ "caption": "GTA 6: Make 28000 Dollars With This Luxury Watch Collectible Route\n\nHave you found any of these watches in Vice City yet? Tell me 👇\n\nEarn 28,000 dollars with a luxury watch and follow this route in GTA 6, part 1 of 3. Step 1. Buy the tip from Yasmani in Little Cuba for 5,000 dollars. The Crowex Kaona spawns randomly in one of three jewelry stores in Decor District. The codes are Blanc and Giroux 1632, Covgari 0502, and Roval Jewelry 7256. Open it with the Snap Gun and take it. Sell it back to him for 28,000 dollars. Step 2. The Novak watch is another tip from Yasmani. Go to Rococo Rich in Ocean Beach, head into the back room through Staff Only, and crack the safe using code 5853 that Yasmani gave you. Take it back to him to sell. Step 3. The Crowex Ambassador Breakfast is inside the ground floor safe of the Marbelle Hotel, an abandoned building in Crosstown. Head up to the roof to read the old note and get the code 955214. Send this to that friend who is always hunting for collectibles all over the map and follow me for part 2.\n\n#gta6 #gtavi #vicecity #gtacollectibles #gamingfacts",
+ "id": "propio-20261202-2087-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+  "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+  "https://www.gta-xtreme.com/en/gta-6-where-to-sell-watches",
+  "https://gta6info.com/wiki/Luxury_Watches"
+ ],
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "28,000 dollars",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28000",
+    "unidad": "$",
+    "etiqueta": "DÓLARES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "luxury watch",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "RELOJ"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "route",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mapa",
+    "etiqueta": "RUTA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "5,000 dollars",
+   "visual": {
+    "tipo": "dato",
+    "valor": "5000",
+    "unidad": "$",
+    "etiqueta": "PRECIO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "jewelry stores",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tienda",
+    "objeto": "tesoro",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "JOYERÍA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "1632",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "1632",
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Snap Gun",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-110\" y=\"-70\" width=\"220\" height=\"60\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-110\" y=\"-10\" width=\"70\" height=\"110\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"40\" height=\"40\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-20,10 L-10,30\" stroke=\"#14041f\" stroke-width=\"8\" fill=\"none\" /><rect x=\"70\" y=\"-90\" width=\"30\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"-90\" width=\"30\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-110\" y1=\"-40\" x2=\"110\" y2=\"-40\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"10\" width=\"50\" height=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"40\" width=\"50\" height=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "PISTOLA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "28,000 dollars",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28000",
+    "unidad": "$",
+    "etiqueta": "VENTA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Novak watch",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "RELOJ NOVAK"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "back room",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "llave",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "TRASERA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "safe",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "5853",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "5853",
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "safe",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Marbelle Hotel",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "casa",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "HOTEL"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "roof",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "TEJADO"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "955214",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "955214",
+    "etiqueta": "CÓDIGO"
+   }
+  }
+ ]
+}
