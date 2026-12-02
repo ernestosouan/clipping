@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests && python pruebas/imagen.py
+      - run: pip install -q requests pillow && python pruebas/mapa.py
         env: {LLM_API_KEY: "${{ secrets.LLM_API_KEY }}"}
       - name: Copiar a muestras
         run: |
