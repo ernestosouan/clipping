@@ -28,6 +28,9 @@ def subir(perfil, redes, video, titulo, clave, privacidad="privado", descripcion
     datos += [("platform[]", r) for r in redes]
     for r in redes:
         datos += list(PRIVACIDAD[privacidad].get(r, {}).items())
+    if "youtube" in redes:  # declarar audiencia, categoría e idioma: sin esto YouTube deja el Short «pendiente de audiencia» y no lo reparte
+        idioma = "en" if perfil == "ClipsEnglish" else "es"
+        datos += [("selfDeclaredMadeForKids", "false"), ("categoryId", "20"), ("defaultLanguage", idioma), ("defaultAudioLanguage", idioma)]
     if "instagram" in redes: datos.append(("media_type", "REELS"))
     if "tiktok" in redes and marca: datos.append(("brand_content_toggle", "true"))  # «Colaboración pagada»: obligatorio en campañas pagadas (TikTok y normas UE)
     r = requests.post("https://api.upload-post.com/api/upload", timeout=120, data=datos,
