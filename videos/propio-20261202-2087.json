@@ -100,12 +100,12 @@
    }
   },
   {
-   "escena": 1,
-   "ancla": "Yasmani",
+   "escena": 0,
+   "ancla": "ruta",
    "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
-    "etiqueta": "YASMANI"
+    "tipo": "icono",
+    "icono": "mapa",
+    "etiqueta": "RUTA"
    }
   },
   {
@@ -147,42 +147,12 @@
   },
   {
    "escena": 1,
-   "ancla": "Snap Gun",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-110\" y=\"-70\" width=\"220\" height=\"60\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-110\" y=\"-10\" width=\"70\" height=\"110\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"40\" height=\"40\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-20,10 L-10,30\" stroke=\"#14041f\" stroke-width=\"8\" fill=\"none\" /><rect x=\"70\" y=\"-90\" width=\"30\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"-90\" width=\"30\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-110\" y1=\"-40\" x2=\"110\" y2=\"-40\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"10\" width=\"50\" height=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"40\" width=\"50\" height=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "SNAP GUN"
-   }
-  },
-  {
-   "escena": 1,
    "ancla": "28.000 dólares",
    "visual": {
     "tipo": "dato",
     "valor": "28000",
     "unidad": "$",
     "etiqueta": "28.000 DÓLARES"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "reloj Novak",
-   "visual": {
-    "tipo": "icono",
-    "icono": "reloj",
-    "etiqueta": "RELOJ NOVAK"
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "trastienda",
-   "visual": {
-    "tipo": "escena",
-    "fondo": "interior",
-    "objeto": "puerta",
-    "personaje": true,
-    "accion": "andar",
-    "etiqueta": "TRASTIENDA"
    }
   },
   {
@@ -201,24 +171,6 @@
     "tipo": "codigo",
     "valor": "5853",
     "etiqueta": "CÓDIGO"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "caja fuerte",
-   "visual": {
-    "tipo": "icono",
-    "icono": "caja_fuerte",
-    "etiqueta": "CAJA FUERTE"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "Marbelle Hotel",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-150\" y=\"-100\" width=\"300\" height=\"200\" rx=\"20\" fill=\"#2a0b45\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><circle cx=\"-60\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"60\" cy=\"0\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-100 60 L100 60\" stroke=\"#ff4fd8\" stroke-width=\"8\" stroke-linecap=\"round\" /></g>",
-    "etiqueta": "HOTEL"
    }
   },
   {
@@ -291,5 +243,6 @@
   "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
   "https://www.gta-xtreme.com/en/gta-6-where-to-sell-watches",
   "https://gta6info.com/wiki/Luxury_Watches"
- ]
+ ],
+ "portada": "RELOJES DE LUJO"
 }
