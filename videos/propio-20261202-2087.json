@@ -30,7 +30,7 @@
     "objeto": "caja_fuerte",
     "personaje": true,
     "accion": "coger",
-    "etiqueta": "DECOR DISTRICT"
+    "etiqueta": "CROWEX KAONA"
    }
   },
   {
@@ -59,8 +59,8 @@
     "tipo": "codigo",
     "valor": "955214",
     "fondo": "tejado",
-    "objeto": "caja_fuerte",
-    "etiqueta": "CODIGO 955214"
+    "objeto": "puerta",
+    "etiqueta": "CODIGO HOTEL"
    }
   },
   {
@@ -166,11 +166,11 @@
   },
   {
    "escena": 2,
-   "ancla": "Yasmani",
+   "ancla": "reloj Novak",
    "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
-    "etiqueta": "YASMANI"
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "RELOJ NOVAK"
    }
   },
   {
@@ -178,7 +178,8 @@
    "ancla": "trastienda",
    "visual": {
     "tipo": "escena",
-    "fondo": "tienda",
+    "fondo": "interior",
+    "objeto": "puerta",
     "personaje": true,
     "accion": "andar",
     "etiqueta": "TRASTIENDA"
@@ -199,7 +200,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "5853",
-    "etiqueta": "5853"
+    "etiqueta": "CÓDIGO"
    }
   },
   {
@@ -215,10 +216,8 @@
    "escena": 3,
    "ancla": "Marbelle Hotel",
    "visual": {
-    "tipo": "escena",
-    "fondo": "casa",
-    "personaje": true,
-    "accion": "andar",
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-100\" width=\"300\" height=\"200\" rx=\"20\" fill=\"#2a0b45\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><circle cx=\"-60\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"60\" cy=\"0\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-100 60 L100 60\" stroke=\"#ff4fd8\" stroke-width=\"8\" stroke-linecap=\"round\" /></g>",
     "etiqueta": "HOTEL"
    }
   },
@@ -239,7 +238,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "955214",
-    "etiqueta": "955214"
+    "etiqueta": "CÓDIGO"
    }
   },
   {
