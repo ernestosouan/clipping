@@ -148,7 +148,7 @@ def main(ruta):
     video_mudo = tmp / "video.mp4"
     from playwright.sync_api import sync_playwright
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
-                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(video_mudo)], stdin=subprocess.PIPE)
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", str(video_mudo)], stdin=subprocess.PIPE)
     with sync_playwright() as pw:
         nav = pw.chromium.launch()
         p = nav.new_page(viewport={"width": 1080, "height": 1920})
@@ -163,6 +163,11 @@ def main(ruta):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video_mudo), "-i", str(voz), "-i", str(fondo), "-filter_complex",
                     "[1:a]apad,volume=1.0[v];[2:a]volume=0.35[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(final)], check=True)
+    if final.stat().st_size > 45e6:  # Storage gratis admite 50 MB: si se pasa (el mapa tiene mucho detalle), se recomprime
+        menor = out_dir / f"{g['id']}_m.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(final), "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-maxrate", "5M",
+                        "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(menor)], check=True)
+        menor.replace(final); print("recomprimido:", round(final.stat().st_size / 1e6, 1), "MB")
     pagina.unlink(missing_ok=True)
     print("listo", final, f"{dur:.1f}s", len(pal), "palabras")
     return final
