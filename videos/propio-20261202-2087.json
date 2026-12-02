@@ -26,7 +26,7 @@
    "icono": "caja_fuerte",
    "visual": {
     "tipo": "dato",
-    "valor": "28000",
+    "valor": "28.000",
     "unidad": "$",
     "etiqueta": "PRECIO VENTA"
    }
@@ -41,8 +41,6 @@
    "visual": {
     "tipo": "codigo",
     "valor": "5853",
-    "fondo": "tienda",
-    "objeto": "caja_fuerte",
     "etiqueta": "CODIGO CAJA"
    }
   },
@@ -56,8 +54,6 @@
    "visual": {
     "tipo": "codigo",
     "valor": "955214",
-    "fondo": "tejado",
-    "objeto": "caja_fuerte",
     "etiqueta": "CODIGO HOTEL"
    }
   },
@@ -85,7 +81,7 @@
     "tipo": "dato",
     "valor": "28000",
     "unidad": "$",
-    "etiqueta": "28.000 DÓLARES"
+    "etiqueta": "DÓLARES"
    }
   },
   {
@@ -98,11 +94,23 @@
    }
   },
   {
+   "escena": 0,
+   "ancla": "ruta",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mapa",
+    "etiqueta": "RUTA"
+   }
+  },
+  {
    "escena": 1,
    "ancla": "Yasmani",
    "visual": {
-    "tipo": "icono",
-    "icono": "personaje",
+    "tipo": "escena",
+    "fondo": "tienda",
+    "objeto": "caja_fuerte",
+    "personaje": true,
+    "accion": "andar",
     "etiqueta": "YASMANI"
    }
   },
@@ -113,7 +121,16 @@
     "tipo": "dato",
     "valor": "5000",
     "unidad": "$",
-    "etiqueta": "5.000 DÓLARES"
+    "etiqueta": "PRECIO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "tres joyerías",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-100\" width=\"300\" height=\"200\" rx=\"20\" fill=\"#2a0b45\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><circle cx=\"-60\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"60\" cy=\"0\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-100 60 L100 60\" stroke=\"#ff4fd8\" stroke-width=\"8\" stroke-linecap=\"round\" /></g>",
+    "etiqueta": "JOYERÍAS"
    }
   },
   {
@@ -122,24 +139,6 @@
    "visual": {
     "tipo": "codigo",
     "valor": "1632",
-    "etiqueta": "CÓDIGO"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "0502",
-   "visual": {
-    "tipo": "codigo",
-    "valor": "0502",
-    "etiqueta": "CÓDIGO"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "7256",
-   "visual": {
-    "tipo": "codigo",
-    "valor": "7256",
     "etiqueta": "CÓDIGO"
    }
   },
@@ -159,25 +158,24 @@
     "tipo": "dato",
     "valor": "28000",
     "unidad": "$",
-    "etiqueta": "28.000 DÓLARES"
+    "etiqueta": "VENTA"
    }
   },
   {
    "escena": 2,
-   "ancla": "Yasmani",
+   "ancla": "reloj Novak",
    "visual": {
     "tipo": "icono",
-    "icono": "personaje",
-    "etiqueta": "YASMANI"
+    "icono": "reloj",
+    "etiqueta": "RELOJ NOVAK"
    }
   },
   {
    "escena": 2,
-   "ancla": "Staff Only",
+   "ancla": "Ocean Beach",
    "visual": {
-    "tipo": "icono",
-    "icono": "puerta",
-    "etiqueta": "STAFF ONLY"
+    "tipo": "lugar",
+    "texto": "OCEAN BEACH"
    }
   },
   {
@@ -200,23 +198,14 @@
   },
   {
    "escena": 3,
-   "ancla": "caja fuerte",
-   "visual": {
-    "tipo": "icono",
-    "icono": "caja_fuerte",
-    "etiqueta": "CAJA FUERTE"
-   }
-  },
-  {
-   "escena": 3,
    "ancla": "Marbelle Hotel",
    "visual": {
     "tipo": "escena",
     "fondo": "casa",
-    "objeto": "casa",
+    "objeto": "llave",
     "personaje": true,
     "accion": "andar",
-    "etiqueta": "MARBELLE HOTEL"
+    "etiqueta": "HOTEL"
    }
   },
   {
@@ -226,7 +215,7 @@
     "tipo": "escena",
     "fondo": "tejado",
     "personaje": true,
-    "accion": "andar",
+    "accion": "senalar",
     "etiqueta": "AZOTEA"
    }
   },
@@ -237,46 +226,6 @@
     "tipo": "codigo",
     "valor": "955214",
     "etiqueta": "CÓDIGO"
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "Decor District",
-   "visual": {
-    "tipo": "mapa",
-    "sitio": "DECOR DISTRICT",
-    "x": 0.7255,
-    "y": 0.435
-   }
-  },
-  {
-   "escena": 1,
-   "ancla": "Little Cuba",
-   "visual": {
-    "tipo": "mapa",
-    "sitio": "LITTLE CUBA",
-    "x": 0.663,
-    "y": 0.5325
-   }
-  },
-  {
-   "escena": 2,
-   "ancla": "Ocean Beach",
-   "visual": {
-    "tipo": "mapa",
-    "sitio": "OCEAN BEACH",
-    "x": 0.8615,
-    "y": 0.523
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "Crosstown",
-   "visual": {
-    "tipo": "mapa",
-    "sitio": "CROSSTOWN",
-    "x": 0.7015,
-    "y": 0.4955
    }
   }
  ],
