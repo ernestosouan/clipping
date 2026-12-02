@@ -1,0 +1,18 @@
+name: prueba-imagen
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python pruebas/imagen.py
+        env: {LLM_API_KEY: "${{ secrets.LLM_API_KEY }}"}
+      - name: Copiar a muestras
+        run: |
+          mkdir -p /tmp/m && cp salida_img/* /tmp/m/ 2>/dev/null || true
+          git config user.name bot && git config user.email bot@x
+          git stash -q -u || true; git fetch -q origin muestras && git checkout -q -f -B muestras origin/muestras
+          mkdir -p imagenes && cp /tmp/m/* imagenes/ 2>/dev/null || true
+          git add imagenes && git commit -qm "prueba imagen" && git push -q origin muestras || echo nada
