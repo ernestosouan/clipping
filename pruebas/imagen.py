@@ -1,12 +1,11 @@
-import os, base64, json, requests, pathlib
-KEY = os.environ["LLM_API_KEY"]; out = pathlib.Path("salida_img"); out.mkdir(exist_ok=True)
-PROMPT = ("Vertical 9:16 flat vector illustration, cinematic close-up, warm night lighting with soft neon glow and floating dust particles, "
-          "rich detail, no text, no logos: a jewelry store back office at night, a heavy steel safe with a combination dial on the floor next to "
-          "metal filing cabinets, a small red watch box on top of the safe.")
-for m in ["gemini-2.5-flash-image", "gemini-3.1-flash-lite-image", "gemini-2.0-flash-preview-image-generation", "gemini-3.1-flash-image"]:
-    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": KEY},
-                      json={"contents": [{"parts": [{"text": PROMPT}]}], "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}}, timeout=180)
-    print(m, r.status_code, r.text[:200].replace("\n", " ") if not r.ok else "ok")
-    if r.ok:
-        for p in r.json().get("candidates", [{}])[0].get("content", {}).get("parts", []):
-            if "inlineData" in p: (out / f"{m}.png").write_bytes(base64.b64decode(p["inlineData"]["data"])); print("  imagen guardada")
+import requests, pathlib, urllib.parse, time
+out = pathlib.Path("salida_img"); out.mkdir(exist_ok=True)
+P = {"caja": "flat vector illustration, cinematic close-up, warm night lighting, soft neon glow, floating dust particles, rich detail, no text: a heavy steel safe with a combination dial on the floor of a jewelry store back office next to metal filing cabinets, a small red watch box on top",
+     "joyeria": "flat vector illustration, cinematic, night, neon reflections, rich detail, no text: luxury jewelry store interior with glass display cases full of gold watches, a security guard, a door marked staff only",
+     "mapa": "flat vector illustration, no text: top-down stylized tropical city map with a red location pin, palm trees, beaches, neon colors"}
+for k, p in P.items():
+    for modelo in ["flux", "turbo"]:
+        url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(p) + f"?width=1080&height=1920&model={modelo}&nologo=true&seed=7"
+        t = time.time(); r = requests.get(url, timeout=180)
+        print(k, modelo, r.status_code, r.headers.get("content-type"), len(r.content), f"{time.time()-t:.0f}s")
+        if r.ok and r.headers.get("content-type", "").startswith("image"): (out / f"{k}-{modelo}.jpg").write_bytes(r.content)
