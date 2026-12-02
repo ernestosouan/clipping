@@ -26,7 +26,7 @@
    "icono": "caja_fuerte",
    "visual": {
     "tipo": "dato",
-    "valor": "28.000",
+    "valor": "28000",
     "unidad": "$",
     "etiqueta": "PRECIO VENTA"
    }
@@ -57,7 +57,7 @@
     "tipo": "codigo",
     "valor": "955214",
     "fondo": "tejado",
-    "objeto": "puerta",
+    "objeto": "caja_fuerte",
     "etiqueta": "CODIGO HOTEL"
    }
   },
@@ -101,8 +101,8 @@
    "escena": 1,
    "ancla": "Yasmani",
    "visual": {
-    "tipo": "dibujo",
-    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><circle cx=\"0\" cy=\"-120\" r=\"50\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,100 Q-80,0 0,0 Q80,0 80,100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-60,-160 Q0,-220 60,-160\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "tipo": "icono",
+    "icono": "personaje",
     "etiqueta": "YASMANI"
    }
   },
@@ -164,6 +164,24 @@
   },
   {
    "escena": 2,
+   "ancla": "Yasmani",
+   "visual": {
+    "tipo": "icono",
+    "icono": "personaje",
+    "etiqueta": "YASMANI"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Staff Only",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "STAFF ONLY"
+   }
+  },
+  {
+   "escena": 2,
    "ancla": "caja fuerte",
    "visual": {
     "tipo": "icono",
@@ -177,7 +195,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "5853",
-    "etiqueta": "5853"
+    "etiqueta": "CÓDIGO"
    }
   },
   {
@@ -193,8 +211,11 @@
    "escena": 3,
    "ancla": "Marbelle Hotel",
    "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><rect x=\"-250\" y=\"50\" width=\"500\" height=\"200\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-200,50 V-150 M-100,50 V-150 M0,50 V-150 M100,50 V-150 M200,50 V-150\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><path d=\"M-250,-150 H250\" stroke=\"#3ff0ff\" stroke-width=\"8\" /></g>",
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "casa",
+    "personaje": true,
+    "accion": "andar",
     "etiqueta": "MARBELLE HOTEL"
    }
   },

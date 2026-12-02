@@ -30,7 +30,7 @@
     "objeto": "caja_fuerte",
     "personaje": true,
     "accion": "coger",
-    "etiqueta": "DECOR DISTRICT"
+    "etiqueta": "BUY THE TIP"
    }
   },
   {
@@ -97,7 +97,7 @@
     "tipo": "dato",
     "valor": "28000",
     "unidad": "$",
-    "etiqueta": "28.000 DÓLARES"
+    "etiqueta": "28,000 DÓLARES"
    }
   },
   {
@@ -116,7 +116,7 @@
     "tipo": "dato",
     "valor": "5000",
     "unidad": "$",
-    "etiqueta": "5.000 DÓLARES"
+    "etiqueta": "5,000 DÓLARES"
    }
   },
   {
@@ -125,7 +125,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "1632",
-    "etiqueta": "CÓDIGO"
+    "etiqueta": "CÓDIGO 1632"
    }
   },
   {
@@ -134,7 +134,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "0502",
-    "etiqueta": "CÓDIGO"
+    "etiqueta": "CÓDIGO 0502"
    }
   },
   {
@@ -143,7 +143,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "7256",
-    "etiqueta": "CÓDIGO"
+    "etiqueta": "CÓDIGO 7256"
    }
   },
   {
@@ -162,7 +162,16 @@
     "tipo": "dato",
     "valor": "28000",
     "unidad": "$",
-    "etiqueta": "28.000 DÓLARES"
+    "etiqueta": "28,000 DÓLARES"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Novak watch",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "RELOJ NOVAK"
    }
   },
   {
@@ -180,19 +189,16 @@
    "visual": {
     "tipo": "codigo",
     "valor": "5853",
-    "etiqueta": "CÓDIGO"
+    "etiqueta": "CÓDIGO 5853"
    }
   },
   {
    "escena": 3,
-   "ancla": "Marbelle Hotel",
+   "ancla": "ground floor safe",
    "visual": {
-    "tipo": "escena",
-    "fondo": "casa",
-    "objeto": "casa",
-    "personaje": true,
-    "accion": "andar",
-    "etiqueta": "HOTEL"
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
    }
   },
   {
@@ -212,7 +218,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "955214",
-    "etiqueta": "CÓDIGO"
+    "etiqueta": "CÓDIGO 955214"
    }
   },
   {
