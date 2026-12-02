@@ -352,14 +352,15 @@ function ajuste(e, t) {  // menú de ajustes: se baja hasta la opción y se camb
 const MW = 2805, MH = 3840;
 function mapa(e, t) {
   const v = e.visual || {}, t0 = e.t0, im = document.getElementById("mapa");
-  const px = (v.x || .5) * MW, py = (v.y || .5) * MH, z = ease((t - t0) / 1.1);
-  const s0 = 1080 / MW, s1 = 1.05 + .06 * ease((t - t0 - 1.1) / 4), sc = s0 + (s1 - s0) * z;
+  const px = (v.x || .5) * MW, py = (v.y || .5) * MH, z = ease((t - t0) / 2.2);
+  const s0 = 1080 / MW, s1 = 1.05 + .06 * ease((t - t0 - 2.2) / 5), sc = s0 + (s1 - s0) * z;
   const fx = MW / 2 + (px - MW / 2) * z, fy = MH / 2 + (py - MH / 2) * z, sy = 960 + (900 - 960) * z;
   // sin salirse del póster (márgenes blancos): se recorta la cámara y la chincheta va donde caiga el sitio
   const M = 90, tx = Math.min(-M * sc, Math.max(1080 - (MW - M) * sc, 540 - fx * sc)), ty = Math.min(-M * sc, Math.max(1920 - (MH - M) * sc, sy - fy * sc));
-  im.style.display = "block"; im.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
+  im.style.display = "block"; im.style.opacity = ease((t - t0) / .7).toFixed(3);  // entra fundiéndose, sin corte brusco
+  im.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
   const cx = px * sc + tx, cy = py * sc + ty;
-  const k = pop(t, t0 + 1.0, .45), pulso = ((t - t0) % 1.2) / 1.2;
+  const k = pop(t, t0 + 2.0, .5), pulso = ((t - t0) % 1.2) / 1.2;
   let s = `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><radialGradient id="vig" cx=".5" cy=".47" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/>
     <stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient></defs><linearGradient id="arriba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
     <rect width="1080" height="1920" fill="url(#vig)"/><rect width="1080" height="560" fill="url(#arriba)"/>`;
@@ -368,7 +369,7 @@ function mapa(e, t) {
     <path d="M0 0 C -14 -40 -62 -70 -62 -118 A 62 62 0 1 1 62 -118 C 62 -70 14 -40 0 0 Z" fill="#ff2f6d" stroke="#fff" stroke-width="8"/>
     <circle cx="0" cy="-118" r="24" fill="#fff"/></g>`;
   s += "</svg>";
-  if (t > t0 + 1.2 && v.sitio) { const kk = pop(t, t0 + 1.2, .35);
+  if (t > t0 + 2.3 && v.sitio) { const kk = pop(t, t0 + 2.3, .4);
     s += `<div style="position:absolute;left:${Math.max(40, Math.min(1040 - 700, cx - 350))}px;width:700px;top:${cy + 50}px;text-align:center;transform:scale(${kk})"><span style="display:inline-block;background:#fff;color:#14041f;
       font-family:'DejaVu Sans',sans-serif;font-weight:800;font-size:54px;padding:12px 34px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.5)">${v.sitio}</span></div>`; }
   return s;
@@ -397,7 +398,7 @@ window.render = function (t) {
   const zoom = 1 + 0.04 * ((t % 8) / 8) + 0.03 * ease((t - e.t0) / .5) * (1 - ease((t - e.t0 - .5) / 2));
   const tv = (ev.visual || {}).tipo, lleno = tv === "escena" || tv === "mapa" || (tv === "codigo" && (ev.visual || {}).fondo);
   if (tv !== "mapa") document.getElementById("mapa").style.display = "none";  // las escenas dibujadas ya traen su propio fondo
-  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + estudio(t) + "</div>") + visual(ev, t);
+  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>") + visual(ev, t);
   h += ruta(e, t);
   h += subtitulos(t) + `<div class="marca">${DATOS.marca || "@MANTKCLIPS"}</div>`;
   h += `<div class="barra" style="width:${Math.min(100, 100 * t / DATOS.duracion)}%"></div>`;

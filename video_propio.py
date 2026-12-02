@@ -115,7 +115,11 @@ def tiempos_beats(g, pal):
             if k is None or off + k >= len(pal): continue
             usados.add(k); out.append({"escena": i, "t": max(0.0, pal[off + k]["t0"] - 0.12), "visual": b["visual"]})
         off += len(ws)
-    return sorted(out, key=lambda x: x["t"])
+    out = sorted(out, key=lambda x: x["t"]); final = []
+    for b in out:  # el mapa necesita tiempo (zoom lento + chincheta): lo que caiga en sus 2,8 s siguientes se salta
+        if final and final[-1]["visual"].get("tipo") == "mapa" and final[-1]["escena"] == b["escena"] and b["t"] - final[-1]["t"] < 2.8: continue
+        final.append(b)
+    return final
 
 def main(ruta):
     g = json.loads(pathlib.Path(ruta).read_text(encoding="utf-8"))
