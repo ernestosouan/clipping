@@ -358,7 +358,8 @@ window.render = function (t) {
   // LO QUE SE OYE, SE VE: dentro de la escena manda la última imagen cuya palabra ya ha dicho la voz
   const ie = DATOS.escenas.indexOf(e), bs = (DATOS.beats || []).filter(b => b.escena === ie);
   const ib = bs.map(b => b.t <= t).lastIndexOf(true);
-  const ev = ib < 0 ? e : { ...e, visual: bs[ib].visual, icono: bs[ib].visual.icono || e.icono, t0: bs[ib].t, t1: ib + 1 < bs.length ? bs[ib + 1].t : e.t1 };
+  // antes de la primera palabra con imagen se ve ya esa primera imagen (no un decorado que no pinta nada)
+  const ev = ib < 0 && bs.length ? { ...e, visual: bs[0].visual, icono: bs[0].visual.icono || e.icono, t1: bs.length > 1 ? bs[1].t : e.t1 } : ib < 0 ? e : { ...e, visual: bs[ib].visual, icono: bs[ib].visual.icono || e.icono, t0: bs[ib].t, t1: ib + 1 < bs.length ? bs[ib + 1].t : e.t1 };
   const k = ease((t - e.t0) / .35);
   const zoom = 1 + 0.04 * ((t % 8) / 8) + 0.03 * ease((t - e.t0) / .5) * (1 - ease((t - e.t0 - .5) / 2));
   const tv = (ev.visual || {}).tipo, lleno = tv === "escena" || (tv === "codigo" && (ev.visual || {}).fondo);  // las escenas dibujadas ya traen su propio fondo

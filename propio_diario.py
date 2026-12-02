@@ -15,7 +15,7 @@ VISUALES = ("icono", "dato", "lugar", "lista", "comparacion", "codigo", "dibujo"
 FONDOS = ["casa", "interior", "calle", "playa", "muelle", "bosque", "cueva", "tienda", "garaje", "tejado"]
 FORMATOS = [  # patrón de @d3trasdelmundo (dic 2026): lo que se puede HACER con premio concreto arrasa; las curiosidades sueltas no
     "«Ruta a un premio»: un premio concreto (dinero con cifra, arma, coche o objeto único) y los pasos EXACTOS para conseguirlo en 4-6 pasos: sitio, por dónde entrar sin que te vean, código, qué coger; y un detalle misterioso por el camino",
-    "«Ajustes que arreglan un problema» (3-4 ajustes con el menú exacto, p. ej. «por esto chocas tanto: 4 ajustes para conducir mejor»)",
+    "«Ajustes que arreglan un problema» (3-4 ajustes del MENÚ de opciones con su nombre exacto, p. ej. «por esto chocas tanto: 4 ajustes para conducir mejor»); SOLO si las fuentes traen ajustes reales del menú: si no, haz una «Ruta a un premio»",
     "«Misión o lugar secreto con premio», contado como mini historia con intriga (qué pasa, qué tienes que hacer) y el premio con cifra al final",
     "«Ruta a un premio» (dinero, coche o arma gratis), con los pasos exactos y algún código o truco para no cruzarte con nadie"]
 
@@ -135,6 +135,8 @@ def sanear_svg(svg):
         if el.tag not in SVG_ETIQUETAS or (el.text or "").strip(): return None
         for k, v in list(el.attrib.items()):
             if k not in SVG_ATRIBUTOS or not re.fullmatch(r"[#\w\s.,()\-]{1,3000}", v) or re.search(r"url|script|expression", v, re.I): del el.attrib[k]
+        if el.tag != "g" and "stroke" not in el.attrib and el.attrib.get("fill", "") not in ("none", ""):  # contorno cartoon siempre
+            el.attrib["stroke"] = "#14041f"; el.attrib["stroke-width"] = "8"; el.attrib["stroke-linejoin"] = "round"
     return "".join(ET.tostring(h, encoding="unicode") for h in raiz)
 
 def arte(g):
@@ -242,6 +244,9 @@ Visuales posibles:
 - {{"tipo": "codigo", "valor": "7304", "etiqueta": "..."}} para un código (ancla = el código).
 - {{"tipo": "ajuste", "menu": "...", "opcion": "...", "valor": "..."}} para un ajuste del menú.
 - {{"tipo": "lugar", "texto": "NOMBRE DEL SITIO"}} cuando se dice un nombre de lugar del mapa sin más detalle.
+Los dibujos SOLO para cosas físicas concretas que se pueden dibujar (un submarino, un club, una tarjeta, una pantalla, un cuchillo);
+NUNCA para ideas abstractas (amigo, sin armas, bloqueado, sigilo, rápido): ahí usa un icono, una escena o nada.
+No hagas beats para «GTA 6», números de capítulo ni la escena final (la de «Envíaselo…»).
 Etiquetas en el idioma del texto, en MAYÚSCULAS. No repitas el mismo visual en beats seguidos.
 Responde SOLO con JSON: {{"beats": [...]}}
 ESCENAS:
@@ -255,6 +260,7 @@ ESCENAS:
     for b in r.get("beats") or []:
         try: i = int(b.get("escena")); e = g["escenas"][i]
         except (ValueError, TypeError, IndexError): continue
+        if i == len(g["escenas"]) - 1 or re.fullmatch(r"(gta ?(6|vi)|cap[ií]tulo \w+|chapter \w+)", norm(b.get("ancla", ""))): continue
         v, ancla = b.get("visual") if isinstance(b.get("visual"), dict) else {}, str(b.get("ancla", "")).strip()
         if not ancla or norm(ancla) not in norm(e.get("texto", "")) or v.get("tipo") not in VISUALES: continue
         t = v["tipo"]
@@ -262,7 +268,7 @@ ESCENAS:
         if t == "dibujo":
             nombre = re.sub(r"[^a-z0-9ñáéíóú ]", "", str(v.get("nombre", "")).lower()).strip()[:40]
             svg = sanear_svg(v.get("svg")) if v.get("svg") else libreria.get(nombre)
-            if not svg: continue
+            if not svg or (v.get("svg") and svg.count("<") - svg.count("</") < 5): continue  # dibujos con poco detalle no valen
             if nombre and nombre not in libreria and v.get("svg"): libreria[nombre] = svg; nuevos += 1
             v = {"tipo": "dibujo", "svg": svg, "etiqueta": v.get("etiqueta", "")}
         if t == "escena":
@@ -313,7 +319,7 @@ VISUAL de cada escena (lo que se ve tiene que EXPLICAR lo que se dice; usa varie
 - {{"tipo": "icono", "etiqueta": "2-4 PALABRAS"}} → una sola cosa (usa el "icono" de la escena).
 Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
 {{"tema": "frase corta que identifique el tema para no repetirlo", "fuente": "url de la fuente principal usada",
-  "titulo": "titular 40-80 caracteres con el premio y la cifra, estilo «GTA 6: 70.000 $ y una sala secreta en la casa del lago», sin emojis",
+  "titulo": "titular 40-80 caracteres que diga EXACTAMENTE lo que hay en el vídeo (nada de prometer «ajustes» si son consejos), con el premio y la cifra, estilo «GTA 6: 70.000 $ y una sala secreta en la casa del lago», sin emojis",
   "pregunta": "pregunta corta para comentar, estilo «¿Habías entrado ya en esa casa?»",
   "hashtags": "#gta6 #gtavi + 3 hashtags de nicho (5 en total)",
   "escenas": [{{"tipo": "titulo", "texto": "lo que dice la voz", "rotulo": "TEXTO EN PANTALLA MAYÚSCULAS (máx. 6 palabras)", "icono": "mando"}},

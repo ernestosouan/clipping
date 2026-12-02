@@ -1,0 +1,119 @@
+{
+ "tema": "ajustes control capitulo 4",
+ "fuente": "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
+ "titulo": "GTA 6: 4 trucos para no fallar en las misiones del Capítulo 4",
+ "pregunta": "¿Cuál de estas misiones de sigilo te costó más?",
+ "hashtags": "#gta6 #gtavi #gta6tips #gta6guide #vicecity",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6, el Capítulo 4 tiene cuatro momentos donde casi todo el mundo falla, y con estos trucos los pasas a la primera.",
+   "rotulo": "4 TRUCOS PARA EL CAPÍTULO 4",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "mando",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "AJUSTES GTA 6"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 4,
+   "texto": "Primero, para ganar el combate en la jaula de Ajax Gym: no pegues a lo loco. Esquiva con Equis o A y contraataca con Cuadrado o Equis mientras el rival se recupera.",
+   "rotulo": "GANA EN LA JAULA FÁCIL",
+   "icono": "personaje",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "personaje",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "COMBATE AJAX GYM"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 4,
+   "texto": "Segundo, en el aeropuerto, pulsa Círculo o B para agacharte y moverte por la derecha del edificio; si vas de pie, los trabajadores te detectarán y fallarás el robo.",
+   "rotulo": "SIGILO EN EL AEROPUERTO",
+   "icono": "policia",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "avion",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "SIGILO AEROPUERTO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 4,
+   "texto": "Tercero, al preparar el botín en la sala de planificación, usa Triángulo o Y para meter los fajos en las bolsas rápidamente hasta que la escena termine.",
+   "rotulo": "EMPAQUETA EL DINERO",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "dinero",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "EMPAQUETA DINERO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 4,
+   "texto": "Y para infiltrarte en seguridad, activa la alarma de incendios tras la recepción; tendrás noventa segundos para subir al despacho antes de que llegue el equipo de rescate.",
+   "rotulo": "USA LA ALARMA",
+   "icono": "movil",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "svg": "<rect x=\"-40\" y=\"-60\" width=\"80\" height=\"120\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-20\" y=\"-40\" width=\"40\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"25\" r=\"20\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" />",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "ALARMA 90 SEG"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que siempre la lía en las misiones de sigilo.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "movil",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "ENVÍALO AHORA"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "when an opponent starts to swing dodge with x on playstation or a on xbox",
+  "2": "crouch with circle on playstation or b on xbox and go southwest along the right side of the building",
+  "3": "pick up bundles from the pile and use triangle on playstation or y on xbox to put them in the bags",
+  "4": "andrea gives you about 90 seconds before fire and rescue arrives so don t spend that window testing the shared desks"
+ },
+ "caption": "GTA 6: 4 trucos para no fallar en las misiones del Capítulo 4\n\n¿Cuál de estas misiones de sigilo te costó más? Te leo 👇\n\nEn GTA 6, el Capítulo 4 tiene cuatro momentos donde casi todo el mundo falla, y con estos trucos los pasas a la primera. Primero, para ganar el combate en la jaula de Ajax Gym: no pegues a lo loco. Esquiva con Equis o A y contraataca con Cuadrado o Equis mientras el rival se recupera. Segundo, en el aeropuerto, pulsa Círculo o B para agacharte y moverte por la derecha del edificio; si vas de pie, los trabajadores te detectarán y fallarás el robo. Tercero, al preparar el botín en la sala de planificación, usa Triángulo o Y para meter los fajos en las bolsas rápidamente hasta que la escena termine. Y para infiltrarte en seguridad, activa la alarma de incendios tras la recepción; tendrás noventa segundos para subir al despacho antes de que llegue el equipo de rescate. Envíaselo a ese amigo que siempre la lía en las misiones de sigilo.\n\n#gta6 #gtavi #gta6tips #gta6guide #vicecity",
+ "id": "propio-20261202-337",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
+  "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d",
+  "https://www.gtaboom.com/gta-6-fully-catered-walkthrough-e13b",
+  "https://www.gtaboom.com/gta-6-delivery-method-walkthrough-6aaa",
+  "https://www.gtaboom.com/gta-6-power-play-walkthrough-c1cb",
+  "https://www.gtaboom.com/gta-6-dirty-work-walkthrough-7bf8",
+  "https://www.gtaboom.com/gta-6-close-surveillance-walkthrough-367c"
+ ]
+}

@@ -13,4 +13,6 @@ for vid in sys.argv[1:]:
         print(" -", e.get("icono"), v.get("tipo"), v.get("valor", ""), v.get("etiqueta", ""))
     ruta.write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     mp4 = video_propio.main(str(ruta))
-    p.subir(mp4, f"clips/propios/{vid}.mp4"); print("sustituido:", vid)
+    p.subir(mp4, f"clips/propios/{vid}.mp4")
+    if g.get("caption"): p.sb("PATCH", f"clips?klap_project_id=eq.{vid}", json={"titulo": g["caption"][:2000]})
+    print("sustituido:", vid)
