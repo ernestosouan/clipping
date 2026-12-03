@@ -1,0 +1,214 @@
+{
+ "tema": "relojes de lujo coleccionables de GTA 6 parte 2",
+ "fuente": "https://gta6info.com/wiki/Luxury_Watches",
+ "titulo": "GTA 6: consigue 3 relojes de lujo gratis en estas guaridas de bandas",
+ "pregunta": "¿Cuántos relojes de lujo tienes ya en el inventario?",
+ "portada": "RELOJES DE LUJO GRATIS",
+ "hashtags": "#gta6 #gtavi #leonida #secretosgta6 #gtaviguia",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 hay 34 relojes de lujo y te los llevas gratis sin gastar un dólar. Esta es la segunda parte de la guía para completar tu colección.",
+   "rotulo": "34 RELOJES DE LUJO GRATIS",
+   "icono": "reloj",
+   "visual": {
+    "tipo": "dato",
+    "valor": "34",
+    "unidad": "RELOJES",
+    "etiqueta": "COLECCIÓN COMPLETA"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "Primero, el Crowex Octane Orca. Ve a la bolera Kingpin Bowling en Port Gellhorn. Lo verás en la mesita de la oficina del sureste. El código de la caja fuerte es el 0300.",
+   "rotulo": "CROWEX OCTANE ORCA",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "0300",
+    "fondo": "interior",
+    "objeto": "caja_fuerte",
+    "etiqueta": "BOLERA KINGPIN"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "El segundo es el Crowex Octane Midas. Está en el almacén Leonida Carrier Warehouse, sobre el escritorio junto a la caja fuerte. Usa bombas lapa de Ammu-Nation para abrirlas fácilmente.",
+   "rotulo": "CROWEX OCTANE MIDAS",
+   "icono": "casa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "garaje",
+    "svg": "<g><rect x=\"-50\" y=\"-70\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-20\" r=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-50\" y1=\"30\" x2=\"50\" y2=\"30\" stroke=\"#3ff0ff\" stroke-width=\"12\" /></g>",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "BOMBA LAPA"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "Por último, el B&G Ark Royal Ashore de oro blanco y zafiros. Búscalo en Saber Shipping Facility, sobre la mesa de la oficina. Ten cuidado al salir porque te subirá el nivel de búsqueda.",
+   "rotulo": "BG ARK ROYAL ASHORE",
+   "icono": "tesoro",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "reloj",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "ORO Y ZAFIROS"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que todavía no tiene ni un reloj de marca en el inventario.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "ENVÍA A TU AMIGO"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "está en kingpin bowling la bolera en port gellhorn condado de kelly",
+  "2": "está en el almacén leonida carrier warehouse encima del escritorio al lado de la caja fuerte",
+  "3": "está en saber shipping facility sobre la mesa de la oficina"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "34 relojes",
+   "visual": {
+    "tipo": "dato",
+    "valor": "34",
+    "unidad": "RELOJES",
+    "etiqueta": "34 RELOJES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "un dólar",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "GRATIS"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "tu colección",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "COLECCIÓN"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Octane Orca",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "OCTANE ORCA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "la mesita",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"50\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-160\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"130\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"90\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"15\" fill=\"#ffffff\" fill-opacity=\"0.2\" stroke=\"none\" /><circle cx=\"-170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "MESITA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "0300",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "0300",
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Octane Midas",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "OCTANE MIDAS"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Leonida Carrier Warehouse",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-100\" width=\"400\" height=\"200\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-200 -100 L0 -200 L200 -100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"80\" height=\"100\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-200\" y1=\"0\" x2=\"200\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "ALMACÉN"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "bombas lapa",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"15\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-80 -20 L80 -20 M-80 20 L80 20\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "BOMBA LAPA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Ark Royal Ashore",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "ARK ROYAL"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Saber Shipping Facility",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-250\" y=\"50\" width=\"500\" height=\"80\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-150\" y=\"-100\" width=\"100\" height=\"150\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"50\" y=\"-120\" width=\"100\" height=\"170\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-250 130 Q0 230 250 130\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"8\" /></g>",
+    "etiqueta": "PUERTO"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "nivel de búsqueda",
+   "visual": {
+    "tipo": "icono",
+    "icono": "estrella",
+    "etiqueta": "BUSCADO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Port Gellhorn",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "PORT GELLHORN",
+    "x": 0.306,
+    "y": 0.3575
+   }
+  }
+ ],
+ "encargo": "relojes-2",
+ "caption": "GTA 6: consigue 3 relojes de lujo gratis en estas guaridas de bandas\n\n¿Cuántos relojes de lujo tienes ya en el inventario? Te leo 👇\n\nEn GTA 6 hay 34 relojes de lujo y te los llevas gratis sin gastar un dólar. Esta es la segunda parte de la guía para completar tu colección. Primero, el Crowex Octane Orca. Ve a la bolera Kingpin Bowling en Port Gellhorn. Lo verás en la mesita de la oficina del sureste. El código de la caja fuerte es el 0300. El segundo es el Crowex Octane Midas. Está en el almacén Leonida Carrier Warehouse, sobre el escritorio junto a la caja fuerte. Usa bombas lapa de Ammu-Nation para abrirlas fácilmente. Por último, el B&G Ark Royal Ashore de oro blanco y zafiros. Búscalo en Saber Shipping Facility, sobre la mesa de la oficina. Ten cuidado al salir porque te subirá el nivel de búsqueda. Envíaselo a ese amigo que todavía no tiene ni un reloj de marca en el inventario.\n\n#gta6 #gtavi #leonida #secretosgta6 #gtaviguia",
+ "id": "propio-20261203-6814",
+ "idioma": "es",
+ "fuentes": [
+  "https://gta6info.com/wiki/Luxury_Watches",
+  "https://gta6info.com/wiki/Luxury_Watches",
+  "https://leonipedia.com/guides/luxury-watches/"
+ ]
+}

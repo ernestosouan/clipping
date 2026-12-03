@@ -1,0 +1,232 @@
+{
+ "tema": "relojes de lujo coleccionables de GTA 6 parte 2",
+ "fuente": "https://gta6info.com/wiki/Luxury_Watches",
+ "titulo": "GTA 6: Get 3 luxury watches for free at these gang hideouts",
+ "pregunta": "How many luxury watches do you have in your inventory?",
+ "portada": "FREE LUXURY WATCHES",
+ "hashtags": "#gta6 #gtavi #leonidaguide #gtasecrets #gta6leaks",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "There are 34 luxury watches in GTA 6 and you can snag them for free without spending a single dollar. This is part two of the guide to finishing your collection.",
+   "rotulo": "34 FREE LUXURY WATCHES",
+   "icono": "reloj",
+   "visual": {
+    "tipo": "dato",
+    "valor": "34",
+    "unidad": "WATCHES",
+    "etiqueta": "FULL COLLECTION"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "First, the Crowex Octane Orca. Head over to Kingpin Bowling in Port Gellhorn. You'll spot it on the side table in the southeast office. The safe code is 0300.",
+   "rotulo": "CROWEX OCTANE ORCA",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "0300",
+    "fondo": "interior",
+    "objeto": "caja_fuerte",
+    "etiqueta": "KINGPIN BOWLING"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "The second one is the Crowex Octane Midas. It's located at the Leonida Carrier Warehouse, right on the desk next to the safe. Use sticky bombs from Ammu-Nation to pop them open easily.",
+   "rotulo": "CROWEX OCTANE MIDAS",
+   "icono": "casa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "garaje",
+    "svg": "<g><rect x=\"-50\" y=\"-70\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-20\" r=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-50\" y1=\"30\" x2=\"50\" y2=\"30\" stroke=\"#3ff0ff\" stroke-width=\"12\" /></g>",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "STICKY BOMB"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "Finally, the B and G Ark Royal Ashore in white gold and sapphires. Look for it at the Saber Shipping Facility, on the office desk. Be careful on your way out because your wanted level will spike.",
+   "rotulo": "BG ARK ROYAL ASHORE",
+   "icono": "tesoro",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "reloj",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "GOLD AND SAPPHIRES"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Send this to that friend who still doesn't have a single designer watch in their inventory.",
+   "rotulo": "SEND THIS TO THAT FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SEND TO YOUR FRIEND"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "está en kingpin bowling la bolera en port gellhorn condado de kelly",
+  "2": "está en el almacén leonida carrier warehouse encima del escritorio al lado de la caja fuerte",
+  "3": "está en saber shipping facility sobre la mesa de la oficina"
+ },
+ "encargo": "relojes-2",
+ "caption": "GTA 6: Get 3 luxury watches for free at these gang hideouts\n\nHow many luxury watches do you have in your inventory? Tell me 👇\n\nThere are 34 luxury watches in GTA 6 and you can snag them for free without spending a single dollar. This is part two of the guide to finishing your collection. First, the Crowex Octane Orca. Head over to Kingpin Bowling in Port Gellhorn. You'll spot it on the side table in the southeast office. The safe code is 0300. The second one is the Crowex Octane Midas. It's located at the Leonida Carrier Warehouse, right on the desk next to the safe. Use sticky bombs from Ammu-Nation to pop them open easily. Finally, the B and G Ark Royal Ashore in white gold and sapphires. Look for it at the Saber Shipping Facility, on the office desk. Be careful on your way out because your wanted level will spike. Send this to that friend who still doesn't have a single designer watch in their inventory.\n\n#gta6 #gtavi #leonidaguide #gtasecrets #gta6leaks",
+ "id": "propio-20261203-6814-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://gta6info.com/wiki/Luxury_Watches",
+  "https://gta6info.com/wiki/Luxury_Watches",
+  "https://leonipedia.com/guides/luxury-watches/"
+ ],
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "34",
+   "visual": {
+    "tipo": "dato",
+    "valor": "34",
+    "unidad": "",
+    "etiqueta": "34 RELOJES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "luxury watches",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "RELOJES DE LUJO"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "free",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "GRATIS"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "collection",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "COLECCIÓN"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Octane Orca",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "OCTANE ORCA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "side table",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"50\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-160\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"130\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"90\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"15\" fill=\"#ffffff\" fill-opacity=\"0.2\" stroke=\"none\" /><circle cx=\"-170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "MESA AUXILIAR"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "0300",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "0300",
+    "etiqueta": "CLAVE SEGURIDAD"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Octane Midas",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "OCTANE MIDAS"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Carrier Warehouse",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-100\" width=\"400\" height=\"200\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-200 -100 L0 -200 L200 -100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"80\" height=\"100\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-200\" y1=\"0\" x2=\"200\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "ALMACÉN"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "safe",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "sticky bombs",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"15\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-80 -20 L80 -20 M-80 20 L80 20\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "BOMBAS ADHESIVAS"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Ark Royal",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "ARK ROYAL"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Shipping Facility",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-250\" y=\"50\" width=\"500\" height=\"80\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-150\" y=\"-100\" width=\"100\" height=\"150\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"50\" y=\"-120\" width=\"100\" height=\"170\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-250 130 Q0 230 250 130\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"8\" /></g>",
+    "etiqueta": "INSTALACIÓN"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "wanted level",
+   "visual": {
+    "tipo": "icono",
+    "icono": "estrella",
+    "etiqueta": "NIVEL DE BÚSQUEDA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Port Gellhorn",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "PORT GELLHORN",
+    "x": 0.306,
+    "y": 0.3575
+   }
+  }
+ ]
+}
