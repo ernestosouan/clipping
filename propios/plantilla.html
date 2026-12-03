@@ -391,7 +391,8 @@ function subtitulos(t) {
 // PORTADA (miniatura): fondo neón, titular enorme, la cifra o el objeto protagonista y «PARTE n/N» si es una serie
 window.portada = function () {
   const P = DATOS.portada || {}, t = 2.2;
-  let h = `<div style="position:absolute;inset:0;transform:scale(1.08);transform-origin:540px 900px">` + fondo(t) + "</div>";
+  const vp = DATOS.marca === "@CLIPSMANTKEN";
+  let h = `<div style="position:absolute;inset:0;transform:scale(1.08)${vp ? " scaleX(-1)" : ""};transform-origin:540px 900px;${vp ? "filter:hue-rotate(250deg) saturate(1.15);" : ""}">` + fondo(t) + "</div>";
   h += `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><radialGradient id="pv" cx=".5" cy=".5" r=".6"><stop offset=".5" stop-color="#000" stop-opacity="0"/>
         <stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#pv)"/></svg>`;
   if (P.valor) {
@@ -420,7 +421,9 @@ window.render = function (t) {
   const zoom = 1 + 0.04 * ((t % 8) / 8) + 0.03 * ease((t - e.t0) / .5) * (1 - ease((t - e.t0 - .5) / 2));
   const tv = (ev.visual || {}).tipo, lleno = tv === "escena" || tv === "mapa" || (tv === "codigo" && (ev.visual || {}).fondo);
   if (tv !== "mapa") document.getElementById("mapa").style.display = "none";  // las escenas dibujadas ya traen su propio fondo
-  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom});transform-origin:540px 900px">` + fondo(t) + "</div>") + visual(ev, t);
+  // versión inglesa con otra estética (ciudad en espejo y paleta turquesa/naranja): Instagram marcaba como «no original» el mismo vídeo en las dos cuentas
+  const variante = DATOS.marca === "@CLIPSMANTKEN" ? "filter:hue-rotate(250deg) saturate(1.15);" : "", espejo = variante ? " scaleX(-1)" : "";
+  let h = (lleno ? "" : `<div style="position:absolute;inset:0;transform:scale(${zoom})${espejo};transform-origin:540px 900px;${variante}">` + fondo(t) + "</div>") + visual(ev, t);
   h += `<div class="rotulo" style="opacity:${k};transform:translateY(${(1 - k) * 40}px)">${e.rotulo || ""}</div>`;
   h += ruta(e, t);
   h += subtitulos(t) + `<div class="marca">${DATOS.marca || "@MANTKCLIPS"}</div>`;
