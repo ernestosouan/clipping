@@ -177,8 +177,9 @@ def main():
                 texto = plantilla.replace("{titulo}", titulo)
                 try: portada = bajar(c.get("portada") or c["mp4_url"].rsplit(".", 1)[0] + ".jpg")  # la de la fábrica va al lado del vídeo
                 except Exception: portada = None
-                if red == "youtube":  # título corto + descripción con el texto completo de la campaña
-                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo, f"clip-{c['id']}-{red}", priv, descripcion=texto, portada=portada)
+                if red == "youtube":  # título corto (solo la primera línea) + descripción con el texto completo
+                    titulo_yt = next((l.strip() for l in titulo.splitlines() if l.strip() and not l.strip().startswith("@")), titulo)[:95]
+                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo_yt, f"clip-{c['id']}-{red}", priv, descripcion=texto, portada=portada)
                 else:
                     code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv,
                                       marca=marca and int(cr.get("prioridad") or 5) >= 3, portada=portada)  # relleno sin pago (prioridad < 3): sin «Paid partnership», que hace a TikTok silenciar la música
