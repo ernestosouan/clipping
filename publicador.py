@@ -144,7 +144,7 @@ def main():
                 h_local = _dt2.datetime.now(_ZI(ajuste("zona_horaria", "Europe/Madrid"))).hour
             except Exception: h_local = 0
             rescate = tipo == "clips" and hechas == 0 and h_local >= int(ajuste("hora_rescate", "21"))
-            candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=100&select=*,videos(creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad,en_espera,permiso_tipo))")
+            candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=100&select=*,videos(creador_id,creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad,en_espera,permiso_tipo))")
             # Reparto del cupo: primero las campañas de más prioridad (las que pagan por CPM), luego el contenido de relleno
             candidatos.sort(key=lambda c: (-(((c.get("videos") or {}).get("creadores") or {}).get("prioridad") or 5), -float(c.get("viralidad") or 0)))
             if rescate:  # en el rescate, antes que nada un clip del idioma de esta cuenta (y de una campaña que pague esta red)
@@ -157,6 +157,8 @@ def main():
             for c in candidatos:
                 if en_pasada >= por_pasada: break
                 cr = ((c.get("videos") or {}).get("creadores") or {})
+                if red == "instagram" and str((c.get("videos") or {}).get("creador_id")) not in [x.strip() for x in (ajuste("instagram_solo_creadores", "11") or "11").split(",")]:
+                    continue  # Instagram: solo vídeos propios (originales); los clips de streamers hundían el alcance de las cuentas
                 if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
                 if cr.get("en_espera"): continue  # la campaña no admite envíos ahora (límite de clips): se guarda sin publicar
                 if (cr.get("permiso_tipo") == "propio") != (tipo == "propios"): continue  # cada tipo en sus horas
@@ -204,6 +206,7 @@ def revisar_cupo():
             cuentas = {por_idioma.get(cr.get("idioma") or "es") or por_idioma.get("es") or ""}
             if cr.get("version_idioma") and por_idioma.get(cr["version_idioma"]): cuentas.add(por_idioma[cr["version_idioma"]])  # su versión traducida
             for red in (set(redes) if not ra else {x.strip() for x in ra.split(",")} & set(redes)):
+                if red == "instagram": continue  # en Instagram ya no van clips de campañas (solo propios)
                 for cuenta in cuentas: activas.add((cuenta, red))
         if not activas: return
         def hechas(cuenta, red):
