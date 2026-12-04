@@ -315,17 +315,26 @@ ESCENAS:
     print(f"beats: {len(beats)} imágenes sincronizadas con la voz | dibujos nuevos en la librería: {nuevos}")
     return g
 
+def serie_de(x):
+    return x.get("serie") or re.sub(r"-\d+$", "", str(x.get("id", "")))
+
 def siguiente_encargo():
-    """Series pedidas a mano (ajustes.propios_encargos): [{"id", "tema", "indicaciones", "hechos", "fuentes", "hecho": false}]."""
+    """Series pedidas a mano (ajustes.propios_encargos): [{"id", "serie"?, "tema", "indicaciones", "hechos", "fuentes", "hecho": false}].
+    Si hay varias series a medias se intercalan (A, B, A, B…): toca la siguiente serie después de la última usada, y de ella su parte más baja."""
     try: lista = json.loads(ajuste("propios_encargos", "[]") or "[]")
     except ValueError: return None
-    return next((x for x in lista if not x.get("hecho")), None)
+    pendientes = [x for x in lista if not x.get("hecho")]
+    if not pendientes: return None
+    series = list(dict.fromkeys(serie_de(x) for x in pendientes))  # en el orden en que se encargaron
+    ultima = ajuste("propios_ultima_serie", "") or ""
+    orden = sorted(series, key=lambda s_: (s_ == ultima, series.index(s_)))  # la última usada va al final
+    return next(x for x in pendientes if serie_de(x) == orden[0])
 
 def marcar_encargo(eid):
     try: lista = json.loads(ajuste("propios_encargos", "[]") or "[]")
     except ValueError: return
     for x in lista:
-        if x.get("id") == eid: x["hecho"] = True
+        if x.get("id") == eid: x["hecho"] = True; poner("propios_ultima_serie", serie_de(x))
     poner("propios_encargos", json.dumps(lista, ensure_ascii=False))
 
 def guion_nuevo(hechos, n=0):

@@ -144,7 +144,7 @@ def main():
                 h_local = _dt2.datetime.now(_ZI(ajuste("zona_horaria", "Europe/Madrid"))).hour
             except Exception: h_local = 0
             rescate = tipo == "clips" and hechas == 0 and h_local >= int(ajuste("hora_rescate", "21"))
-            candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc&limit=100&select=*,videos(creador_id,creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad,en_espera,permiso_tipo))")
+            candidatos = sb("GET", "clips?estado=eq.LISTO&order=viralidad.desc,id.asc&limit=100&select=*,videos(creador_id,creadores(activo,permiso_caduca,reglas,plantilla_caption,plantilla_caption_version,redes_aceptadas,idioma,prioritaria_hasta,prioridad,en_espera,permiso_tipo))")
             # Reparto del cupo: primero las campañas de más prioridad (las que pagan por CPM), luego el contenido de relleno
             candidatos.sort(key=lambda c: (-(((c.get("videos") or {}).get("creadores") or {}).get("prioridad") or 5), -float(c.get("viralidad") or 0)))
             if rescate:  # en el rescate, antes que nada un clip del idioma de esta cuenta (y de una campaña que pague esta red)
