@@ -86,7 +86,9 @@ def autoclip(*args):
     try: out = json.loads(r.stdout) if r.stdout.strip() else {}
     except ValueError: out = {}
     if r.returncode != 0 or (isinstance(out, dict) and out.get("ok") is False):
-        raise RuntimeError(f"autoclip {args[0]} falló ({r.returncode}): {(out.get('error') if isinstance(out, dict) else '') or r.stderr[-800:]}")
+        err = "\n".join(l for l in r.stderr.splitlines() if l.strip() and "SyncHttpxClientWrapper" not in l and "Exception ignored" not in l)
+        print(f"autoclip {args[0]} falló ({r.returncode}):", ((out.get('error') if isinstance(out, dict) else '') or err)[-3000:], (r.stdout or "")[-1500:])
+        raise RuntimeError(f"autoclip {args[0]} falló ({r.returncode}): {(out.get('error') if isinstance(out, dict) else '') or err[-280:]}")
     return out
 
 def elegir_modelo():
@@ -806,6 +808,7 @@ def main():
                 sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "CLIPS_LISTOS", "motivo": resumen[:300]}); hechos += 1
         except Exception as e:
             fatal = str(e).startswith(("NECESITA_ARCHIVO", "NECESITA_NAVEGADOR", "BLOQUEO_PLATAFORMA")) or (v.get("intentos") or 0) >= 2
+            print(f"vídeo {v['id']}: {'ERROR' if fatal else 'reintento'}: {str(e)[:500]}")
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if fatal else "APROBADO", "motivo": str(e)[:300]})
 
 if __name__ == "__main__": main()
