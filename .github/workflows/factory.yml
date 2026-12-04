@@ -36,6 +36,20 @@ jobs:
           find backend/prompt -name '*.txt' -exec sh -c 'printf "\n\n【输出语言 / OUTPUT LANGUAGE】所有标题、推荐理由和文字必须使用英语，绝对不要使用中文。Write every title, reason and text in natural, factual ENGLISH (the campaigns require English). No exaggerated hooks, no made-up facts. Never write in Chinese or Spanish.\n" >> "$1"' _ {} \;
           python "$GITHUB_WORKSPACE/preparar_prompts.py" backend/prompt || true
           pip install -q -r requirements.txt && pip install -q --no-deps . && pip install -q faster-whisper nudenet
+      - name: Diagnóstico del modelo (temporal)
+        if: steps.hay.outputs.autoclip == 'si'
+        env: {AUTOCLIP_API_KEY: "${{ secrets.LLM_API_KEY }}", AUTOCLIP_DATA_DIR: "${{ github.workspace }}/ac-data"}
+        run: |
+          pip list 2>/dev/null | grep -iE "^(openai|httpx|httpcore|anyio|certifi|h11) " || true
+          python -c "
+          import logging,os; logging.basicConfig(level=logging.INFO)
+          from pathlib import Path
+          from backend.services.local_runner import configure_environment, configure_llm, LLMOverride
+          configure_environment(Path(os.environ['AUTOCLIP_DATA_DIR']))
+          k=os.environ.get('AUTOCLIP_API_KEY',''); print('clave:', len(k), 'caracteres, empieza por', k[:2])
+          try: print(configure_llm(LLMOverride(provider='openai', model='gemini-flash-lite-latest', base_url='https://generativelanguage.googleapis.com/v1beta/openai/', api_key=None)))
+          except Exception as e: print('ERROR', e)
+          " 2>&1 | tail -40 || true
       - uses: actions/cache@v4
         if: steps.hay.outputs.autoclip == 'si'
         with: {path: ac-data/whisper-models, key: whisper-models-v2}
