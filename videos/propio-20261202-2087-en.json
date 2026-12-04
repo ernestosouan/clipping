@@ -23,11 +23,11 @@
    "de": 3,
    "texto": "Step 1. Buy the tip from Yasmani in Little Cuba for 5,000 dollars. The Crowex Kaona spawns randomly in one of three jewelry stores in Decor District. The codes are Blanc and Giroux 1632, Covgari 0502, and Roval Jewelry 7256. Open it with the Snap Gun and take it. Sell it back to him for 28,000 dollars.",
    "rotulo": "CROWEX KAONA IN DECOR DISTRICT",
-   "icono": "dinero",
+   "icono": "caja_fuerte",
    "visual": {
     "tipo": "escena",
-    "fondo": "calle",
-    "objeto": "dinero",
+    "fondo": "tienda",
+    "objeto": "caja_fuerte",
     "personaje": true,
     "accion": "coger",
     "etiqueta": "BUY THE TIP"
@@ -59,7 +59,8 @@
     "tipo": "codigo",
     "valor": "955214",
     "fondo": "tejado",
-    "etiqueta": "ROOFTOP NOTE"
+    "objeto": "puerta",
+    "etiqueta": "HOTEL CODE 955214"
    }
   },
   {
@@ -96,7 +97,7 @@
     "tipo": "dato",
     "valor": "28000",
     "unidad": "$",
-    "etiqueta": "28,000 DOLLARS"
+    "etiqueta": "28.000 DÓLARES"
    }
   },
   {
@@ -105,16 +106,7 @@
    "visual": {
     "tipo": "icono",
     "icono": "reloj",
-    "etiqueta": "LUXURY WATCH"
-   }
-  },
-  {
-   "escena": 0,
-   "ancla": "follow this route",
-   "visual": {
-    "tipo": "icono",
-    "icono": "mapa",
-    "etiqueta": "ROUTE"
+    "etiqueta": "RELOJ DE LUJO"
    }
   },
   {
@@ -124,7 +116,7 @@
     "tipo": "dato",
     "valor": "5000",
     "unidad": "$",
-    "etiqueta": "TIP COST"
+    "etiqueta": "5.000 DÓLARES"
    }
   },
   {
@@ -133,7 +125,25 @@
    "visual": {
     "tipo": "codigo",
     "valor": "1632",
-    "etiqueta": "BLANC CODE"
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "0502",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "0502",
+    "etiqueta": "CÓDIGO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "7256",
+   "visual": {
+    "tipo": "codigo",
+    "valor": "7256",
+    "etiqueta": "CÓDIGO"
    }
   },
   {
@@ -142,25 +152,35 @@
    "visual": {
     "tipo": "dibujo",
     "svg": "<g><rect x=\"-110\" y=\"-70\" width=\"220\" height=\"60\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-110\" y=\"-10\" width=\"70\" height=\"110\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"40\" height=\"40\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-20,10 L-10,30\" stroke=\"#14041f\" stroke-width=\"8\" fill=\"none\" /><rect x=\"70\" y=\"-90\" width=\"30\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"-90\" width=\"30\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-110\" y1=\"-40\" x2=\"110\" y2=\"-40\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"10\" width=\"50\" height=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"40\" width=\"50\" height=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "SNAP GUN"
+    "etiqueta": "PISTOLA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "28,000 dollars",
+   "visual": {
+    "tipo": "dato",
+    "valor": "28000",
+    "unidad": "$",
+    "etiqueta": "28.000 DÓLARES"
    }
   },
   {
    "escena": 2,
-   "ancla": "Staff Only",
+   "ancla": "Novak watch",
    "visual": {
     "tipo": "icono",
-    "icono": "puerta",
-    "etiqueta": "STAFF ONLY"
+    "icono": "reloj",
+    "etiqueta": "RELOJ NOVAK"
    }
   },
   {
    "escena": 2,
-   "ancla": "the safe",
+   "ancla": "safe",
    "visual": {
     "tipo": "icono",
     "icono": "caja_fuerte",
-    "etiqueta": "SAFE"
+    "etiqueta": "CAJA FUERTE"
    }
   },
   {
@@ -169,36 +189,27 @@
    "visual": {
     "tipo": "codigo",
     "valor": "5853",
-    "etiqueta": "VAULT CODE"
+    "etiqueta": "CÓDIGO 5853"
    }
   },
   {
    "escena": 3,
-   "ancla": "Marbelle Hotel",
+   "ancla": "safe",
    "visual": {
     "tipo": "icono",
-    "icono": "casa",
-    "etiqueta": "HOTEL"
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
    }
   },
   {
    "escena": 3,
-   "ancla": "the roof",
+   "ancla": "roof",
    "visual": {
     "tipo": "escena",
     "fondo": "tejado",
     "personaje": true,
     "accion": "andar",
-    "etiqueta": "ROOF"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "old note",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><polygon points=\"-120,-150 80,-150 120,-110 120,150 -120,150\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><polyline points=\"80,-150 80,-110 120,-110\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-80\" y1=\"-60\" x2=\"80\" y2=\"-60\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"-80\" y1=\"-20\" x2=\"80\" y2=\"-20\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"-80\" y1=\"20\" x2=\"80\" y2=\"20\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"-80\" y1=\"60\" x2=\"80\" y2=\"60\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"-80\" y1=\"100\" x2=\"80\" y2=\"100\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"15\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
-    "etiqueta": "OLD NOTE"
+    "etiqueta": "TEJADO"
    }
   },
   {
@@ -207,7 +218,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "955214",
-    "etiqueta": "HOTEL CODE"
+    "etiqueta": "CÓDIGO"
    }
   },
   {

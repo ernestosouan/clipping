@@ -43,7 +43,7 @@
    "visual": {
     "tipo": "escena",
     "fondo": "garaje",
-    "svg": "<g><rect x=\"-60\" y=\"-80\" width=\"120\" height=\"160\" rx=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-30\" r=\"25\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-40,20 Q0,50 40,20\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"12\" /><path d=\"M-40,45 Q0,75 40,45\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"12\" /></g>",
+    "svg": "<g><rect x=\"-50\" y=\"-70\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-20\" r=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-50\" y1=\"30\" x2=\"50\" y2=\"30\" stroke=\"#3ff0ff\" stroke-width=\"12\" /></g>",
     "personaje": true,
     "accion": "coger",
     "etiqueta": "STICKY BOMB"
@@ -98,7 +98,7 @@
     "tipo": "dato",
     "valor": "34",
     "unidad": "",
-    "etiqueta": "34 WATCHES"
+    "etiqueta": "34 RELOJES"
    }
   },
   {
@@ -107,16 +107,16 @@
    "visual": {
     "tipo": "icono",
     "icono": "reloj",
-    "etiqueta": "LUXURY WATCHES"
+    "etiqueta": "RELOJES DE LUJO"
    }
   },
   {
    "escena": 0,
-   "ancla": "single dollar",
+   "ancla": "free",
    "visual": {
     "tipo": "icono",
     "icono": "dinero",
-    "etiqueta": "ZERO DOLLARS"
+    "etiqueta": "GRATIS"
    }
   },
   {
@@ -125,7 +125,7 @@
    "visual": {
     "tipo": "icono",
     "icono": "tesoro",
-    "etiqueta": "FULL COLLECTION"
+    "etiqueta": "COLECCIÓN"
    }
   },
   {
@@ -139,11 +139,11 @@
   },
   {
    "escena": 1,
-   "ancla": "Kingpin Bowling",
+   "ancla": "side table",
    "visual": {
     "tipo": "dibujo",
-    "svg": "<g><circle cx=\"80\" cy=\"80\" r=\"90\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"40\" cy=\"40\" r=\"10\" fill=\"#14041f\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"80\" cy=\"20\" r=\"10\" fill=\"#14041f\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"120\" cy=\"40\" r=\"10\" fill=\"#14041f\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-80,-160 L-20,-160 L0,20 L-100,20 Z\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-75\" y=\"-130\" width=\"50\" height=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-78\" y=\"-110\" width=\"56\" height=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-82\" y=\"-90\" width=\"64\" height=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "KINGPIN BOWLING"
+    "svg": "<g><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"50\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-160\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"130\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"90\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"15\" fill=\"#ffffff\" fill-opacity=\"0.2\" stroke=\"none\" /><circle cx=\"-170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "MESA AUXILIAR"
    }
   },
   {
@@ -152,7 +152,7 @@
    "visual": {
     "tipo": "codigo",
     "valor": "0300",
-    "etiqueta": "SAFE CODE"
+    "etiqueta": "CLAVE SEGURIDAD"
    }
   },
   {
@@ -170,16 +170,16 @@
    "visual": {
     "tipo": "dibujo",
     "svg": "<g><rect x=\"-200\" y=\"-100\" width=\"400\" height=\"200\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-200 -100 L0 -200 L200 -100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"80\" height=\"100\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-200\" y1=\"0\" x2=\"200\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "WAREHOUSE"
+    "etiqueta": "ALMACÉN"
    }
   },
   {
    "escena": 2,
-   "ancla": "the safe",
+   "ancla": "safe",
    "visual": {
     "tipo": "icono",
     "icono": "caja_fuerte",
-    "etiqueta": "THE SAFE"
+    "etiqueta": "CAJA FUERTE"
    }
   },
   {
@@ -188,25 +188,16 @@
    "visual": {
     "tipo": "dibujo",
     "svg": "<g><rect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"15\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-80 -20 L80 -20 M-80 20 L80 20\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
-    "etiqueta": "STICKY BOMBS"
+    "etiqueta": "BOMBAS ADHESIVAS"
    }
   },
   {
    "escena": 3,
-   "ancla": "Ark Royal Ashore",
+   "ancla": "Ark Royal",
    "visual": {
     "tipo": "icono",
     "icono": "reloj",
-    "etiqueta": "ARK ROYAL ASHORE"
-   }
-  },
-  {
-   "escena": 3,
-   "ancla": "sapphires",
-   "visual": {
-    "tipo": "dibujo",
-    "svg": "<g><polygon points=\"0,-150 130,-50 80,120 -80,120 -130,-50\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M0,-150 L80,120\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M0,-150 L-80,120\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M130,-50 L-130,-50\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M80,120 L-80,120\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-40\" cy=\"-60\" r=\"15\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-10\" cy=\"-80\" r=\"8\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"40\" cy=\"-50\" r=\"12\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
-    "etiqueta": "SAPPHIRES"
+    "etiqueta": "ARK ROYAL"
    }
   },
   {
@@ -215,7 +206,7 @@
    "visual": {
     "tipo": "dibujo",
     "svg": "<g><rect x=\"-250\" y=\"50\" width=\"500\" height=\"80\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-150\" y=\"-100\" width=\"100\" height=\"150\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"50\" y=\"-120\" width=\"100\" height=\"170\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-250 130 Q0 230 250 130\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"8\" /></g>",
-    "etiqueta": "SHIPPING PORT"
+    "etiqueta": "INSTALACIÓN"
    }
   },
   {
@@ -223,8 +214,8 @@
    "ancla": "wanted level",
    "visual": {
     "tipo": "icono",
-    "icono": "policia",
-    "etiqueta": "WANTED LEVEL"
+    "icono": "estrella",
+    "etiqueta": "NIVEL DE BÚSQUEDA"
    }
   },
   {

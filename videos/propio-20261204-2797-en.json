@@ -1,0 +1,246 @@
+{
+ "tema": "ruta relojes de lujo coleccionables parte 3",
+ "fuente": "https://gta6info.com/wiki/Luxury_Watches",
+ "titulo": "GTA 6: The 34 luxury watches and the secret house route",
+ "pregunta": "How many watches have you collected so far?",
+ "portada": "SECRET LUXURY WATCHES",
+ "hashtags": "#gta6 #gtavi #gta6secrets #gta6leaks #vicecity",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "There are 34 luxury watches hidden across Leonida in GTA 6, and this is the final part of the route to find them all without spending a single dollar.",
+   "rotulo": "FINAL GTA 6 WATCH ROUTE",
+   "icono": "reloj",
+   "visual": {
+    "tipo": "dato",
+    "valor": "34",
+    "unidad": "WATCHES",
+    "etiqueta": "GTA 6 ROUTE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "The first one is the B&G Ark Royal Quantum, and you can only grab it as Lucia. Head to Mariana County, to the house northwest of Manatee's Rest where a guy is playing VR. Go into the bathroom and crack the safe on the shelf.",
+   "rotulo": "WATCH 1: MARIANA COUNTY",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "caja_fuerte",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "MARIANA COUNTY"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "The second one is the Crowex Ambassador. It’s located at Casa Guardia in Little Cuba. Go through the arched door from the office, enter the small side room by the stairs, and you'll find it on the workbench next to some white gloves.",
+   "rotulo": "WATCH 2: LITTLE CUBA",
+   "icono": "casa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "reloj",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "LITTLE CUBA"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "The third one is the B&G Ark Royal Ashore. You’ve got to head to Southside in Vice City and break into the Southside Trap House, the gang’s safehouse—it’s their key valuable item.",
+   "rotulo": "WATCH 3: SOUTHSIDE TRAP HOUSE",
+   "icono": "tesoro",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "SAFEHOUSE"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Send this to that friend who still hasn't finished their watch collection yet.",
+   "rotulo": "SEND THIS TO THAT FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SEND TO A FRIEND"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "en el condado de mariana en una casa al noroeste de manatee s rest donde hay un hombre perdido en un juego de realidad virtual",
+  "2": "pasa por la puerta en arco que sale de la oficina y entra en el cuartito lateral de la escalera de mano está en el banco de trabajo al lado de la caja de guantes blancos",
+  "3": "es el objeto de valor clave de la southside trap house un piso franco de banda en southside vice city"
+ },
+ "encargo": "relojes-3",
+ "caption": "GTA 6: The 34 luxury watches and the secret house route\n\nHow many watches have you collected so far? Tell me 👇\n\nThere are 34 luxury watches hidden across Leonida in GTA 6, and this is the final part of the route to find them all without spending a single dollar. The first one is the B&G Ark Royal Quantum, and you can only grab it as Lucia. Head to Mariana County, to the house northwest of Manatee's Rest where a guy is playing VR. Go into the bathroom and crack the safe on the shelf. The second one is the Crowex Ambassador. It’s located at Casa Guardia in Little Cuba. Go through the arched door from the office, enter the small side room by the stairs, and you'll find it on the workbench next to some white gloves. The third one is the B&G Ark Royal Ashore. You’ve got to head to Southside in Vice City and break into the Southside Trap House, the gang’s safehouse—it’s their key valuable item. Send this to that friend who still hasn't finished their watch collection yet.\n\n#gta6 #gtavi #gta6secrets #gta6leaks #vicecity",
+ "id": "propio-20261204-2797-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://gta6info.com/wiki/Luxury_Watches",
+  "https://gta6info.com/wiki/Luxury_Watches",
+  "https://leonipedia.com/guides/luxury-watches/"
+ ],
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "34 luxury watches",
+   "visual": {
+    "tipo": "dato",
+    "valor": "34",
+    "unidad": "WATCHES",
+    "etiqueta": "COLLECTION"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "single dollar",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "FREE"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Ark Royal Quantum",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "QUANTUM"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "bathroom",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-70\" y=\"-110\" width=\"140\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"30\" rx=\"90\" ry=\"70\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"20\" rx=\"70\" ry=\"50\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"-100\" width=\"20\" height=\"10\" fill=\"#14041f\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-45\" y=\"100\" width=\"90\" height=\"50\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-90 30 Q-90 100 0 100 Q90 100 90 30\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"40\" cy=\"-70\" r=\"8\" fill=\"#3ff0ff\" opacity=\"0.5\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"-20\" cy=\"-40\" r=\"6\" fill=\"#3ff0ff\" opacity=\"0.5\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "BATHROOM"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "safe",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "SAFE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Crowex Ambassador",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "AMBASSADOR"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "arched door",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "DOOR"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "stairs",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-150 150 L-50 150 L-50 50 L50 50 L50 -50 L150 -50\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" /><line x1=\"-50\" y1=\"150\" x2=\"-50\" y2=\"50\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"-50\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-150\" y=\"140\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-50\" y=\"40\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"50\" y=\"-60\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "STAIRS"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "white gloves",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "GLOVES"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Ark Royal Ashore",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "ASHORE"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Trap House",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-100\" width=\"400\" height=\"200\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-200 -100 L0 -200 L200 -100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"80\" height=\"100\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-200\" y1=\"0\" x2=\"200\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "TRAP HOUSE"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "safehouse",
+   "visual": {
+    "tipo": "icono",
+    "icono": "casa",
+    "etiqueta": "SAFEHOUSE"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "key",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-70\" y=\"-20\" width=\"140\" height=\"120\" rx=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-50,-20 L-50,-70 A50,50 0 0,1 50,-70 L50,-20\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"20\" /><circle cx=\"0\" cy=\"30\" r=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-5\" y=\"30\" width=\"10\" height=\"30\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "VALUABLE"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Mariana County",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "MARIANA COUNTY",
+    "x": 0.4125,
+    "y": 0.73
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Little Cuba",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "LITTLE CUBA",
+    "x": 0.663,
+    "y": 0.5325
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Southside",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "SOUTHSIDE",
+    "x": 0.623,
+    "y": 0.65
+   }
+  }
+ ]
+}

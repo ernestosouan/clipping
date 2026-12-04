@@ -1,0 +1,232 @@
+{
+ "tema": "ruta relojes de lujo coleccionables parte 3",
+ "fuente": "https://gta6info.com/wiki/Luxury_Watches",
+ "titulo": "GTA 6: los 34 relojes de lujo y la ruta secreta de las casas",
+ "pregunta": "¿Cuántos relojes de la colección llevas ya?",
+ "portada": "RELOJES DE LUJO SECRETOS",
+ "hashtags": "#gta6 #gtavi #gta6trucos #gta6secretos #leonida",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 hay 34 relojes de lujo escondidos por Leonida, y esta es la última parte de la ruta para encontrarlos sin gastar ni un dólar.",
+   "rotulo": "ÚLTIMA RUTA DE RELOJES EN GTA 6",
+   "icono": "reloj",
+   "visual": {
+    "tipo": "dato",
+    "valor": "34",
+    "unidad": "RELOJES",
+    "etiqueta": "RUTA GTA 6"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "El primero es el B&G Ark Royal Quantum y solo puedes cogerlo con Lucia. Ve al condado de Mariana, a la casa al noroeste de Manatee's Rest con un hombre jugando a realidad virtual. Entra al baño y abre la caja fuerte de la estantería.",
+   "rotulo": "RELOJ 1: CONDADO DE MARIANA",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "caja_fuerte",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "CONDADO MARIANA"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "El segundo es el Crowex Ambassador. Está en Casa Guardia, en Little Cuba. Cruza la puerta en arco desde la oficina, entra al cuartito lateral de la escalera y lo verás en el banco de trabajo, junto a unos guantes blancos.",
+   "rotulo": "RELOJ 2: LITTLE CUBA",
+   "icono": "casa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "reloj",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "LITTLE CUBA"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "El tercero es el B&G Ark Royal Ashore. Tienes que ir a Southside, en Vice City, y entrar en la Southside Trap House, el piso franco de la banda: es su objeto de valor clave.",
+   "rotulo": "RELOJ 3: SOUTHSIDE TRAP HOUSE",
+   "icono": "tesoro",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "PISO FRANCO"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que todavía no tiene su colección de relojes completa.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "ENVÍA A UN AMIGO"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "en el condado de mariana en una casa al noroeste de manatee s rest donde hay un hombre perdido en un juego de realidad virtual",
+  "2": "pasa por la puerta en arco que sale de la oficina y entra en el cuartito lateral de la escalera de mano está en el banco de trabajo al lado de la caja de guantes blancos",
+  "3": "es el objeto de valor clave de la southside trap house un piso franco de banda en southside vice city"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "34",
+   "visual": {
+    "tipo": "dato",
+    "valor": "34",
+    "unidad": "RELOJES",
+    "etiqueta": "34 RELOJES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "dólar",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "0 DÓLARES"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Lucia",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "LUCIA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "realidad virtual",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-100\" y=\"-50\" width=\"200\" height=\"100\" rx=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-30\" width=\"160\" height=\"60\" rx=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-100 0 Q-150 0 -150 -50\" fill=\"none\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><path d=\"M100 0 Q150 0 150 -50\" fill=\"none\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><circle cx=\"-40\" cy=\"0\" r=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"40\" cy=\"0\" r=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "GAFAS VR"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "baño",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "BAÑO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "caja fuerte",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "puerta",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "PUERTA EN ARCO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "escalera",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-150 150 L-50 150 L-50 50 L50 50 L50 -50 L150 -50\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" /><line x1=\"-50\" y1=\"150\" x2=\"-50\" y2=\"50\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"-50\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-150\" y=\"140\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-50\" y=\"40\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"50\" y=\"-60\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "ESCALERA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "banco de trabajo",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"50\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-160\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"130\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"90\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"15\" fill=\"#ffffff\" fill-opacity=\"0.2\" stroke=\"none\" /><circle cx=\"-170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "BANCO DE TRABAJO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "guantes",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-100\" y=\"-60\" width=\"80\" height=\"120\" rx=\"20\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"20\" y=\"-60\" width=\"80\" height=\"120\" rx=\"20\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"30\" width=\"80\" height=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"20\" y=\"30\" width=\"80\" height=\"30\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-60 -20 L-60 10\" stroke=\"#14041f\" stroke-width=\"4\" /><path d=\"M60 -20 L60 10\" stroke=\"#14041f\" stroke-width=\"4\" /></g>",
+    "etiqueta": "GUANTES BLANCOS"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "piso franco",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "casa",
+    "personaje": true,
+    "etiqueta": "PISO FRANCO",
+    "accion": "senalar"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "objeto de valor",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "OBJETO CLAVE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Little Cuba",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "LITTLE CUBA",
+    "x": 0.663,
+    "y": 0.5325
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Southside",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "SOUTHSIDE",
+    "x": 0.623,
+    "y": 0.65
+   }
+  }
+ ],
+ "encargo": "relojes-3",
+ "caption": "GTA 6: los 34 relojes de lujo y la ruta secreta de las casas\n\n¿Cuántos relojes de la colección llevas ya? Te leo 👇\n\nEn GTA 6 hay 34 relojes de lujo escondidos por Leonida, y esta es la última parte de la ruta para encontrarlos sin gastar ni un dólar. El primero es el B&G Ark Royal Quantum y solo puedes cogerlo con Lucia. Ve al condado de Mariana, a la casa al noroeste de Manatee's Rest con un hombre jugando a realidad virtual. Entra al baño y abre la caja fuerte de la estantería. El segundo es el Crowex Ambassador. Está en Casa Guardia, en Little Cuba. Cruza la puerta en arco desde la oficina, entra al cuartito lateral de la escalera y lo verás en el banco de trabajo, junto a unos guantes blancos. El tercero es el B&G Ark Royal Ashore. Tienes que ir a Southside, en Vice City, y entrar en la Southside Trap House, el piso franco de la banda: es su objeto de valor clave. Envíaselo a ese amigo que todavía no tiene su colección de relojes completa.\n\n#gta6 #gtavi #gta6trucos #gta6secretos #leonida",
+ "id": "propio-20261204-2797",
+ "idioma": "es",
+ "fuentes": [
+  "https://gta6info.com/wiki/Luxury_Watches",
+  "https://gta6info.com/wiki/Luxury_Watches",
+  "https://leonipedia.com/guides/luxury-watches/"
+ ]
+}

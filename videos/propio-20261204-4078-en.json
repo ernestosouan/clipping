@@ -1,0 +1,242 @@
+{
+ "tema": "Cómo encontrar la carta plateada de Remy Herbert y botín en Little Cuba",
+ "fuente": "https://www.gtaboom.com/gta-6-port-gellhorn-kolt-associates-stash-house-13ee",
+ "titulo": "GTA 6: 1 silver card and cash loot in Little Cuba",
+ "pregunta": "Did you know about this secret card location in Little Cuba?",
+ "portada": "FREE CARD AND CASH",
+ "hashtags": "#gta6 #gtavi #vicecity #gta6tips #gamingsecrets",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "In GTA 6, you can grab a silver Remy Herbert card and some serious cash loot in a Little Cuba apartment.",
+   "rotulo": "CASH AND CARD IN LITTLE CUBA",
+   "icono": "casa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "dinero",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "LOOT AND CARD"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 3,
+   "texto": "First, head over to the El Lado Soleado building. Take the outside stairs to the top floor and look for room number 9 down the hall.",
+   "rotulo": "GO TO EL LADO SOLEADO",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "ROOM 9"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 3,
+   "texto": "Second, use a breaching device to force the door open. Inside, you'll spot a red bag filled with loot and extra cash on the table right next to the sofa.",
+   "rotulo": "GRAB THE LOOT",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "dinero",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "CASH MONEY"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 3,
+   "texto": "Third, head to the back room where there's a standing fan. Right next to it, you can pick up the Remy Herbert silver card—an exclusive Lob Dunks collectible.",
+   "rotulo": "REMY HERBERT CARD",
+   "icono": "tesoro",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "COLLECTIBLE CARD",
+    "objeto": "tesoro",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"-110\" y=\"-160\" width=\"220\" height=\"320\" rx=\"20\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-90\" y=\"-140\" width=\"180\" height=\"225\" rx=\"12\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"0\" cy=\"-60\" r=\"35\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M -45 15 Q 0 -15 45 15 L 35 65 L -35 65 Z\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"45\" cy=\"-70\" r=\"18\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-75\" y=\"100\" width=\"150\" height=\"40\" rx=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><polygon points=\"85,-135 93,-120 110,-112 93,-104 85,-89 77,-104 60,-112 77,-120\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Send this to that friend who wants to stack all the cash and grab every collectible in the game.",
+   "rotulo": "SEND THIS TO THAT FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SHARE THE VIDEO"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "at the apartments go up the outside stairs and look for room 9 on the walkway",
+  "2": "on your way back to the entrance take the cash on the table by the sofa",
+  "3": "check the back room for the collectible card before leaving"
+ },
+ "caption": "GTA 6: 1 silver card and cash loot in Little Cuba\n\nDid you know about this secret card location in Little Cuba? Tell me 👇\n\nIn GTA 6, you can grab a silver Remy Herbert card and some serious cash loot in a Little Cuba apartment. First, head over to the El Lado Soleado building. Take the outside stairs to the top floor and look for room number 9 down the hall. Second, use a breaching device to force the door open. Inside, you'll spot a red bag filled with loot and extra cash on the table right next to the sofa. Third, head to the back room where there's a standing fan. Right next to it, you can pick up the Remy Herbert silver card—an exclusive Lob Dunks collectible. Send this to that friend who wants to stack all the cash and grab every collectible in the game.\n\n#gta6 #gtavi #vicecity #gta6tips #gamingsecrets",
+ "id": "propio-20261204-4078-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-port-gellhorn-kolt-associates-stash-house-13ee",
+  "https://www.gtaboom.com/gta-6-tyrone-little-cuba-steal-the-acid-robbery-tip-ebc7",
+  "https://www.gtaboom.com/gta-6-tyrone-ocean-beach-ocala-court-robbery-tip-43ce",
+  "https://www.gtaboom.com/gta-6-dunk-starlet-motel-robbery-tip-79b6",
+  "https://www.gtaboom.com/gta-6-port-gellhorn-kolt-associates-stash-house-13ee",
+  "https://www.gtaboom.com/gta-6-southside-trap-house-robbery-d8dd",
+  "https://www.gtaboom.com/gta-6-mill-station-radar-base-robbery-67f4"
+ ],
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "Remy Herbert card",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-100\" y=\"-140\" width=\"200\" height=\"280\" rx=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"-110\" width=\"140\" height=\"100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"10\" width=\"140\" height=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"40\" width=\"100\" height=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"50\" cy=\"90\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "TARJETA REMY"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "cash loot",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-120\" y=\"-60\" width=\"240\" height=\"120\" rx=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-100\" y=\"-40\" width=\"200\" height=\"80\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.4\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><line x1=\"-40\" y1=\"-60\" x2=\"-40\" y2=\"60\" /><line x1=\"40\" y1=\"-60\" x2=\"40\" y2=\"60\" /></g>",
+    "etiqueta": "BOTÍN"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "apartment",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "APARTAMENTO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "building",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-200\" width=\"240\" height=\"400\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"140\" width=\"60\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "EDIFICIO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "outside stairs",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-150 150 L-50 150 L-50 50 L50 50 L50 -50 L150 -50\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" /><line x1=\"-50\" y1=\"150\" x2=\"-50\" y2=\"50\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"-50\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-150\" y=\"140\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-50\" y=\"40\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"50\" y=\"-60\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "ESCALERAS"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "breaching device",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<rect x=\"-70\" y=\"-100\" width=\"140\" height=\"200\" rx=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-50\" y=\"-80\" width=\"100\" height=\"70\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-50\" y=\"10\" width=\"40\" height=\"40\" rx=\"5\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"5\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M0,-100 L0,-160\" stroke=\"#ffffff\" stroke-width=\"12\" stroke-linecap=\"round\" />",
+    "etiqueta": "EXPLOSIVO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "door",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "PUERTA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "red bag",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-80\" width=\"300\" height=\"160\" rx=\"40\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-70 -80 L-70 -130 L70 -130 L70 -80\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"-150\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "BOLSA ROJA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "table",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"50\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-160\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"130\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"90\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"15\" fill=\"#ffffff\" fill-opacity=\"0.2\" stroke=\"none\" /><circle cx=\"-170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "MESA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "sofa",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"0\" width=\"400\" height=\"100\" rx=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-180\" y=\"-80\" width=\"360\" height=\"90\" rx=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-220\" y=\"-30\" width=\"60\" height=\"110\" rx=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"160\" y=\"-30\" width=\"60\" height=\"110\" rx=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "SOFÁ"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "back room",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "HABITACIÓN"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "standing fan",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<ellipse cx=\"0\" cy=\"180\" rx=\"70\" ry=\"25\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-10\" y=\"-50\" width=\"20\" height=\"230\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-100\" r=\"110\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-100\" r=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M0,-100 L0,-190 M0,-100 L80,-60 M0,-100 L-80,-60\" stroke=\"#14041f\" stroke-width=\"12\" stroke-linecap=\"round\" />",
+    "etiqueta": "VENTILADOR"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "silver card",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-100\" y=\"-140\" width=\"200\" height=\"280\" rx=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"-110\" width=\"140\" height=\"100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"10\" width=\"140\" height=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"40\" width=\"100\" height=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"50\" cy=\"90\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "TARJETA PLATA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "collectible",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "COLECCIONABLE"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "Little Cuba",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "LITTLE CUBA",
+    "x": 0.663,
+    "y": 0.5325
+   }
+  }
+ ]
+}
