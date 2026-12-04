@@ -169,6 +169,8 @@ def main():
                 lang = c.get("idioma") or cr.get("idioma") or "es"  # el idioma del clip manda (versiones traducidas)
                 if c.get("original_id") and lang not in por_idioma: motivos.append(f"{c['id']}:sin_cuenta"); continue  # versión traducida sin cuenta de ese idioma
                 destino = por_idioma.get(lang) or por_idioma.get("es") or perfil
+                if red == "youtube" and c.get("original_id") and lang != (cr.get("idioma") or lang) and int(cr.get("prioridad") or 5) < 10:
+                    motivos.append(f"{c['id']}:version_traducida_youtube"); continue  # YouTube: solo propios y campañas en su idioma; las versiones traducidas solo si es un creador enorme (MrBeast)
                 if destino != perfil and not rescate: motivos.append(f"{c['id']}:otro_idioma"); continue  # cada clip solo en las cuentas de su idioma
                 if destino != perfil and int(cr.get("prioridad") or 5) >= 10: motivos.append(f"{c['id']}:prioridad_otra_cuenta"); continue  # los de máxima prioridad (MrBeast, GTA 6) no se gastan en otra cuenta
                 if not rescate and cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: motivos.append(f"{c['id']}:red_no_paga"); continue  # la campaña no paga en esta red
