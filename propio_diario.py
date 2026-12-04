@@ -1,7 +1,7 @@
 """VÍDEO PROPIO DIARIO (todo automático, sin Claude): Gemini busca en Google un dato REAL de GTA 6 (truco, curiosidad, secreto o
 noticia) con fuentes, escribe el guion, video_propio.py lo anima con la voz de Charon y se deja en la cola de publicación de @mantkclips
 (creador «Propios», que nunca se envía a campañas)."""
-import json, os, re, sys, time, datetime, pathlib, requests
+import unicodedata, json, os, re, sys, time, datetime, pathlib, requests
 
 RAIZ = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ))
@@ -340,6 +340,11 @@ def marcar_encargo(eid):
         if x.get("id") == eid: x["hecho"] = True; poner("propios_ultima_serie", serie_de(x))
     poner("propios_encargos", json.dumps(lista, ensure_ascii=False))
 
+VACIAS = set("gta como donde para conseguir encontrar todos todas estos estas esta este sobre entre desde hasta mejor mejores ruta rutas guia secreto secreta secretos secretas dinero gratis rapido facil parte truco trucos the and with your where how find".split())
+def clave_tema(texto):
+    t = unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()
+    return {w for w in re.findall(r"[a-z]{4,}", t) if w not in VACIAS}
+
 def guion_nuevo(hechos, n=0):
     hoy = datetime.date.today()
     formato = FORMATOS[(hoy.toordinal() * 2 + n) % len(FORMATOS)]  # los 2 vídeos del día con formatos distintos
@@ -353,7 +358,7 @@ Reglas: nada inventado ni rumores presentados como hechos; sin spoilers de la hi
 de abajo pueden venir en inglés: copia la idea, nunca las palabras); prohibido hablar de drogas, sexo, desnudos o violencia explícita
 (las redes recortan el alcance); nada que caduque (nada de «hoy», «esta noche», «cierra el día X», «quedan N horas»: el vídeo se ve durante
 semanas); nada de exageraciones sin prueba («nunca en la historia», «el primero»); ortografía perfecta; tono de colega, frases cortas;
-el vídeo dura 45-65 s → entre 110 y 170 palabras en total. La primera escena es el gancho: el PREMIO con cifra + un giro («En GTA 6 hay 70.000 dólares en una casa, y no hace falta sacar el arma»); nunca empieces con «¿Sabías que…?».
+el vídeo dura 60-80 s (en TikTok las guías de más de 1 minuto son las que más arrasan) → entre 155 y 205 palabras en total; con varios objetos, un paso por objeto. La primera escena es el gancho: el PREMIO con cifra + un giro («En GTA 6 hay 70.000 dólares en una casa, y no hace falta sacar el arma»); nunca empieces con «¿Sabías que…?».
 Los pasos van en orden, con nombres de sitios y códigos exactos de las fuentes; cada escena «punto» es un paso de la ruta (n de N).
 La última escena SIEMPRE invita a compartir con un amigo concreto («Envíaselo a ese amigo que…»).
 Patrones virales a seguir: {'; '.join(p['patron'] for p in patrones)}
@@ -367,7 +372,7 @@ VISUAL de cada escena (lo que se ve tiene que EXPLICAR lo que se dice; usa varie
 - {{"tipo": "icono", "etiqueta": "2-4 PALABRAS"}} → una sola cosa (usa el "icono" de la escena).
 Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
 {{"tema": "frase corta que identifique el tema para no repetirlo", "fuente": "url de la fuente principal usada",
-  "titulo": "titular 40-80 caracteres que diga EXACTAMENTE lo que hay en el vídeo (nada de prometer «ajustes» si son consejos), con el premio y la cifra, estilo «GTA 6: 70.000 $ y una sala secreta en la casa del lago», sin emojis",
+  "titulo": "titular 40-80 caracteres que diga EXACTAMENTE lo que hay en el vídeo (nada de prometer «ajustes» si son consejos), con el premio y la cifra, estilo «GTA 6: 70.000 $ y una sala secreta en la casa del lago»; si el vídeo enseña varias cosas, empieza por el número: «5 ubicaciones secretas de armas legendarias en GTA 6», sin emojis",
   "pregunta": "pregunta corta para comentar, estilo «¿Habías entrado ya en esa casa?»",
   "portada": "texto de la MINIATURA: 2-4 palabras en MAYÚSCULAS que digan de qué va y den ganas de pulsar (p. ej. «RELOJES DE LUJO GRATIS», «LA SALA SECRETA»); sin la cifra (va aparte)",
   "hashtags": "#gta6 #gtavi + 3 hashtags de nicho (5 en total)",
@@ -397,7 +402,12 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
         faltan = [x for x in nombres if x.lower() not in textos]
         if n_p != encargo["puntos"] or faltan: raise ValueError(f"encargo mal cubierto: {n_p} pasos, faltan {faltan}")
     pal = sum(len(e.get("texto", "").split()) for e in g.get("escenas", []))
-    if not (3 <= len(g.get("escenas", [])) <= 8) or not (85 <= pal <= 200): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
+    if not encargo:  # tema repetido aunque esté dicho con otras palabras (p. ej. «carta plateada de Remy Herbert» y «cromo de plata de Remy Herbert»)
+        nuevo = clave_tema(g.get("tema", "") + " " + g.get("titulo", ""))
+        for viejo in hechos[-30:]:
+            comunes = nuevo & clave_tema(viejo)
+            if len(comunes) >= 3: raise ValueError(f"tema repetido ({', '.join(sorted(comunes))}): {viejo[:80]}")
+    if not (3 <= len(g.get("escenas", [])) <= 9) or not (125 <= pal <= 235): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
     g = arte_palabras(arte(revisar(g, bloque)))
     if encargo: g["encargo"] = encargo["id"]
     for e in g["escenas"]:
@@ -505,7 +515,7 @@ def uno(n=0):
         except Exception as e: print("versión inglesa:", e)
     if g.get("encargo"): marcar_encargo(g["encargo"])
     else: poner("propios_ultima_serie", SUELTO)  # el siguiente vuelve a ser de serie (si queda alguna a medias)
-    poner("propios_temas", json.dumps((hechos + [g["tema"]])[-80:], ensure_ascii=False))
+    poner("propios_temas", json.dumps((hechos + [g["tema"] + " | " + g.get("titulo", "")])[-80:], ensure_ascii=False))
     try: usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
     except ValueError: usadas = []
     poner("propios_fuentes", json.dumps((usadas + g["fuentes"][:1])[-200:]))
