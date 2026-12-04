@@ -315,20 +315,23 @@ ESCENAS:
     print(f"beats: {len(beats)} imágenes sincronizadas con la voz | dibujos nuevos en la librería: {nuevos}")
     return g
 
+SUELTO = "__suelto__"
+
 def serie_de(x):
     return x.get("serie") or re.sub(r"-\d+$", "", str(x.get("id", "")))
 
 def siguiente_encargo():
     """Series pedidas a mano (ajustes.propios_encargos): [{"id", "serie"?, "tema", "indicaciones", "hechos", "fuentes", "hecho": false}].
-    Si hay varias series a medias se intercalan (A, B, A, B…): toca la siguiente serie después de la última usada, y de ella su parte más baja."""
+    Las series SIEMPRE se intercalan: se rota entre cada serie a medias y un vídeo suelto (noticias), nunca dos seguidos de la misma serie.
+    Con una serie A: A, suelto, A, suelto… Con A y B: A, B, suelto, A, B, suelto… Devuelve None cuando toca vídeo suelto."""
     try: lista = json.loads(ajuste("propios_encargos", "[]") or "[]")
     except ValueError: return None
     pendientes = [x for x in lista if not x.get("hecho")]
     if not pendientes: return None
-    series = list(dict.fromkeys(serie_de(x) for x in pendientes))  # en el orden en que se encargaron
+    turnos = list(dict.fromkeys(serie_de(x) for x in pendientes)) + [SUELTO]  # en el orden en que se encargaron, y luego un suelto
     ultima = ajuste("propios_ultima_serie", "") or ""
-    orden = sorted(series, key=lambda s_: (s_ == ultima, series.index(s_)))  # la última usada va al final
-    return next(x for x in pendientes if serie_de(x) == orden[0])
+    toca = turnos[(turnos.index(ultima) + 1) % len(turnos)] if ultima in turnos else turnos[0]
+    return None if toca == SUELTO else next(x for x in pendientes if serie_de(x) == toca)
 
 def marcar_encargo(eid):
     try: lista = json.loads(ajuste("propios_encargos", "[]") or "[]")
@@ -501,6 +504,7 @@ def uno(n=0):
             poner_en_cola(en, video_propio.main(str(ruta_en)), creador[0]["id"])
         except Exception as e: print("versión inglesa:", e)
     if g.get("encargo"): marcar_encargo(g["encargo"])
+    else: poner("propios_ultima_serie", SUELTO)  # el siguiente vuelve a ser de serie (si queda alguna a medias)
     poner("propios_temas", json.dumps((hechos + [g["tema"]])[-80:], ensure_ascii=False))
     try: usadas = json.loads(ajuste("propios_fuentes", "[]") or "[]")
     except ValueError: usadas = []
