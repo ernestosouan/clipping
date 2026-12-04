@@ -169,8 +169,9 @@ def main():
                 if c.get("original_id") and lang not in por_idioma: continue  # versión traducida sin cuenta de ese idioma
                 destino = por_idioma.get(lang) or por_idioma.get("es") or perfil
                 if destino != perfil and not rescate: continue  # cada clip solo en las cuentas de su idioma
+                if destino != perfil and int(cr.get("prioridad") or 5) >= 10: continue  # los de máxima prioridad (MrBeast, GTA 6) no se gastan en otra cuenta
                 if not rescate and cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
-                if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}" + (f"&cuenta=eq.{perfil}" if rescate else "") + "&select=id"): continue
+                if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&select=id"): continue  # ya está en ESTA cuenta
                 titulo = (c.get("titulo") or "Clip").strip()
                 plantilla = cr.get("plantilla_caption") or "{titulo}"
                 if c.get("original_id"):  # versión traducida: título = gancho en su idioma, texto de campaña de la versión si existe
@@ -181,14 +182,14 @@ def main():
                 except Exception: portada = None
                 if red == "youtube":  # título corto (solo la primera línea) + descripción con el texto completo
                     titulo_yt = next((l.strip() for l in titulo.splitlines() if l.strip() and not l.strip().startswith("@")), titulo)[:95]
-                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo_yt, f"clip-{c['id']}-{red}", priv, descripcion=texto, portada=portada)
+                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo_yt, f"clip-{c['id']}-{red}-{perfil}", priv, descripcion=texto, portada=portada)
                 else:
-                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}", priv,
+                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}-{perfil}", priv,
                                       marca=marca and int(cr.get("prioridad") or 5) >= 3, portada=portada)  # relleno sin pago (prioridad < 3): sin «Paid partnership», que hace a TikTok silenciar la música
                 ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
                 sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
                    json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
-                         "remote_id": f"clip-{c['id']}-{red}", "error": None if ok else json.dumps(resp)[:300],
+                         "remote_id": f"clip-{c['id']}-{red}-{perfil}", "error": None if ok else json.dumps(resp)[:300],
                          "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
     poner("perfiles_idioma_activos", json.dumps(por_idioma))
 
