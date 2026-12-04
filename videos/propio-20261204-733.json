@@ -1,0 +1,291 @@
+{
+ "tema": "cromo remy herbert y botin cuba",
+ "fuente": "https://www.gtaboom.com/gta-6-mill-station-radar-base-robbery-67f4",
+ "titulo": "GTA 6: Cromo de plata de Remy Herbert y botín en Little Cuba",
+ "pregunta": "¿Sabías que hay coleccionables exclusivos en los robos?",
+ "portada": "CROMO DE PLATA",
+ "hashtags": "#gta6 #gtavi #gta6guia #gta6tips #leonida",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 puedes conseguir el cromo de plata de Remy Herbert y un botín de miles de dólares en un solo edificio.",
+   "rotulo": "CROMO Y DINERO GRATIS",
+   "icono": "estrella",
+   "visual": {
+    "tipo": "icono"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 5,
+   "texto": "Primero, ve a los apartamentos El Lado Soleado en el barrio de Little Cuba.",
+   "rotulo": "EL LADO SOLEADO",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": ""
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 5,
+   "texto": "Sube las escaleras exteriores y busca la habitación número nueve. Tendrás que usar una ganzúa para forzar la puerta y entrar.",
+   "rotulo": "HABITACIÓN 9",
+   "icono": "puerta",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "GANZÚA",
+    "objeto": "puerta"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 5,
+   "texto": "Una vez dentro, recoge la bolsa roja junto a la cocina. También hay cuatro paquetes de mercancía sobre los mostradores que puedes vender después.",
+   "rotulo": "COGE EL BOTÍN",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "",
+    "objeto": "bolsa"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 5,
+   "texto": "Antes de marcharte, coge todo el dinero en efectivo que veas sobre la mesa junto al sofá.",
+   "rotulo": "DINERO EXTRA",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "MESA SOFÁ"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 5,
+   "de": 5,
+   "texto": "Por último, ve a la habitación del fondo donde está el ventilador. Allí encontrarás el cromo plateado de Remy Herbert, un objeto exclusivo de Lob Dunks.",
+   "rotulo": "CROMO DE PLATA",
+   "icono": "mando",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "LOB DUNKS"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que quiere completar el juego al cien por cien.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "select steal the acid in little cuba under tyrone s robbery tips",
+  "2": "go up the outside stairs and look for room 9 on the walkway",
+  "3": "take two bags of acid from the kitchen counter and two from the opposite side",
+  "4": "take the cash on the table by the sofa",
+  "5": "pick up the remy herbert silver card from lob dunks"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "cromo de plata",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-200\" width=\"300\" height=\"400\" rx=\"20\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"-170\" width=\"240\" height=\"240\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-50\" r=\"60\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-80,120 L80,120 M-80,150 L40,150\" stroke=\"#14041f\" stroke-width=\"8\" fill=\"none\" /></g>",
+    "etiqueta": "CROMO DE PLATA"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "un botín",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "BOTÍN"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "miles de dólares",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "MILES DE DÓLARES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "un solo edificio",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-200\" width=\"240\" height=\"400\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"140\" width=\"60\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "EDIFICIO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "apartamentos",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "casa",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "EL LADO SOLEADO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "escaleras exteriores",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-150 150 L-50 150 L-50 50 L50 50 L50 -50 L150 -50\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" /><line x1=\"-50\" y1=\"150\" x2=\"-50\" y2=\"50\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"-50\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-150\" y=\"140\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-50\" y=\"40\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"50\" y=\"-60\" width=\"100\" height=\"10\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "ESCALERAS"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "la puerta",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "ENTRAR"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Una vez dentro",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "INTERIOR"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "bolsa roja",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-80\" width=\"300\" height=\"160\" rx=\"40\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-70 -80 L-70 -130 L70 -130 L70 -80\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"-150\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "BOLSA ROJA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "cuatro paquetes",
+   "visual": {
+    "tipo": "dato",
+    "valor": "4",
+    "unidad": "PAQUETES",
+    "etiqueta": "MERCANCÍA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "vender después",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "VENDER"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "dinero en efectivo",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-120\" y=\"-60\" width=\"240\" height=\"120\" rx=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-100\" y=\"-40\" width=\"200\" height=\"80\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.4\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><line x1=\"-40\" y1=\"-60\" x2=\"-40\" y2=\"60\" /><line x1=\"40\" y1=\"-60\" x2=\"40\" y2=\"60\" /></g>",
+    "etiqueta": "EFECTIVO"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "la mesa",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"50\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-160\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"130\" y=\"-30\" width=\"30\" height=\"160\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"90\" y=\"-30\" width=\"30\" height=\"100\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-200\" y=\"-80\" width=\"400\" height=\"15\" fill=\"#ffffff\" fill-opacity=\"0.2\" stroke=\"none\" /><circle cx=\"-170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"170\" cy=\"-55\" r=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "MESA"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "habitación del fondo",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "HABITACIÓN"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "el ventilador",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<ellipse cx=\"0\" cy=\"180\" rx=\"70\" ry=\"25\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-10\" y=\"-50\" width=\"20\" height=\"230\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-100\" r=\"110\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-100\" r=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M0,-100 L0,-190 M0,-100 L80,-60 M0,-100 L-80,-60\" stroke=\"#14041f\" stroke-width=\"12\" stroke-linecap=\"round\" />",
+    "etiqueta": "VENTILADOR"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "cromo plateado",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-200\" width=\"300\" height=\"400\" rx=\"20\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"-170\" width=\"240\" height=\"240\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-50\" r=\"60\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-80,120 L80,120 M-80,150 L40,150\" stroke=\"#14041f\" stroke-width=\"8\" fill=\"none\" /></g>",
+    "etiqueta": "REMY HERBERT"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "objeto exclusivo",
+   "visual": {
+    "tipo": "icono",
+    "icono": "estrella",
+    "etiqueta": "LOB DUNKS"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Little Cuba",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "LITTLE CUBA",
+    "x": 0.663,
+    "y": 0.5325
+   }
+  }
+ ],
+ "caption": "GTA 6: Cromo de plata de Remy Herbert y botín en Little Cuba\n\n¿Sabías que hay coleccionables exclusivos en los robos? Te leo 👇\n\nEn GTA 6 puedes conseguir el cromo de plata de Remy Herbert y un botín de miles de dólares en un solo edificio. Primero, ve a los apartamentos El Lado Soleado en el barrio de Little Cuba. Sube las escaleras exteriores y busca la habitación número nueve. Tendrás que usar una ganzúa para forzar la puerta y entrar. Una vez dentro, recoge la bolsa roja junto a la cocina. También hay cuatro paquetes de mercancía sobre los mostradores que puedes vender después. Antes de marcharte, coge todo el dinero en efectivo que veas sobre la mesa junto al sofá. Por último, ve a la habitación del fondo donde está el ventilador. Allí encontrarás el cromo plateado de Remy Herbert, un objeto exclusivo de Lob Dunks. Envíaselo a ese amigo que quiere completar el juego al cien por cien.\n\n#gta6 #gtavi #gta6guia #gta6tips #leonida",
+ "id": "propio-20261204-733",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-mill-station-radar-base-robbery-67f4",
+  "https://www.gtaboom.com/gta-6-tyrone-little-cuba-steal-the-acid-robbery-tip-ebc7",
+  "https://www.gtaboom.com/gta-6-tyrone-ocean-beach-ocala-court-robbery-tip-43ce",
+  "https://www.gtaboom.com/gta-6-dunk-starlet-motel-robbery-tip-79b6",
+  "https://www.gtaboom.com/gta-6-southside-trap-house-robbery-d8dd",
+  "https://www.gtaboom.com/gta-6-mill-station-radar-base-robbery-67f4",
+  "https://www.gtaboom.com/gta-6-m7-weed-grow-robbery-2132"
+ ]
+}
