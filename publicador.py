@@ -190,7 +190,7 @@ def main():
                     code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}-{perfil}", priv,
                                       marca=marca and int(cr.get("prioridad") or 5) >= 3, portada=portada)  # relleno sin pago (prioridad < 3): sin «Paid partnership», que hace a TikTok silenciar la música
                 ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
-                sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=ignore-duplicates"},
+                sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=merge-duplicates"},
                    json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
                          "remote_id": f"clip-{c['id']}-{red}-{perfil}", "error": None if ok else json.dumps(resp)[:300],
                          "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
