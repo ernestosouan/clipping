@@ -777,7 +777,9 @@ def main():
                 except OSError: dicho = ""
                 gancho = generar_gancho(v.get("titulo") or "", "What is said in the clip: " + dicho, idioma)
                 out2 = poner_gancho(out, gancho, f"directo_{v['id']}.gancho.mp4")
-                clips = [{"id": "directo", "title": v.get("titulo") or "Clip", "score_100": 70, "reason": "material corto publicado entero",
+                titulo = generar_titulo(re.sub(r"\.(mp4|mov|mkv|webm)$", "", v.get("titulo") or "", flags=re.I).replace("-", " ").replace("_", " "),
+                                        "What is said in the clip: " + dicho, gancho, idioma)  # nunca el nombre del archivo
+                clips = [{"id": "directo", "title": titulo, "score_100": 70, "reason": "material corto publicado entero",
                           "start_time": 0, "end_time": duracion(src),
                           "storage": subir(out2, f"v{v['id']}/directo.mp4"), "gancho": gancho if out2 != out else None}]
             else:

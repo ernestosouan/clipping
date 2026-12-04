@@ -129,7 +129,7 @@ def main():
             if tipo == "propios" and hechas >= int(ajuste("propios_por_dia", "2")): continue
             # Campañas IMPRESCINDIBLES (creadores.prioritaria_hasta >= hoy): cupo extra y hueco más corto, solo para sus clips
             extra = int(ajuste("cupo_extra_imprescindible", "2")); hueco_imp = int(ajuste("minutos_entre_publicaciones_imprescindible", "30"))
-            if tipo == "clips" and hechas >= tope + extra: continue
+            if tipo == "clips" and hechas >= tope + extra: print(f"{perfil}/{red}: cupo de clips lleno ({hechas})."); continue
             hace_min = 10 ** 6
             ultima = sb("GET", f"publicaciones?plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&publicado_at=not.is.null&order=publicado_at.desc&limit=1&select=publicado_at")
             if ultima:
@@ -154,24 +154,25 @@ def main():
                     paga = not cr_.get("redes_aceptadas") or red in [x.strip() for x in cr_["redes_aceptadas"].split(",")]
                     return (0 if (por_idioma.get(l_) or por_idioma.get("es") or perfil) == perfil else 1, 0 if paga else 1)
                 candidatos.sort(key=_encaja)
+            motivos = []
             for c in candidatos:
                 if en_pasada >= por_pasada: break
                 cr = ((c.get("videos") or {}).get("creadores") or {})
                 if red == "instagram" and str((c.get("videos") or {}).get("creador_id")) not in [x.strip() for x in (ajuste("instagram_solo_creadores", "11") or "11").split(",")]:
                     continue  # Instagram: solo vídeos propios (originales); los clips de streamers hundían el alcance de las cuentas
-                if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): continue
-                if cr.get("en_espera"): continue  # la campaña no admite envíos ahora (límite de clips): se guarda sin publicar
-                if (cr.get("permiso_tipo") == "propio") != (tipo == "propios"): continue  # cada tipo en sus horas
+                if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): motivos.append(f"{c['id']}:inactivo"); continue
+                if cr.get("en_espera"): motivos.append(f"{c['id']}:en_espera"); continue  # la campaña no admite envíos ahora (límite de clips): se guarda sin publicar
+                if (cr.get("permiso_tipo") == "propio") != (tipo == "propios"): motivos.append(f"{c['id']}:tipo"); continue  # cada tipo en sus horas
                 imp = bool(cr.get("prioritaria_hasta") and cr["prioritaria_hasta"] >= hoy)
-                if tipo == "clips" and hechas >= (tope + extra if imp else tope): continue  # cupo normal lleno: solo pasan las imprescindibles
-                if hace_min < (hueco_imp if imp else hueco): continue
+                if tipo == "clips" and hechas >= (tope + extra if imp else tope): motivos.append(f"{c['id']}:cupo"); continue  # cupo normal lleno: solo pasan las imprescindibles
+                if hace_min < (hueco_imp if imp else hueco): motivos.append(f"{c['id']}:hueco"); continue
                 lang = c.get("idioma") or cr.get("idioma") or "es"  # el idioma del clip manda (versiones traducidas)
-                if c.get("original_id") and lang not in por_idioma: continue  # versión traducida sin cuenta de ese idioma
+                if c.get("original_id") and lang not in por_idioma: motivos.append(f"{c['id']}:sin_cuenta"); continue  # versión traducida sin cuenta de ese idioma
                 destino = por_idioma.get(lang) or por_idioma.get("es") or perfil
-                if destino != perfil and not rescate: continue  # cada clip solo en las cuentas de su idioma
-                if destino != perfil and int(cr.get("prioridad") or 5) >= 10: continue  # los de máxima prioridad (MrBeast, GTA 6) no se gastan en otra cuenta
-                if not rescate and cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: continue  # la campaña no paga en esta red
-                if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&select=id"): continue  # ya está en ESTA cuenta
+                if destino != perfil and not rescate: motivos.append(f"{c['id']}:otro_idioma"); continue  # cada clip solo en las cuentas de su idioma
+                if destino != perfil and int(cr.get("prioridad") or 5) >= 10: motivos.append(f"{c['id']}:prioridad_otra_cuenta"); continue  # los de máxima prioridad (MrBeast, GTA 6) no se gastan en otra cuenta
+                if not rescate and cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: motivos.append(f"{c['id']}:red_no_paga"); continue  # la campaña no paga en esta red
+                if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&select=id"): motivos.append(f"{c['id']}:ya_publicado"); continue  # ya está en ESTA cuenta
                 titulo = (c.get("titulo") or "Clip").strip()
                 plantilla = cr.get("plantilla_caption") or "{titulo}"
                 if c.get("original_id"):  # versión traducida: título = gancho en su idioma, texto de campaña de la versión si existe
@@ -191,6 +192,7 @@ def main():
                    json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
                          "remote_id": f"clip-{c['id']}-{red}-{perfil}", "error": None if ok else json.dumps(resp)[:300],
                          "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            if not en_pasada and tipo == "clips": print(f"{perfil}/{red} ({tipo}): nada publicado; {len(candidatos)} candidatos, descartes {motivos[:20]}")
     poner("perfiles_idioma_activos", json.dumps(por_idioma))
 
 def revisar_cupo():
