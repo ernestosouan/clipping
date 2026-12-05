@@ -810,5 +810,8 @@ def main():
             fatal = str(e).startswith(("NECESITA_ARCHIVO", "NECESITA_NAVEGADOR", "BLOQUEO_PLATAFORMA")) or (v.get("intentos") or 0) >= 2
             print(f"vídeo {v['id']}: {'ERROR' if fatal else 'reintento'}: {str(e)[:500]}")
             sb("PATCH", f"videos?id=eq.{v['id']}", json={"estado": "ERROR" if fatal else "APROBADO", "motivo": str(e)[:300]})
+            if fatal:  # memoria compartida: queda como incidencia para que los agentes (o Claude) la arreglen y la solución se aprenda
+                try: sb("POST", "rpc/incidencia", json={"p_agente": "fabrica", "p_problema": f"Vídeo {v['id']} en ERROR en la fábrica: {str(e)[:120]}", "p_detalle": str(e)[:1500]})
+                except Exception: pass
 
 if __name__ == "__main__": main()
