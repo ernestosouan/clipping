@@ -1,0 +1,239 @@
+{
+ "tema": "protección de dinero cuenta BuckMe",
+ "fuente": "https://www.gtaboom.com/gta-6-honest-abe-walkthrough-bbc3",
+ "titulo": "GTA 6: Save Your Entire Fortune With the 2-Month BuckMe Account",
+ "pregunta": "Did you already stash any cash in this account?",
+ "portada": "PROTECT YOUR CASH",
+ "hashtags": "#gta6 #gtavi #vicecity #gta6tips #gta6money",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "In GTA 6, you can save your entire fortune from legal seizure by using an account from two months ago. You just need to visit a lawyer in Downtown Vice City.",
+   "rotulo": "SAVE YOUR CASH FROM SEIZURE",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "dinero",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "SAVE FORTUNE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 4,
+   "texto": "First, right after finishing the mission Operation Savage Glory, stay put at Pegassi Tower. You'll see a pink AG marker pop up on the city map.",
+   "rotulo": "FIND THE PINK AG MARKER",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "objeto": "mapa",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "PINK AG MARKER"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 4,
+   "texto": "Drive over to Downtown Vice City to locate the Lucretia Law Group building. The front entrance is right next to an easy-to-spot blue mailbox.",
+   "rotulo": "HEAD TO LUCRETIA LAW GROUP",
+   "icono": "coche",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "LUCRETIA LAW GROUP"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 4,
+   "texto": "Head inside and speak with Abe. He'll tell you Senator Camila Fuentes is offering Jason and Lucia a full pardon, but your checking account balance gets wiped.",
+   "rotulo": "THE FULL PARDON DEAL",
+   "icono": "personaje",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "personaje",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "TALK TO ABE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 4,
+   "texto": "The trick to keep every cent is using a BuckMe Family Savings account that is two months old. Abe shields those savings, taking only his legal fee.",
+   "rotulo": "USE THE BUCKME FAMILY ACCOUNT",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "caja_fuerte",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "BUCKME ACCOUNT"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Send this to that friend who is always dead broke because they blow every dollar on cars and weapons.",
+   "rotulo": "SEND THIS TO THAT FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SHARE IT"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "set the pink ag marker for negotiate a deal with abe before leaving the penthouse",
+  "2": "the blue mailbox marks the glass doors into lucretia law group",
+  "3": "abe explains that senator camila fuentes has taken an interest in the case",
+  "4": "he can tie up the money in their buckme family savings minus his fees"
+ },
+ "caption": "GTA 6: Save Your Entire Fortune With the 2-Month BuckMe Account\n\nDid you already stash any cash in this account? Tell me 👇\n\nIn GTA 6, you can save your entire fortune from legal seizure by using an account from two months ago. You just need to visit a lawyer in Downtown Vice City. First, right after finishing the mission Operation Savage Glory, stay put at Pegassi Tower. You'll see a pink AG marker pop up on the city map. Drive over to Downtown Vice City to locate the Lucretia Law Group building. The front entrance is right next to an easy-to-spot blue mailbox. Head inside and speak with Abe. He'll tell you Senator Camila Fuentes is offering Jason and Lucia a full pardon, but your checking account balance gets wiped. The trick to keep every cent is using a BuckMe Family Savings account that is two months old. Abe shields those savings, taking only his legal fee. Send this to that friend who is always dead broke because they blow every dollar on cars and weapons.\n\n#gta6 #gtavi #vicecity #gta6tips #gta6money",
+ "id": "propio-20261205-9137-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-honest-abe-walkthrough-bbc3",
+  "https://www.gtaboom.com/gta-6-taking-liberties-walkthrough-64c5",
+  "https://www.gtaboom.com/gta-6-honest-abe-walkthrough-bbc3",
+  "https://www.gtaboom.com/gta-6-doggie-bag-walkthrough-28b5",
+  "https://www.gtaboom.com/gta-6-bird-in-the-hand-walkthrough-2376",
+  "https://www.gtaboom.com/gta-6-starting-from-zero-walkthrough-38a4",
+  "https://www.gtaboom.com/gta-6-sunset-walkthrough-2aab"
+ ],
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "entire fortune",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "ENTIRE FORTUNE"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "two months ago",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "2 MONTHS AGO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Pegassi Tower",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-200\" width=\"240\" height=\"400\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"140\" width=\"60\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "PEGASSI TOWER"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "pink AG marker",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><ellipse cx=\"0\" cy=\"120\" rx=\"45\" ry=\"18\" fill=\"#2a0b45\" opacity=\"0.4\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M0,110 C-60,40 -90,-20 -90,-70 C-90,-130 -45,-170 0,-170 C45,-170 90,-130 90,-70 C90,-20 60,40 0,110 Z\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-70\" r=\"35\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-70\" r=\"18\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "PINK MARKER"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "city map",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mapa",
+    "etiqueta": "CITY MAP"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Law Group building",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-100\" width=\"400\" height=\"250\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-220\" y=\"150\" width=\"440\" height=\"40\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-220 -100 L0 -220 L220 -100 Z\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"30\" width=\"60\" height=\"120\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><line x1=\"-120\" y1=\"-100\" x2=\"-120\" y2=\"150\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"120\" y1=\"-100\" x2=\"120\" y2=\"150\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "LUCRETIA LAW"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "blue mailbox",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-60\" y=\"80\" width=\"20\" height=\"90\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"40\" y=\"80\" width=\"20\" height=\"90\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-80,-40 C-80,-140 80,-140 80,-40 L80,100 L-80,100 Z\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-60,-50 L60,-50 L50,10 L-50,10 Z\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"-30\" width=\"80\" height=\"15\" rx=\"5\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"-20\" y=\"15\" width=\"40\" height=\"12\" rx=\"4\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M-70,-40 C-70,-120 0,-130 0,-130 C-30,-120 -60,-80 -60,80 L-70,80 Z\" fill=\"#ffffff\" opacity=\"0.3\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "BLUE MAILBOX"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "speak with Abe",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "ABE"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "account balance",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-120\" y=\"-60\" width=\"240\" height=\"120\" rx=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-100\" y=\"-40\" width=\"200\" height=\"80\" rx=\"5\" fill=\"#ffffff\" opacity=\"0.4\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><line x1=\"-40\" y1=\"-60\" x2=\"-40\" y2=\"60\" /><line x1=\"40\" y1=\"-60\" x2=\"40\" y2=\"60\" /></g>",
+    "etiqueta": "ACCOUNT BALANCE"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "Savings account",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-150,-100 h300 v200 h-300 z\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-150,-20 h300\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"40\" r=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "SAVINGS ACCOUNT"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "legal fee",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-150\" y=\"-80\" width=\"300\" height=\"160\" rx=\"40\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-70 -80 L-70 -130 L70 -130 L70 -80\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><line x1=\"-150\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "LEGAL FEE"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "Downtown",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "DOWNTOWN",
+    "x": 0.704,
+    "y": 0.533
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Downtown",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "DOWNTOWN",
+    "x": 0.704,
+    "y": 0.533
+   }
+  }
+ ]
+}

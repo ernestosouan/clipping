@@ -1,0 +1,257 @@
+{
+ "tema": "Cómo infiltrarse en el crucero y conseguir a Rocco en Doggie Bag",
+ "fuente": "https://www.gtaboom.com/gta-6-randys-wish-list-piccia-furia-location-payout-61f7",
+ "titulo": "GTA 6: cómo superar Doggie Bag en el crucero sin ser detectado",
+ "pregunta": "¿Conocías este truco de sigilo en el crucero?",
+ "portada": "MISIÓN CRUCERO GTA 6",
+ "hashtags": "#gta6 #gtavi #gta6trucos #gta6guia #misionesgta6",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 puedes conseguir 1 valioso aliado para localizar un cargamento entre 20.000 contenedores si completas la misión Doggie Bag en sigilo.",
+   "rotulo": "CONSIGUE AL RASTREADOR",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "mapa",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "MISION DOGGIE BAG"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 4,
+   "texto": "Paso uno: tras cruzar el almacén, escóndete tras los barriles verdes y espera a que los vehículos de la Guardia Costera se marchen del muelle.",
+   "rotulo": "PASO 1: ESPERA EN BARRIL",
+   "icono": "policia",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "policia",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "ESPERA EN BARRILES"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 4,
+   "texto": "Paso dos: ya en el barco, busca el ascensor en el pasillo de moqueta azul junto al número cuatro en la pared para subir al piso catorce.",
+   "rotulo": "PASO 2: TOMA EL ASCENSOR",
+   "icono": "puerta",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "ASCENSOR PISO 14"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 4,
+   "texto": "Paso tres: al salir del ascensor, no gires a la izquierda. Avanza por el pasillo de la derecha hacia las puertas de cristal para no delatarte.",
+   "rotulo": "PASO 3: PASILLO DERECHO",
+   "icono": "mando",
+   "visual": {
+    "tipo": "comparacion",
+    "a": {
+     "icono": "mando",
+     "texto": "IZQUIERDA"
+    },
+    "b": {
+     "icono": "mando",
+     "texto": "DERECHA"
+    }
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 4,
+   "texto": "Paso cuatro: al acercarte al perro, ignora la orden de darle la galleta. Pulsa el botón de elogiar y deja que termine la animación.",
+   "rotulo": "PASO 4: PULSA ELOGIAR",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "mando",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "PULSA ELOGIAR"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Lleva al animal al helicóptero de escape sin ser visto. Envíaselo a ese amigo que siempre falla en las misiones de sigilo.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "objeto": "avion",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "HELICOPTERO DE ESCAPE"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "wait behind the green barrels until the coast guard vehicles leave the dock",
+  "2": "the elevator is along the blue carpeted passage beside a large 4 on the wall take it to the 14th floor",
+  "3": "don t go left out of the elevator take the right hand corridor toward the glass doors",
+  "4": "the button prompt at the dog says praise even though the mission objective tells you to give him a biscuit"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "valioso aliado",
+   "visual": {
+    "tipo": "icono",
+    "icono": "personaje",
+    "etiqueta": "ALIADO"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "20.000",
+   "visual": {
+    "tipo": "dato",
+    "valor": "20000",
+    "unidad": "CONTENEDORES",
+    "etiqueta": "20.000 CONTENEDORES"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "el almacén",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-100\" width=\"400\" height=\"200\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-200 -100 L0 -200 L200 -100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"80\" height=\"100\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-200\" y1=\"0\" x2=\"200\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "ALMACÉN"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "los barriles verdes",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-90\" y=\"-120\" width=\"180\" height=\"240\" rx=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"-120\" rx=\"90\" ry=\"25\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"-120\" rx=\"68\" ry=\"18\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"40\" cy=\"-120\" r=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M-90 -45 Q0 -30 90 -45\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"10\" /><path d=\"M-90 45 Q0 60 90 45\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"10\" /><circle cx=\"0\" cy=\"0\" r=\"28\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><polygon points=\"0,-16 -12,8 12,8\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M-60 -85 L-60 85\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linecap=\"round\" /><path d=\"M-90 120 Q0 145 90 120\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "BARRILES VERDES"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Guardia Costera",
+   "visual": {
+    "tipo": "icono",
+    "icono": "policia",
+    "etiqueta": "GUARDIA COSTERA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "del muelle",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "MUELLE"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "el barco",
+   "visual": {
+    "tipo": "icono",
+    "icono": "barco",
+    "etiqueta": "BARCO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "el ascensor",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-130\" y=\"-150\" width=\"260\" height=\"300\" rx=\"12\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-60\" y=\"-135\" width=\"120\" height=\"35\" rx=\"8\" fill=\"#14041f\" stroke=\"#3ff0ff\" stroke-width=\"6\" /><polygon points=\"0,-128 -14,-112 14,-112\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"4\" /><rect x=\"-110\" y=\"-85\" width=\"105\" height=\"225\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"5\" y=\"-85\" width=\"105\" height=\"225\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-95\" y=\"-60\" width=\"75\" height=\"75\" rx=\"6\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"-95\" y=\"35\" width=\"75\" height=\"75\" rx=\"6\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"20\" y=\"-60\" width=\"75\" height=\"75\" rx=\"6\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"20\" y=\"35\" width=\"75\" height=\"75\" rx=\"6\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"138\" y=\"-30\" width=\"24\" height=\"60\" rx=\"6\" fill=\"#14041f\" stroke=\"#14041f\" stroke-width=\"4\" /><circle cx=\"150\" cy=\"-12\" r=\"6\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"4\" /><circle cx=\"150\" cy=\"12\" r=\"6\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"4\" /></g>",
+    "etiqueta": "ASCENSOR"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "piso catorce",
+   "visual": {
+    "tipo": "dato",
+    "valor": "14",
+    "unidad": "PISO",
+    "etiqueta": "PISO 14"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Avanza por el",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "PASILLO"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "puertas de cristal",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "PUERTAS DE CRISTAL"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "al perro",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><ellipse cx=\"-75\" cy=\"-80\" rx=\"32\" ry=\"65\" transform=\"rotate(-20 -75 -80)\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"75\" cy=\"-80\" rx=\"32\" ry=\"65\" transform=\"rotate(20 75 -80)\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"-15\" rx=\"95\" ry=\"85\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-65\" y=\"65\" width=\"130\" height=\"24\" rx=\"8\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"92\" r=\"14\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"18\" rx=\"48\" ry=\"36\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"0\" rx=\"18\" ry=\"12\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M0 12 L0 24 M-14 24 Q0 34 14 24\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"7\" stroke-linecap=\"round\" /><ellipse cx=\"-38\" cy=\"-32\" rx=\"15\" ry=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><ellipse cx=\"38\" cy=\"-32\" rx=\"15\" ry=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"-34\" cy=\"-38\" r=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"42\" cy=\"-38\" r=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "PERRO"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "la galleta",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-80 -45 C-110 -45 -130 -18 -110 0 C-130 18 -110 45 -80 45 L80 45 C110 45 130 18 110 0 C130 -18 110 -45 80 -45 Z\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-60\" cy=\"0\" r=\"8\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"-20\" cy=\"0\" r=\"8\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"20\" cy=\"0\" r=\"8\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"60\" cy=\"0\" r=\"8\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M-55 -25 L55 -25\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linecap=\"round\" /><polygon points=\"-110,-60 -105,-72 -92,-77 -105,-82 -110,-95 -115,-82 -128,-77 -115,-72\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"4\" /><polygon points=\"110,60 115,72 128,77 115,82 110,95 105,82 92,77 105,72\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"4\" /></g>",
+    "etiqueta": "GALLETA"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "el botón de",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mando",
+    "etiqueta": "BOTÓN ELOGIAR"
+   }
+  }
+ ],
+ "caption": "GTA 6: cómo superar Doggie Bag en el crucero sin ser detectado\n\n¿Conocías este truco de sigilo en el crucero? Te leo 👇\n\nEn GTA 6 puedes conseguir 1 valioso aliado para localizar un cargamento entre 20.000 contenedores si completas la misión Doggie Bag en sigilo. Paso uno: tras cruzar el almacén, escóndete tras los barriles verdes y espera a que los vehículos de la Guardia Costera se marchen del muelle. Paso dos: ya en el barco, busca el ascensor en el pasillo de moqueta azul junto al número cuatro en la pared para subir al piso catorce. Paso tres: al salir del ascensor, no gires a la izquierda. Avanza por el pasillo de la derecha hacia las puertas de cristal para no delatarte. Paso cuatro: al acercarte al perro, ignora la orden de darle la galleta. Pulsa el botón de elogiar y deja que termine la animación. Lleva al animal al helicóptero de escape sin ser visto. Envíaselo a ese amigo que siempre falla en las misiones de sigilo.\n\n#gta6 #gtavi #gta6trucos #gta6guia #misionesgta6",
+ "id": "propio-20261205-593",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-randys-wish-list-piccia-furia-location-payout-61f7",
+  "https://www.gtaboom.com/gta-6-taking-liberties-walkthrough-64c5",
+  "https://www.gtaboom.com/gta-6-doggie-bag-walkthrough-28b5",
+  "https://www.gtaboom.com/gta-6-bird-in-the-hand-walkthrough-2376",
+  "https://www.gtaboom.com/gta-6-starting-from-zero-walkthrough-38a4",
+  "https://www.gtaboom.com/gta-6-sunset-walkthrough-2aab",
+  "https://www.gtaboom.com/gta-6-randys-wish-list-piccia-furia-location-payout-61f7"
+ ]
+}

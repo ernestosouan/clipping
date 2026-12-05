@@ -1,0 +1,258 @@
+{
+ "tema": "protección de dinero cuenta BuckMe",
+ "fuente": "https://www.gtaboom.com/gta-6-honest-abe-walkthrough-bbc3",
+ "titulo": "GTA 6: Cómo salvar tu fortuna y el truco de la cuenta BuckMe",
+ "pregunta": "¿Habías ahorrado ya dinero en esa cuenta?",
+ "portada": "DINERO PROTEGIDO",
+ "hashtags": "#gta6 #gtavi #vicecity #gta6tips #gta6money",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 puedes conseguir el premio de salvar toda tu fortuna del embargo legal si utilizas una cuenta de hace 2 meses. Solo tienes que visitar a un abogado en el centro de Vice City.",
+   "rotulo": "SALVA TU DINERO DEL EMBARGO",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "dinero",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "SALVAR FORTUNA"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 4,
+   "texto": "Primero, tras completar la misión Operation Savage Glory, no te muevas de la Pegassi Tower. Verás un marcador rosa con las siglas AG en el mapa de la ciudad.",
+   "rotulo": "BUSCA EL MARCADOR ROSA AG",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "objeto": "mapa",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "MARCADOR ROSA AG"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 4,
+   "texto": "Conduce hasta Downtown Vice City para buscar el edificio Lucretia Law Group. La entrada está justo al lado de un buzón azul muy fácil de identificar.",
+   "rotulo": "VE AL LUCRETIA LAW GROUP",
+   "icono": "coche",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "LUCRETIA LAW GROUP"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 4,
+   "texto": "Entra a ver a Abe. Te dirá que la senadora Camila Fuentes ofrece un perdón total a Jason y Lucía, pero que perderás el saldo de tu cuenta corriente.",
+   "rotulo": "EL TRATO DEL PERDÓN TOTAL",
+   "icono": "personaje",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "personaje",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "HABLA CON ABE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 4,
+   "texto": "El método para no perder nada es usar la cuenta BuckMe Family Savings con dos meses de antigüedad. Abe protegerá esos ahorros, restando solo sus honorarios.",
+   "rotulo": "USA LA CUENTA BUCKME FAMILY",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "objeto": "caja_fuerte",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "CUENTA BUCKME"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que siempre está sin blanca porque se lo gasta todo en coches y armas.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "COMPÁRTELO"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "set the pink ag marker for negotiate a deal with abe before leaving the penthouse",
+  "2": "the blue mailbox marks the glass doors into lucretia law group",
+  "3": "abe explains that senator camila fuentes has taken an interest in the case",
+  "4": "he can tie up the money in their buckme family savings minus his fees"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "toda tu fortuna",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "FORTUNA"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "2 meses",
+   "visual": {
+    "tipo": "dato",
+    "valor": "2",
+    "unidad": "MESES",
+    "etiqueta": "ANTIGÜEDAD"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "un abogado",
+   "visual": {
+    "tipo": "icono",
+    "icono": "personaje",
+    "etiqueta": "ABOGADO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Pegassi Tower",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-200\" width=\"240\" height=\"400\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"140\" width=\"60\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "PEGASSI TOWER"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "un marcador rosa",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><ellipse cx=\"0\" cy=\"120\" rx=\"45\" ry=\"18\" fill=\"#2a0b45\" opacity=\"0.4\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M0,110 C-60,40 -90,-20 -90,-70 C-90,-130 -45,-170 0,-170 C45,-170 90,-130 90,-70 C90,-20 60,40 0,110 Z\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-70\" r=\"35\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-70\" r=\"18\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "MARCADOR AG"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "el mapa",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mapa",
+    "etiqueta": "MAPA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "el edificio",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-200\" width=\"240\" height=\"400\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"140\" width=\"60\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "LUCRETIA LAW"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "un buzón azul",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-60\" y=\"80\" width=\"20\" height=\"90\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"40\" y=\"80\" width=\"20\" height=\"90\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-80,-40 C-80,-140 80,-140 80,-40 L80,100 L-80,100 Z\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-60,-50 L60,-50 L50,10 L-50,10 Z\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"-30\" width=\"80\" height=\"15\" rx=\"5\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"-20\" y=\"15\" width=\"40\" height=\"12\" rx=\"4\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M-70,-40 C-70,-120 0,-130 0,-130 C-30,-120 -60,-80 -60,80 L-70,80 Z\" fill=\"#ffffff\" opacity=\"0.3\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "BUZÓN AZUL"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Entra a ver",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "DESPACHO DE ABE"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "la senadora",
+   "visual": {
+    "tipo": "icono",
+    "icono": "personaje",
+    "etiqueta": "SENADORA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "tu cuenta corriente",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-150,-100 h300 v200 h-300 z\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-150,-20 h300\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"40\" r=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "CUENTA CORRIENTE"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "BuckMe Family",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "BUCKME SAVINGS"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "dos meses",
+   "visual": {
+    "tipo": "dato",
+    "valor": "2",
+    "unidad": "MESES",
+    "etiqueta": "ANTIGÜEDAD"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "esos ahorros",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "AHORROS PROTEGIDOS"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Downtown",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "DOWNTOWN",
+    "x": 0.704,
+    "y": 0.533
+   }
+  }
+ ],
+ "caption": "GTA 6: Cómo salvar tu fortuna y el truco de la cuenta BuckMe\n\n¿Habías ahorrado ya dinero en esa cuenta? Te leo 👇\n\nEn GTA 6 puedes conseguir el premio de salvar toda tu fortuna del embargo legal si utilizas una cuenta de hace 2 meses. Solo tienes que visitar a un abogado en el centro de Vice City. Primero, tras completar la misión Operation Savage Glory, no te muevas de la Pegassi Tower. Verás un marcador rosa con las siglas AG en el mapa de la ciudad. Conduce hasta Downtown Vice City para buscar el edificio Lucretia Law Group. La entrada está justo al lado de un buzón azul muy fácil de identificar. Entra a ver a Abe. Te dirá que la senadora Camila Fuentes ofrece un perdón total a Jason y Lucía, pero que perderás el saldo de tu cuenta corriente. El método para no perder nada es usar la cuenta BuckMe Family Savings con dos meses de antigüedad. Abe protegerá esos ahorros, restando solo sus honorarios. Envíaselo a ese amigo que siempre está sin blanca porque se lo gasta todo en coches y armas.\n\n#gta6 #gtavi #vicecity #gta6tips #gta6money",
+ "id": "propio-20261205-9137",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-honest-abe-walkthrough-bbc3",
+  "https://www.gtaboom.com/gta-6-taking-liberties-walkthrough-64c5",
+  "https://www.gtaboom.com/gta-6-honest-abe-walkthrough-bbc3",
+  "https://www.gtaboom.com/gta-6-doggie-bag-walkthrough-28b5",
+  "https://www.gtaboom.com/gta-6-bird-in-the-hand-walkthrough-2376",
+  "https://www.gtaboom.com/gta-6-starting-from-zero-walkthrough-38a4",
+  "https://www.gtaboom.com/gta-6-sunset-walkthrough-2aab"
+ ]
+}

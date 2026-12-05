@@ -1,0 +1,282 @@
+{
+ "tema": "Cómo infiltrarse en el crucero y conseguir a Rocco en Doggie Bag",
+ "fuente": "https://www.gtaboom.com/gta-6-randys-wish-list-piccia-furia-location-payout-61f7",
+ "titulo": "GTA 6: How to get 1 valuable tracker ally in Doggie Bag",
+ "pregunta": "Did you know about this stealth trick on the cruise ship?",
+ "portada": "CRUISE SHIP MISSION",
+ "hashtags": "#gta6 #gtavi #gta6guide #gta6tips #rockstargames",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "In GTA 6, you can get 1 valuable ally to locate a cargo stash among 20,000 containers if you beat the Doggie Bag mission in full stealth.",
+   "rotulo": "UNLOCK THE TRACKER ALLY",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "mapa",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "DOGGIE BAG MISSION"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 4,
+   "texto": "Step one: after crossing through the warehouse, duck behind the green barrels and wait for the Coast Guard vehicles to clear out from the dock.",
+   "rotulo": "STEP 1: WAIT BY BARRELS",
+   "icono": "policia",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "policia",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "WAIT BY BARRELS"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 4,
+   "texto": "Step two: once on the ship, look for the elevator in the blue carpet hallway right next to the number four on the wall to ride up to floor fourteen.",
+   "rotulo": "STEP 2: TAKE THE ELEVATOR",
+   "icono": "puerta",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "FLOOR 14 ELEVATOR"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 4,
+   "texto": "Step three: when you exit the elevator, do not turn left. Head down the hallway to your right toward the glass doors so you do not blow your cover.",
+   "rotulo": "STEP 3: TAKE RIGHT HALLWAY",
+   "icono": "mando",
+   "visual": {
+    "tipo": "comparacion",
+    "a": {
+     "icono": "mando",
+     "texto": "LEFT"
+    },
+    "b": {
+     "icono": "mando",
+     "texto": "RIGHT"
+    }
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 4,
+   "texto": "Step four: when approaching the dog, ignore the prompt to give him the treat. Press the praise button instead and let the animation finish completely.",
+   "rotulo": "STEP 4: PRESS PRAISE BUTTON",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "objeto": "mando",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "PRESS PRAISE"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Escort the dog to the extraction chopper without being spotted. Send this to that friend who always fails stealth missions.",
+   "rotulo": "SEND THIS TO THAT FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "objeto": "avion",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "ESCAPE CHOPPER"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "wait behind the green barrels until the coast guard vehicles leave the dock",
+  "2": "the elevator is along the blue carpeted passage beside a large 4 on the wall take it to the 14th floor",
+  "3": "don t go left out of the elevator take the right hand corridor toward the glass doors",
+  "4": "the button prompt at the dog says praise even though the mission objective tells you to give him a biscuit"
+ },
+ "caption": "GTA 6: How to get 1 valuable tracker ally in Doggie Bag\n\nDid you know about this stealth trick on the cruise ship? Tell me 👇\n\nIn GTA 6, you can get 1 valuable ally to locate a cargo stash among 20,000 containers if you beat the Doggie Bag mission in full stealth. Step one: after crossing through the warehouse, duck behind the green barrels and wait for the Coast Guard vehicles to clear out from the dock. Step two: once on the ship, look for the elevator in the blue carpet hallway right next to the number four on the wall to ride up to floor fourteen. Step three: when you exit the elevator, do not turn left. Head down the hallway to your right toward the glass doors so you do not blow your cover. Step four: when approaching the dog, ignore the prompt to give him the treat. Press the praise button instead and let the animation finish completely. Escort the dog to the extraction chopper without being spotted. Send this to that friend who always fails stealth missions.\n\n#gta6 #gtavi #gta6guide #gta6tips #rockstargames",
+ "id": "propio-20261205-593-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-randys-wish-list-piccia-furia-location-payout-61f7",
+  "https://www.gtaboom.com/gta-6-taking-liberties-walkthrough-64c5",
+  "https://www.gtaboom.com/gta-6-doggie-bag-walkthrough-28b5",
+  "https://www.gtaboom.com/gta-6-bird-in-the-hand-walkthrough-2376",
+  "https://www.gtaboom.com/gta-6-starting-from-zero-walkthrough-38a4",
+  "https://www.gtaboom.com/gta-6-sunset-walkthrough-2aab",
+  "https://www.gtaboom.com/gta-6-randys-wish-list-piccia-furia-location-payout-61f7"
+ ],
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "valuable ally",
+   "visual": {
+    "tipo": "icono",
+    "icono": "personaje",
+    "etiqueta": "ALLY"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "cargo stash",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "CARGO STASH"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "20,000",
+   "visual": {
+    "tipo": "dato",
+    "valor": "20000",
+    "unidad": "",
+    "etiqueta": "CONTAINERS"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "Doggie Bag",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><ellipse cx=\"-75\" cy=\"-80\" rx=\"32\" ry=\"65\" transform=\"rotate(-20 -75 -80)\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"75\" cy=\"-80\" rx=\"32\" ry=\"65\" transform=\"rotate(20 75 -80)\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"-15\" rx=\"95\" ry=\"85\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-65\" y=\"65\" width=\"130\" height=\"24\" rx=\"8\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"92\" r=\"14\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"18\" rx=\"48\" ry=\"36\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"0\" rx=\"18\" ry=\"12\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M0 12 L0 24 M-14 24 Q0 34 14 24\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"7\" stroke-linecap=\"round\" /><ellipse cx=\"-38\" cy=\"-32\" rx=\"15\" ry=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><ellipse cx=\"38\" cy=\"-32\" rx=\"15\" ry=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"-34\" cy=\"-38\" r=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"42\" cy=\"-38\" r=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "DOGGIE BAG"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "the warehouse",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-100\" width=\"400\" height=\"200\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-200 -100 L0 -200 L200 -100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-40\" y=\"0\" width=\"80\" height=\"100\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-200\" y1=\"0\" x2=\"200\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "WAREHOUSE"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "green barrels",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-90\" y=\"-120\" width=\"180\" height=\"240\" rx=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"-120\" rx=\"90\" ry=\"25\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"-120\" rx=\"68\" ry=\"18\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"40\" cy=\"-120\" r=\"10\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M-90 -45 Q0 -30 90 -45\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"10\" /><path d=\"M-90 45 Q0 60 90 45\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"10\" /><circle cx=\"0\" cy=\"0\" r=\"28\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><polygon points=\"0,-16 -12,8 12,8\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M-60 -85 L-60 85\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linecap=\"round\" /><path d=\"M-90 120 Q0 145 90 120\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "BARRELS"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Guard vehicles",
+   "visual": {
+    "tipo": "icono",
+    "icono": "coche",
+    "etiqueta": "COAST GUARD"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "the dock",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-250\" y=\"50\" width=\"500\" height=\"80\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-150\" y=\"-100\" width=\"100\" height=\"150\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"50\" y=\"-120\" width=\"100\" height=\"170\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-250 130 Q0 230 250 130\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"8\" /></g>",
+    "etiqueta": "DOCK"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "the ship",
+   "visual": {
+    "tipo": "icono",
+    "icono": "barco",
+    "etiqueta": "SHIP"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "the elevator",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-130\" y=\"-150\" width=\"260\" height=\"300\" rx=\"12\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-60\" y=\"-135\" width=\"120\" height=\"35\" rx=\"8\" fill=\"#14041f\" stroke=\"#3ff0ff\" stroke-width=\"6\" /><polygon points=\"0,-128 -14,-112 14,-112\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"4\" /><rect x=\"-110\" y=\"-85\" width=\"105\" height=\"225\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"5\" y=\"-85\" width=\"105\" height=\"225\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-95\" y=\"-60\" width=\"75\" height=\"75\" rx=\"6\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"-95\" y=\"35\" width=\"75\" height=\"75\" rx=\"6\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"20\" y=\"-60\" width=\"75\" height=\"75\" rx=\"6\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"20\" y=\"35\" width=\"75\" height=\"75\" rx=\"6\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><rect x=\"138\" y=\"-30\" width=\"24\" height=\"60\" rx=\"6\" fill=\"#14041f\" stroke=\"#14041f\" stroke-width=\"4\" /><circle cx=\"150\" cy=\"-12\" r=\"6\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"4\" /><circle cx=\"150\" cy=\"12\" r=\"6\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"4\" /></g>",
+    "etiqueta": "ELEVATOR"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "floor fourteen",
+   "visual": {
+    "tipo": "dato",
+    "valor": "14",
+    "unidad": "",
+    "etiqueta": "FLOOR 14"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "exit the elevator",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "HALLWAY"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "glass doors",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "GLASS DOORS"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "blow your cover",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g stroke=\"#14041f\" stroke-width=\"8\"><rect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"0\" cy=\"-20\" r=\"40\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-30\" y=\"40\" width=\"60\" height=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "ALARM"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "the dog",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><ellipse cx=\"-75\" cy=\"-80\" rx=\"32\" ry=\"65\" transform=\"rotate(-20 -75 -80)\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"75\" cy=\"-80\" rx=\"32\" ry=\"65\" transform=\"rotate(20 75 -80)\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"-15\" rx=\"95\" ry=\"85\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-65\" y=\"65\" width=\"130\" height=\"24\" rx=\"8\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"92\" r=\"14\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"18\" rx=\"48\" ry=\"36\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"0\" rx=\"18\" ry=\"12\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M0 12 L0 24 M-14 24 Q0 34 14 24\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"7\" stroke-linecap=\"round\" /><ellipse cx=\"-38\" cy=\"-32\" rx=\"15\" ry=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><ellipse cx=\"38\" cy=\"-32\" rx=\"15\" ry=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"-34\" cy=\"-38\" r=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"42\" cy=\"-38\" r=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "DOG"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "the treat",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-80 -45 C-110 -45 -130 -18 -110 0 C-130 18 -110 45 -80 45 L80 45 C110 45 130 18 110 0 C130 -18 110 -45 80 -45 Z\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-60\" cy=\"0\" r=\"8\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"-20\" cy=\"0\" r=\"8\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"20\" cy=\"0\" r=\"8\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"60\" cy=\"0\" r=\"8\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M-55 -25 L55 -25\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linecap=\"round\" /><polygon points=\"-110,-60 -105,-72 -92,-77 -105,-82 -110,-95 -115,-82 -128,-77 -115,-72\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"4\" /><polygon points=\"110,60 115,72 128,77 115,82 110,95 105,82 92,77 105,72\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"4\" /></g>",
+    "etiqueta": "TREAT"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "praise button",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mando",
+    "etiqueta": "PRAISE BUTTON"
+   }
+  }
+ ]
+}
