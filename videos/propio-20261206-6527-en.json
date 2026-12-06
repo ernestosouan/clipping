@@ -1,0 +1,282 @@
+{
+ "tema": "misiones dodos rising chimpancé y sabotaje",
+ "fuente": "https://www.gtaboom.com/gta-6-bring-out-the-chimp-walkthrough-e33c",
+ "titulo": "How to Rescue the Chimp in GTA 6 and Win 2000 Dollars",
+ "pregunta": "Did you already find the airport camp in Vice City?",
+ "portada": "CHIMP RESCUE MISSION",
+ "hashtags": "#gta6 #gtavi #gta6guide #gta6facts #vicecitysecrets",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "In GTA 6, you can grab a 2,000-dollar reward by completing the Dodos animal rescue mission chain. 🐒",
+   "rotulo": "GTA 6 ANIMAL RESCUE",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "dato",
+    "valor": "2000",
+    "unidad": "$",
+    "etiqueta": "TOTAL REWARD"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 4,
+   "texto": "First, head south of the Vice City airport runway. Look for the tents with the Free the Chimpanzees banner and talk to the guy in the beige vest to give him your info.",
+   "rotulo": "SOUTH AIRPORT CAMP",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tienda",
+    "objeto": "personaje",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "TALK TO CONTACT"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 4,
+   "texto": "Noah will send you a text to meet up under the bridge between Bluegrass and Southside. Make sure to head down to the riverbank to hop on his boat and infiltrate.",
+   "rotulo": "MEET UNDER THE BRIDGE",
+   "icono": "barco",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "barco",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "BOARD THE BOAT"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 4,
+   "texto": "Once inside, take photos of the cages and use the forklift to break the chimp out of the compound. After that, Tyler will invite you to the Twin Flames mission.",
+   "rotulo": "USE THE FORKLIFT",
+   "icono": "coche",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "",
+    "objeto": "coche"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 4,
+   "texto": "In these final missions, you'll have to sabotage valves and use a drill to escape. That's how you complete the storyline and claim your payout.",
+   "rotulo": "SABOTAGE AND ESCAPE",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": ""
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Send this to that friend who always messes up with the forklift. 💀",
+   "rotulo": "SEND THIS TO A FRIEND",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "SHARE THE VIDEO"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "lucia can give the protesters her contact details at their camp south of the runway",
+  "2": "select help save the chimps on the river between bluegrass and southside",
+  "3": "jason needs photos from two sets of cages before he can carry a chimp out on the forklift",
+  "4": "gta 6 twin flames walkthrough for the alarm valves drill and escape"
+ },
+ "caption": "How to Rescue the Chimp in GTA 6 and Win 2000 Dollars\n\nDid you already find the airport camp in Vice City? Tell me 👇\n\nIn GTA 6, you can grab a 2,000-dollar reward by completing the Dodos animal rescue mission chain. 🐒 First, head south of the Vice City airport runway. Look for the tents with the Free the Chimpanzees banner and talk to the guy in the beige vest to give him your info. Noah will send you a text to meet up under the bridge between Bluegrass and Southside. Make sure to head down to the riverbank to hop on his boat and infiltrate. Once inside, take photos of the cages and use the forklift to break the chimp out of the compound. After that, Tyler will invite you to the Twin Flames mission. In these final missions, you'll have to sabotage valves and use a drill to escape. That's how you complete the storyline and claim your payout. Send this to that friend who always messes up with the forklift. 💀\n\n#gta6 #gtavi #gta6guide #gta6facts #vicecitysecrets",
+ "id": "propio-20261206-6527-en",
+ "idioma": "en",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-bring-out-the-chimp-walkthrough-e33c",
+  "https://www.gtaboom.com/gta-6-sisters-of-the-sea-walkthrough-6567",
+  "https://www.gtaboom.com/gta-6-check-out-the-protest-airport-dodos-rising-eb1b",
+  "https://www.gtaboom.com/gta-6-bring-out-the-chimp-walkthrough-e33c",
+  "https://www.gtaboom.com/gta-6-check-out-the-protest-oceanarium-dodos-rising-87c7",
+  "https://www.gtaboom.com/gta-6-twin-flames-walkthrough-76b8",
+  "https://www.gtaboom.com/gta-6-thrillbillies-walkthrough-billy-1acc"
+ ],
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "2,000-dollar",
+   "visual": {
+    "tipo": "dato",
+    "valor": "2000",
+    "unidad": "$",
+    "etiqueta": "2,000 DOLLARS"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "reward",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "REWARD"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "animal rescue",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><circle cx=\"-110\" cy=\"-30\" r=\"45\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-110\" cy=\"-30\" r=\"25\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"110\" cy=\"-30\" r=\"45\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"110\" cy=\"-30\" r=\"25\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"120\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"-40\" cy=\"-20\" rx=\"50\" ry=\"40\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"40\" cy=\"-20\" rx=\"50\" ry=\"40\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"45\" rx=\"75\" ry=\"55\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-35\" cy=\"-25\" r=\"14\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"35\" cy=\"-25\" r=\"14\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-30\" cy=\"-28\" r=\"4\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"40\" cy=\"-28\" r=\"4\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><ellipse cx=\"-18\" cy=\"30\" rx=\"7\" ry=\"10\" fill=\"#14041f\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><ellipse cx=\"18\" cy=\"30\" rx=\"7\" ry=\"10\" fill=\"#14041f\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M -40 65 Q 0 95 40 65\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /></g>",
+    "etiqueta": "ANIMAL RESCUE"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "tents",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><polygon points=\"0,-140 -170,130 170,130\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><polygon points=\"0,-140 -60,130 60,130\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><polygon points=\"0,-140 0,130 60,130\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-190\" y1=\"130\" x2=\"190\" y2=\"130\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linecap=\"round\" /><circle cx=\"0\" cy=\"-140\" r=\"12\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"0\" y1=\"-140\" x2=\"-200\" y2=\"130\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"0\" y1=\"-140\" x2=\"200\" y2=\"130\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "TENTS"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "beige vest",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-80,-120 L80,-120 L100,20 L80,120 L-80,120 L-100,20 Z\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-80,-120 L-20,-120 L0,-60 L20,-120 L80,-120\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-60\" y=\"10\" width=\"40\" height=\"40\" rx=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"20\" y=\"10\" width=\"40\" height=\"40\" rx=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "BEIGE VEST"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "info",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-100\" y=\"-140\" width=\"200\" height=\"280\" rx=\"10\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"-110\" width=\"140\" height=\"100\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"10\" width=\"140\" height=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><rect x=\"-70\" y=\"40\" width=\"100\" height=\"15\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"50\" cy=\"90\" r=\"30\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "INFO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "text",
+   "visual": {
+    "tipo": "icono",
+    "icono": "movil",
+    "etiqueta": "TEXT"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "boat",
+   "visual": {
+    "tipo": "icono",
+    "icono": "barco",
+    "etiqueta": "BOAT"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "photos",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-100\" y=\"-70\" width=\"200\" height=\"140\" rx=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"45\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"25\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"50\" y=\"-95\" width=\"40\" height=\"25\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "PHOTOS"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "cages",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-120\" width=\"240\" height=\"240\" rx=\"20\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-135\" y=\"-140\" width=\"270\" height=\"20\" rx=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-135\" y=\"120\" width=\"270\" height=\"20\" rx=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M -40 -140 A 40 40 0 0 1 40 -140\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-80\" y1=\"-120\" x2=\"-80\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"-40\" y1=\"-120\" x2=\"-40\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"0\" y1=\"-120\" x2=\"0\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"40\" y1=\"-120\" x2=\"40\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"80\" y1=\"-120\" x2=\"80\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "CAGES"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "forklift",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-130\" y=\"-30\" width=\"140\" height=\"100\" rx=\"15\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M -130 -30 L -90 -120 L -20 -120 L 10 -30 Z\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"25\" y=\"-150\" width=\"20\" height=\"210\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"35\" y1=\"-140\" x2=\"35\" y2=\"50\" stroke=\"#ffffff\" stroke-width=\"8\" /><path d=\"M 45 40 L 120 40 L 120 25\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-80\" cy=\"80\" r=\"38\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-80\" cy=\"80\" r=\"15\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"15\" cy=\"80\" r=\"38\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"15\" cy=\"80\" r=\"15\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "FORKLIFT"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "compound",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-200\" width=\"240\" height=\"400\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"140\" width=\"60\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "COMPOUND"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "valves",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-140\" y=\"-30\" width=\"280\" height=\"60\" rx=\"10\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"-80\" width=\"60\" height=\"60\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-120\" r=\"60\" fill=\"none\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><line x1=\"-60\" y1=\"-120\" x2=\"60\" y2=\"-120\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><line x1=\"0\" y1=\"-180\" x2=\"0\" y2=\"-60\" stroke=\"#ff4fd8\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"-120\" r=\"18\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"45\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "VALVES"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "drill",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M -100 -60 L -10 -60 L 50 -40 L 50 20 L -30 20 L -50 90 L -100 90 L -80 20 L -100 20 Z\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-110\" y=\"90\" width=\"70\" height=\"35\" rx=\"8\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><polygon points=\"50,-25 140,-15 140,-5 50,5\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><polygon points=\"140,-18 190,-10 140,-2\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-25\" cy=\"-10\" r=\"15\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-40\" y1=\"-40\" x2=\"0\" y2=\"-40\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "DRILL"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "escape",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "ESCAPE"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "payout",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "PAYOUT"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Bluegrass",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "BLUEGRASS",
+    "x": 0.5615,
+    "y": 0.6325
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Southside",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "SOUTHSIDE",
+    "x": 0.623,
+    "y": 0.65
+   }
+  }
+ ]
+}
