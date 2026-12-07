@@ -30,8 +30,8 @@ jobs:
       - name: Vídeo del día (guion nuevo → cola de publicación)
         if: ${{ github.event.inputs.guion == '' && github.event.inputs.rehacer == '' }}
         run: python propio_diario.py
-      - name: Copia en la rama «muestras» (para revisarlo)
-        if: always()
+      - name: Copia en la rama «muestras» (para revisarlo; solo en pruebas manuales, ahorra minutos)
+        if: ${{ always() && (github.event.inputs.guion != '' || github.event.inputs.rehacer != '') }}
         run: |
           ls propios/salida/*.mp4 >/dev/null 2>&1 || exit 0
           git config user.name "gta-factory" && git config user.email "gta-factory@users.noreply.github.com"
