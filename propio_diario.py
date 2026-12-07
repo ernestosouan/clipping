@@ -482,6 +482,19 @@ def subir(local, remoto):
 
 def main():
     fallos, total = 0, int(ajuste("propios_por_dia", "2"))
+    # RELLENO: sin clips de campaña listos para publicar, se hacen vídeos propios extra para las horas de clips
+    # (con un freno si el mes ya va justo de minutos de GitHub)
+    try:
+        campana = [c for c in sb("GET", "clips?estado=eq.LISTO&klap_project_id=not.like.propio-*&select=id,videos(creadores(activo,en_espera))&limit=200")
+                   if (((c.get("videos") or {}).get("creadores") or {}).get("activo") and not ((c.get("videos") or {}).get("creadores") or {}).get("en_espera"))]
+    except Exception as e: print("relleno: no se pudo mirar la cola de campañas:", e); campana = [0, 0]
+    try: minutos = int(re.match(r"\d+", ajuste("minutos_github_mes", "0") or "0").group())
+    except Exception: minutos = 0
+    dia = int(time.strftime("%d")); limite = int(ajuste("minutos_github_limite", "2000"))
+    holgura = minutos < limite * min(1, dia / 30) * 0.9
+    extra = int(ajuste("relleno_propios_max", "2")) if len(campana) < 2 and holgura else 0
+    if extra: print(f"sin clips de campaña ({len(campana)} en cola): {extra} vídeos propios extra de relleno")
+    total += extra
     en_cola = len(sb("GET", "clips?estado=eq.LISTO&idioma=eq.es&klap_project_id=like.propio-*&select=id"))
     total = max(0, total - en_cola)  # si ya hay vídeos propios esperando, se hacen solo los que faltan (ahorra minutos)
     if siguiente_encargo(): total = max(total, 1)  # una serie encargada avanza al menos un vídeo por día

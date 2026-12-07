@@ -158,45 +158,59 @@ def main():
                     return (0 if (por_idioma.get(l_) or por_idioma.get("es") or perfil) == perfil else 1, 0 if paga else 1)
                 candidatos.sort(key=_encaja)
             motivos = []
-            for c in candidatos:
-                if en_pasada >= por_pasada: break
-                cr = ((c.get("videos") or {}).get("creadores") or {})
-                if red == "instagram" and str((c.get("videos") or {}).get("creador_id")) not in [x.strip() for x in (ajuste("instagram_solo_creadores", "11") or "11").split(",")]:
-                    continue  # Instagram: solo vídeos propios (originales); los clips de streamers hundían el alcance de las cuentas
-                if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): motivos.append(f"{c['id']}:inactivo"); continue
-                if cr.get("en_espera"): motivos.append(f"{c['id']}:en_espera"); continue  # la campaña no admite envíos ahora (límite de clips): se guarda sin publicar
-                if (cr.get("permiso_tipo") == "propio") != (tipo == "propios"): motivos.append(f"{c['id']}:tipo"); continue  # cada tipo en sus horas
-                imp = bool(cr.get("prioritaria_hasta") and cr["prioritaria_hasta"] >= hoy)
-                if tipo == "clips" and hechas >= (tope + extra if imp else tope): motivos.append(f"{c['id']}:cupo"); continue  # cupo normal lleno: solo pasan las imprescindibles
-                if hace_min < (hueco_imp if imp else hueco): motivos.append(f"{c['id']}:hueco"); continue
-                lang = c.get("idioma") or cr.get("idioma") or "es"  # el idioma del clip manda (versiones traducidas)
-                if c.get("original_id") and lang not in por_idioma: motivos.append(f"{c['id']}:sin_cuenta"); continue  # versión traducida sin cuenta de ese idioma
-                destino = por_idioma.get(lang) or por_idioma.get("es") or perfil
-                if red == "youtube" and c.get("original_id") and lang != (cr.get("idioma") or lang) and int(cr.get("prioridad") or 5) < 10:
-                    motivos.append(f"{c['id']}:version_traducida_youtube"); continue  # YouTube: solo propios y campañas en su idioma; las versiones traducidas solo si es un creador enorme (MrBeast)
-                if destino != perfil and not rescate: motivos.append(f"{c['id']}:otro_idioma"); continue  # cada clip solo en las cuentas de su idioma
-                if destino != perfil and int(cr.get("prioridad") or 5) >= 10: motivos.append(f"{c['id']}:prioridad_otra_cuenta"); continue  # los de máxima prioridad (MrBeast, GTA 6) no se gastan en otra cuenta
-                if not rescate and cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: motivos.append(f"{c['id']}:red_no_paga"); continue  # la campaña no paga en esta red
-                if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&select=id"): motivos.append(f"{c['id']}:ya_publicado"); continue  # ya está en ESTA cuenta
-                titulo = (c.get("titulo") or "Clip").strip()
-                plantilla = cr.get("plantilla_caption") or "{titulo}"
-                if c.get("original_id"):  # versión traducida: título = gancho en su idioma, texto de campaña de la versión si existe
-                    titulo = (c.get("gancho") or titulo).strip().capitalize()
-                    plantilla = cr.get("plantilla_caption_version") or plantilla
-                texto = plantilla.replace("{titulo}", titulo)
-                try: portada = bajar(c.get("portada") or c["mp4_url"].rsplit(".", 1)[0] + ".jpg")  # la de la fábrica va al lado del vídeo
-                except Exception: portada = None
-                if red == "youtube":  # título corto (solo la primera línea) + descripción con el texto completo
-                    titulo_yt = next((l.strip() for l in titulo.splitlines() if l.strip() and not l.strip().startswith("@")), titulo)[:95]
-                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo_yt, f"clip-{c['id']}-{red}-{perfil}", priv, descripcion=texto, portada=portada)
-                else:
-                    code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}-{perfil}", priv,
-                                      marca=marca and int(cr.get("prioridad") or 5) >= 3, portada=portada)  # relleno sin pago (prioridad < 3): sin «Paid partnership», que hace a TikTok silenciar la música
-                ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
-                sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=merge-duplicates"},
-                   json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
-                         "remote_id": f"clip-{c['id']}-{red}-{perfil}", "error": None if ok else json.dumps(resp)[:300],
-                         "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            # RELLENO: si en una hora de clips no hay ningún clip de campaña que publicar aquí, sale un vídeo propio extra
+            # (los días sin campañas de GTA 6 se cubren con más vídeos propios), sin quitar los de las horas de propios
+            modos = ["normal"]
+            if tipo == "clips" and ajuste("relleno_propios", "true") == "true":
+                lang_cuenta = next((l for l, pf in por_idioma.items() if pf == perfil), "es")
+                propios_hoy = sum(1 for p_ in hoy_pubs if es_prop(p_))
+                quedan_horas = len([x for x in (hp or {}).get("propios", []) if x > h_local])
+                cola_propios = sum(1 for c in candidatos if (((c.get("videos") or {}).get("creadores") or {}).get("permiso_tipo") == "propio") and (c.get("idioma") or "es") == lang_cuenta)
+                if cola_propios > quedan_horas and propios_hoy < int(ajuste("propios_por_dia", "3")) + int(ajuste("relleno_propios_max", "2")):
+                    modos.append("relleno")
+            for modo in modos:
+                if modo == "relleno" and en_pasada: break
+                tipo_c = "propios" if modo == "relleno" else tipo
+                for c in candidatos:
+                    if en_pasada >= por_pasada: break
+                    cr = ((c.get("videos") or {}).get("creadores") or {})
+                    if red == "instagram" and str((c.get("videos") or {}).get("creador_id")) not in [x.strip() for x in (ajuste("instagram_solo_creadores", "11") or "11").split(",")]:
+                        continue  # Instagram: solo vídeos propios (originales); los clips de streamers hundían el alcance de las cuentas
+                    if not cr.get("activo") or (cr.get("permiso_caduca") and cr["permiso_caduca"] < hoy): motivos.append(f"{c['id']}:inactivo"); continue
+                    if cr.get("en_espera"): motivos.append(f"{c['id']}:en_espera"); continue  # la campaña no admite envíos ahora (límite de clips): se guarda sin publicar
+                    if (cr.get("permiso_tipo") == "propio") != (tipo_c == "propios"): motivos.append(f"{c['id']}:tipo"); continue  # cada tipo en sus horas
+                    imp = bool(cr.get("prioritaria_hasta") and cr["prioritaria_hasta"] >= hoy)
+                    if tipo_c == "clips" and hechas >= (tope + extra if imp else tope): motivos.append(f"{c['id']}:cupo"); continue  # cupo normal lleno: solo pasan las imprescindibles
+                    if hace_min < (hueco_imp if imp else hueco): motivos.append(f"{c['id']}:hueco"); continue
+                    lang = c.get("idioma") or cr.get("idioma") or "es"  # el idioma del clip manda (versiones traducidas)
+                    if c.get("original_id") and lang not in por_idioma: motivos.append(f"{c['id']}:sin_cuenta"); continue  # versión traducida sin cuenta de ese idioma
+                    destino = por_idioma.get(lang) or por_idioma.get("es") or perfil
+                    if red == "youtube" and c.get("original_id") and lang != (cr.get("idioma") or lang) and int(cr.get("prioridad") or 5) < 10:
+                        motivos.append(f"{c['id']}:version_traducida_youtube"); continue  # YouTube: solo propios y campañas en su idioma; las versiones traducidas solo si es un creador enorme (MrBeast)
+                    if destino != perfil and not rescate: motivos.append(f"{c['id']}:otro_idioma"); continue  # cada clip solo en las cuentas de su idioma
+                    if destino != perfil and int(cr.get("prioridad") or 5) >= 10: motivos.append(f"{c['id']}:prioridad_otra_cuenta"); continue  # los de máxima prioridad (MrBeast, GTA 6) no se gastan en otra cuenta
+                    if not rescate and cr.get("redes_aceptadas") and red not in [x.strip() for x in cr["redes_aceptadas"].split(",")]: motivos.append(f"{c['id']}:red_no_paga"); continue  # la campaña no paga en esta red
+                    if sb("GET", f"publicaciones?clip_id=eq.{c['id']}&plataforma=eq.{red}&cuenta=eq.{perfil}&estado=neq.OMITIDO&select=id"): motivos.append(f"{c['id']}:ya_publicado"); continue  # ya está en ESTA cuenta
+                    titulo = (c.get("titulo") or "Clip").strip()
+                    plantilla = cr.get("plantilla_caption") or "{titulo}"
+                    if c.get("original_id"):  # versión traducida: título = gancho en su idioma, texto de campaña de la versión si existe
+                        titulo = (c.get("gancho") or titulo).strip().capitalize()
+                        plantilla = cr.get("plantilla_caption_version") or plantilla
+                    texto = plantilla.replace("{titulo}", titulo)
+                    try: portada = bajar(c.get("portada") or c["mp4_url"].rsplit(".", 1)[0] + ".jpg")  # la de la fábrica va al lado del vídeo
+                    except Exception: portada = None
+                    if red == "youtube":  # título corto (solo la primera línea) + descripción con el texto completo
+                        titulo_yt = next((l.strip() for l in titulo.splitlines() if l.strip() and not l.strip().startswith("@")), titulo)[:95]
+                        code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo_yt, f"clip-{c['id']}-{red}-{perfil}", priv, descripcion=texto, portada=portada)
+                    else:
+                        code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}-{perfil}", priv,
+                                          marca=marca and int(cr.get("prioridad") or 5) >= 3, portada=portada)  # relleno sin pago (prioridad < 3): sin «Paid partnership», que hace a TikTok silenciar la música
+                    ok = code < 300 and resp.get("success", True); hechas += 1; en_pasada += 1
+                    sb("POST", "publicaciones?on_conflict=clip_id,plataforma,cuenta", headers={"Prefer": "resolution=merge-duplicates"},
+                       json={"clip_id": c["id"], "plataforma": red, "cuenta": perfil, "estado": "ENVIADO" if ok else "ERROR",
+                             "remote_id": f"clip-{c['id']}-{red}-{perfil}", "error": None if ok else json.dumps(resp)[:300],
+                             "publicado_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            if en_pasada and len(modos) > 1 and tipo_c == "propios": print(f"{perfil}/{red}: hora de clips sin campaña → vídeo propio de relleno")
             if not en_pasada and tipo == "clips": print(f"{perfil}/{red} ({tipo}): nada publicado; {len(candidatos)} candidatos, descartes {motivos[:20]}")
     poner("perfiles_idioma_activos", json.dumps(por_idioma))
 
