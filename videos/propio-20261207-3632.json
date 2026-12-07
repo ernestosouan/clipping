@@ -1,0 +1,280 @@
+{
+ "tema": "lancha rudolph tao casa navidad",
+ "fuente": "https://www.gtaboom.com/gta-6-has-snow-in-its-files-tire-tracks-and-all-c2de",
+ "titulo": "GTA 6: cómo encontrar la lancha Rudolph Tao en la casa de la Navidad",
+ "pregunta": "¿Conocías esta casa decorada todo el año?",
+ "portada": "LANCHA GRATIS",
+ "hashtags": "#gta6 #gtavi #keylento #gta6tips #gta6secrets",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 puedes conseguir la lancha Rudolph Tao por cero euros totalmente gratis en una ubicación muy especial.",
+   "rotulo": "CONSIGUE LA RUDOLPH TAO",
+   "icono": "barco",
+   "visual": {
+    "tipo": "dato",
+    "valor": "0",
+    "unidad": "€",
+    "etiqueta": "TOTALMENTE GRATIS"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 5,
+   "texto": "Lo primero es abrir el mapa y poner rumbo a Sunset Drive, situada en Key Lento, justo en la zona de la costa.",
+   "rotulo": "VE A SUNSET DRIVE",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "playa",
+    "objeto": "mapa",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "RUMBO A KEY LENTO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 5,
+   "texto": "Una vez allí, busca la Christmas House. Es una mansión que destaca porque tiene el trineo de Papá Noel en mitad del tejado.",
+   "rotulo": "BUSCA LA CASA DE NAVIDAD",
+   "icono": "casa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "svg": "<g><path d=\"M-120,40 L120,40 M-90,40 L-90,10 M90,40 L90,10 M-130,10 L80,10 L110,-20 L-100,-20 Z\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "CASA DE NAVIDAD"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 5,
+   "texto": "Entra al jardín principal y verás un objeto muy curioso: un Caniche Festivo decorativo que forma parte de la escena.",
+   "rotulo": "ENTRA EN EL JARDÍN",
+   "icono": "personaje",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "svg": "<g><circle cx=\"-45\" cy=\"35\" r=\"25\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"25\" cy=\"25\" r=\"40\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"35\" cy=\"-35\" r=\"20\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"25\" y=\"-15\" width=\"20\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "CANICHE FESTIVO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 5,
+   "texto": "Justo en la parte delantera de la propiedad encontrarás tu recompensa: la lancha rápida Rudolph Tao con colores de Navidad.",
+   "rotulo": "ROBA LA RUDOLPH TAO",
+   "icono": "llave",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "barco",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "LANCHA RUDOLPH TAO"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 5,
+   "de": 5,
+   "texto": "Súbete y llévatela al agua. Lo mejor es que tanto el vehículo como la decoración de la casa están disponibles todo el año.",
+   "rotulo": "DECORADA TODO EL AÑO",
+   "icono": "estrella",
+   "visual": {
+    "tipo": "dato",
+    "valor": "365",
+    "unidad": "DÍAS",
+    "etiqueta": "DISPONIBLE SIEMPRE"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que se recorre todo Leonida buscando vehículos secretos.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "COMPARTE EL SECRETO",
+    "icono": "compartir"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "the christmas house on sunset drive in key lento is a different story",
+  "2": "it has been there since launch with santa s sleigh on the roof",
+  "3": "the rudolph tao speedboat out front and a festive poodle in the yard",
+  "4": "the rudolph tao speedboat out front and a festive poodle in the yard",
+  "5": "it has been there since launch with santa s sleigh on the roof the rudolph tao speedboat out front and a festive poodle in the yard it stays decorated year round"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "lancha",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-220,40 L180,40 L230,-20 L-150,-20 Z\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M-150,-20 L-80,-100 L100,-100 L150,-20\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-180\" y=\"-40\" width=\"40\" height=\"60\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-50\" cy=\"-60\" r=\"15\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"20\" cy=\"-60\" r=\"15\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-220\" y1=\"10\" x2=\"180\" y2=\"10\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M100,-100 L130,-140 L180,-100\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-120\" y=\"40\" width=\"20\" height=\"30\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "LANCHA RUDOLPH"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "cero euros",
+   "visual": {
+    "tipo": "dato",
+    "valor": "0",
+    "unidad": "€",
+    "etiqueta": "GRATIS"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "abrir el mapa",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mapa",
+    "etiqueta": "MAPA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "costa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "playa",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "COSTA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "Christmas House",
+   "visual": {
+    "tipo": "icono",
+    "icono": "casa",
+    "etiqueta": "CASA DE NAVIDAD"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "trineo",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-180,80 L180,80 M-180,100 L180,100\" stroke=\"#ffd400\" stroke-width=\"8\" /><path d=\"M-150,80 L-150,40 L150,40 L150,80\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M150,40 C200,40 220,-20 160,-40\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-100\" y=\"0\" width=\"150\" height=\"40\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-120\" cy=\"60\" r=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"-80\" cy=\"60\" r=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"80\" cy=\"60\" r=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"120\" cy=\"60\" r=\"10\" fill=\"#7ed957\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "TRINEO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "tejado",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "EN EL TEJADO"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "jardín",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "casa",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "ENTRAR"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "Caniche Festivo",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><ellipse cx=\"-75\" cy=\"-80\" rx=\"32\" ry=\"65\" transform=\"rotate(-20 -75 -80)\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"75\" cy=\"-80\" rx=\"32\" ry=\"65\" transform=\"rotate(20 75 -80)\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"-15\" rx=\"95\" ry=\"85\" fill=\"#f2c09a\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-65\" y=\"65\" width=\"130\" height=\"24\" rx=\"8\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"92\" r=\"14\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"18\" rx=\"48\" ry=\"36\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><ellipse cx=\"0\" cy=\"0\" rx=\"18\" ry=\"12\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><path d=\"M0 12 L0 24 M-14 24 Q0 34 14 24\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"7\" stroke-linecap=\"round\" /><ellipse cx=\"-38\" cy=\"-32\" rx=\"15\" ry=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><ellipse cx=\"38\" cy=\"-32\" rx=\"15\" ry=\"20\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"6\" /><circle cx=\"-34\" cy=\"-38\" r=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><circle cx=\"42\" cy=\"-38\" r=\"5\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "CANICHE"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "propiedad",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-200\" width=\"240\" height=\"400\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"140\" width=\"60\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "MANSIÓN"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "lancha rápida",
+   "visual": {
+    "tipo": "icono",
+    "icono": "barco",
+    "etiqueta": "RECOMPENSA"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "Súbete",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "barco",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "SUBIR"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "agua",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "playa",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "NAVEGAR"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "todo el año",
+   "visual": {
+    "tipo": "icono",
+    "icono": "reloj",
+    "etiqueta": "SIEMPRE DISPONIBLE"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Key Lento",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "KEY LENTO",
+    "x": 0.568,
+    "y": 0.834
+   }
+  }
+ ],
+ "caption": "GTA 6: cómo encontrar la lancha Rudolph Tao en la casa de la Navidad\n\n¿Conocías esta casa decorada todo el año? Te leo 👇\n\nEn GTA 6 puedes conseguir la lancha Rudolph Tao por cero euros totalmente gratis en una ubicación muy especial. Lo primero es abrir el mapa y poner rumbo a Sunset Drive, situada en Key Lento, justo en la zona de la costa. Una vez allí, busca la Christmas House. Es una mansión que destaca porque tiene el trineo de Papá Noel en mitad del tejado. Entra al jardín principal y verás un objeto muy curioso: un Caniche Festivo decorativo que forma parte de la escena. Justo en la parte delantera de la propiedad encontrarás tu recompensa: la lancha rápida Rudolph Tao con colores de Navidad. Súbete y llévatela al agua. Lo mejor es que tanto el vehículo como la decoración de la casa están disponibles todo el año. Envíaselo a ese amigo que se recorre todo Leonida buscando vehículos secretos.\n\n#gta6 #gtavi #keylento #gta6tips #gta6secrets",
+ "id": "propio-20261207-3632",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-has-snow-in-its-files-tire-tracks-and-all-c2de",
+  "https://www.gtaboom.com/gta-6-hometown-heroes-walkthrough-billy-13ab",
+  "https://www.gtaboom.com/gta-6-has-snow-in-its-files-tire-tracks-and-all-c2de",
+  "https://www.gtaboom.com/how-much-of-gta-6-is-brian-heder-in-after-stephen-root-recorded-15000-lines-3ba1",
+  "https://www.gtaboom.com/the-music-of-gta-6-is-taking-over-the-game-awards-stage-on-december-10-186c",
+  "https://www.gtaboom.com/what-fox-news-got-right-and-wrong-about-lucia-in-gta-6-bc28",
+  "https://www.gtaboom.com/gta-6-sisters-of-the-sea-walkthrough-6567"
+ ]
+}

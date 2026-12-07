@@ -1,0 +1,237 @@
+{
+ "tema": "misión hometown heroes circuito billy",
+ "fuente": "https://www.gtaboom.com/gta-6-mall-rats-walkthrough-billy-0f91",
+ "titulo": "GTA 6: 10.000 dólares y el truco del circuito de Billy",
+ "pregunta": "¿Sabías que esta caja fuerte no necesita código?",
+ "portada": "10.000$ GRATIS EN EL CIRCUITO",
+ "hashtags": "#gta6 #gtavi #gta6money #vicecity #gta6tips",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 puedes ganar 10.000 dólares con el golpe de Billy en el circuito y el truco está en usar un coche de policía.",
+   "rotulo": "10.000$ EN EL CIRCUITO",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "icono"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 4,
+   "texto": "Primero, espera el mensaje de Billy tras robar el Impaler del depósito de Ambrosia. En esta misión controlarás tanto a Jason como a Lucia para asaltar el autódromo.",
+   "rotulo": "QUEDA CON BILLY",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": ""
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 4,
+   "texto": "Mientras Jason embiste a los otros coches para crear una distracción, cambia a Lucia y sube al despacho siguiendo la marca rosa del mapa.",
+   "rotulo": "DISTRACCIÓN CON EL IMPALER",
+   "icono": "coche",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "",
+    "objeto": "coche"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 4,
+   "texto": "No pierdas el tiempo buscando códigos: la caja fuerte bajo el escritorio de la pantalla azul ya está abierta. Coge los billetes y prepárate para la emboscada.",
+   "rotulo": "CAJA FUERTE ABIERTA",
+   "icono": "caja_fuerte",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "ESTADO CAJA"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 4,
+   "texto": "Ábrete paso por la planta superior de la fábrica de azúcar y huye en una de las motos de campo de la banda para cobrar tu recompensa.",
+   "rotulo": "ESCAPE EN MOTO",
+   "icono": "estrella",
+   "visual": {
+    "tipo": "dato",
+    "valor": "10.000",
+    "unidad": "$",
+    "etiqueta": "RECOMPENSA"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que siempre se queda sin blanca en Leonida.",
+   "rotulo": "ENVÍASELO A ESE AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "the job uses both characters so let the opening scene bring them together if you arrive solo",
+  "2": "ram the racers as jason duval while lucia caminos and billy slip upstairs to rob the track office",
+  "3": "the open safe is under the desk with the blue screen",
+  "4": "take one of the gang s dirt bikes out of the factory"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "10.000 dólares",
+   "visual": {
+    "tipo": "dato",
+    "valor": "10000",
+    "unidad": "$",
+    "etiqueta": "10.000 DÓLARES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "coche de policía",
+   "visual": {
+    "tipo": "icono",
+    "icono": "policia",
+    "etiqueta": "POLICÍA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "mensaje",
+   "visual": {
+    "tipo": "icono",
+    "icono": "movil",
+    "etiqueta": "MENSAJE"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Jason como a Lucia",
+   "visual": {
+    "tipo": "icono",
+    "icono": "personaje",
+    "etiqueta": "JASON Y LUCIA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "otros coches",
+   "visual": {
+    "tipo": "icono",
+    "icono": "coche",
+    "etiqueta": "COCHES"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "sube al despacho",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "interior",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "DESPACHO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "mapa",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mapa",
+    "etiqueta": "MARCA ROSA"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "caja fuerte",
+   "visual": {
+    "tipo": "icono",
+    "icono": "caja_fuerte",
+    "etiqueta": "CAJA FUERTE"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "pantalla azul",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-180\" y=\"-120\" width=\"360\" height=\"240\" rx=\"10\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-160\" y=\"-100\" width=\"320\" height=\"200\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-140\" y=\"-80\" width=\"100\" height=\"20\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"4\" /><rect x=\"-140\" y=\"-40\" width=\"280\" height=\"10\" fill=\"#14041f\" stroke-width=\"8\" stroke=\"#14041f\" stroke-linejoin=\"round\" /><rect x=\"-140\" y=\"-10\" width=\"280\" height=\"10\" fill=\"#14041f\" stroke-width=\"8\" stroke=\"#14041f\" stroke-linejoin=\"round\" /><rect x=\"-140\" y=\"20\" width=\"280\" height=\"10\" fill=\"#14041f\" stroke-width=\"8\" stroke=\"#14041f\" stroke-linejoin=\"round\" /></g>",
+    "etiqueta": "PANTALLA AZUL"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "billetes",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "BILLETES"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "planta superior",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "PLANTA SUPERIOR"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "motos de campo",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><circle cx=\"-100\" cy=\"100\" r=\"60\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"10\" /><circle cx=\"100\" cy=\"100\" r=\"60\" fill=\"none\" stroke=\"#3ff0ff\" stroke-width=\"10\" /><path d=\"M-100,100 L-40,0 L80,0 L100,100 M-40,0 L-60,-60 L20,-60 M80,0 L120,-40\" fill=\"none\" stroke=\"#ff4fd8\" stroke-width=\"12\" /><rect x=\"-20\" y=\"-10\" width=\"60\" height=\"20\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"4\" /></g>",
+    "etiqueta": "MOTOS"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "recompensa",
+   "visual": {
+    "tipo": "icono",
+    "icono": "tesoro",
+    "etiqueta": "RECOMPENSA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Ambrosia",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "AMBROSIA",
+    "x": 0.556,
+    "y": 0.3565
+   }
+  }
+ ],
+ "caption": "GTA 6: 10.000 dólares y el truco del circuito de Billy\n\n¿Sabías que esta caja fuerte no necesita código? Te leo 👇\n\nEn GTA 6 puedes ganar 10.000 dólares con el golpe de Billy en el circuito y el truco está en usar un coche de policía. Primero, espera el mensaje de Billy tras robar el Impaler del depósito de Ambrosia. En esta misión controlarás tanto a Jason como a Lucia para asaltar el autódromo. Mientras Jason embiste a los otros coches para crear una distracción, cambia a Lucia y sube al despacho siguiendo la marca rosa del mapa. No pierdas el tiempo buscando códigos: la caja fuerte bajo el escritorio de la pantalla azul ya está abierta. Coge los billetes y prepárate para la emboscada. Ábrete paso por la planta superior de la fábrica de azúcar y huye en una de las motos de campo de la banda para cobrar tu recompensa. Envíaselo a ese amigo que siempre se queda sin blanca en Leonida.\n\n#gta6 #gtavi #gta6money #vicecity #gta6tips",
+ "id": "propio-20261207-2111",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-mall-rats-walkthrough-billy-0f91",
+  "https://www.gtaboom.com/gta-6-hometown-heroes-walkthrough-billy-13ab",
+  "https://www.gtaboom.com/gta-6-the-impaler-walkthrough-billy-befa",
+  "https://www.gtaboom.com/gta-6-mall-rats-walkthrough-billy-0f91",
+  "https://www.gtaboom.com/gta-6-has-snow-in-its-files-tire-tracks-and-all-c2de",
+  "https://www.gtaboom.com/how-much-of-gta-6-is-brian-heder-in-after-stephen-root-recorded-15000-lines-3ba1",
+  "https://www.gtaboom.com/the-music-of-gta-6-is-taking-over-the-game-awards-stage-on-december-10-186c"
+ ]
+}

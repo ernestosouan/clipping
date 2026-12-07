@@ -1,0 +1,315 @@
+{
+ "tema": "ruta impaler y pago billy",
+ "fuente": "https://www.gtaboom.com/gta-6-the-impaler-walkthrough-billy-befa",
+ "titulo": "GTA 6: Cómo conseguir el Impaler 95 y 10.000 dólares gratis",
+ "pregunta": "¿Has completado ya los encargos de Billy?",
+ "portada": "PATRULLERO Y DINERO",
+ "hashtags": "#gta6 #gtavi #leonida #gta6guia #gtasecretos",
+ "escenas": [
+  {
+   "tipo": "titulo",
+   "texto": "En GTA 6 puedes ganar diez mil dólares y el patrullero Declasse 95 Impaler SZ gratis y sin romper ni un solo cristal.",
+   "rotulo": "GANA 10.000$ Y EL IMPALER 95",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "dato",
+    "valor": "10000",
+    "unidad": "$",
+    "etiqueta": "GANA 10.000$"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 1,
+   "de": 6,
+   "texto": "Primero, ve al depósito de vehículos de Ambrosia. No entres por la puerta principal porque te detectarán. Rodea el edificio por la derecha.",
+   "rotulo": "VE AL DEPÓSITO DE AMBROSIA",
+   "icono": "mapa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "calle",
+    "objeto": "puerta",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "DEPÓSITO AMBROSIA"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 2,
+   "de": 6,
+   "texto": "Busca una jaula con cilindros de gas junto al muro. Úsala de escalón para subir al tejado y entrar en la zona prohibida sin que te vean.",
+   "rotulo": "TREPA POR LAS JAULAS",
+   "icono": "casa",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "svg": "<g><rect x=\"-60\" y=\"-80\" width=\"120\" height=\"160\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-60\" y1=\"-40\" x2=\"60\" y2=\"-40\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-60\" y1=\"0\" x2=\"60\" y2=\"0\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-60\" y1=\"40\" x2=\"60\" y2=\"40\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-20\" y1=\"-80\" x2=\"-20\" y2=\"80\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"20\" y1=\"-80\" x2=\"20\" y2=\"80\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-35\" y=\"-60\" width=\"30\" height=\"100\" rx=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"5\" y=\"-60\" width=\"30\" height=\"100\" rx=\"15\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "personaje": true,
+    "accion": "senalar",
+    "etiqueta": "JAULA DE GAS"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 3,
+   "de": 6,
+   "texto": "Cruza el tejado agachado y baja donde está el camión blanco. Úsalo para esconderte mientras avanzas entre los coches patrulla del aparcamiento.",
+   "rotulo": "USA EL CAMIÓN COMO COBERTURA",
+   "icono": "policia",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "muelle",
+    "objeto": "coche",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "USA EL CAMIÓN"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 4,
+   "de": 6,
+   "texto": "Localiza el Declasse 95 Impaler SZ. Está abierto, pero tendrás que usar los sticks del mando para hacerle el puente y arrancarlo.",
+   "rotulo": "HAZ EL PUENTE AL COCHE",
+   "icono": "mando",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "garaje",
+    "objeto": "coche",
+    "personaje": true,
+    "accion": "coger",
+    "etiqueta": "HACER EL PUENTE"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 5,
+   "de": 6,
+   "texto": "Cuando pierdas a la policía, sigue las vías del tren hasta el túnel para poner a salvo el vehículo y completar el encargo de Billy.",
+   "rotulo": "ESCAPA POR EL TÚNEL",
+   "icono": "estrella",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "cueva",
+    "objeto": "estrella",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "TÚNEL FERROCARRIL"
+   }
+  },
+  {
+   "tipo": "punto",
+   "n": 6,
+   "de": 6,
+   "texto": "Además, si terminas la misión final de Billy, recibirás un ingreso de diez mil dólares extra directamente en tu cuenta de Jason y Lucia.",
+   "rotulo": "INGRESO DE 10.000 DÓLARES",
+   "icono": "dinero",
+   "visual": {
+    "tipo": "dato",
+    "valor": "10000",
+    "unidad": "$",
+    "etiqueta": "PAGO FINAL"
+   }
+  },
+  {
+   "tipo": "cierre",
+   "texto": "Envíaselo a ese amigo que siempre acaba con el coche en el depósito.",
+   "rotulo": "ENVÍASELO A TU AMIGO",
+   "icono": "compartir",
+   "visual": {
+    "tipo": "icono",
+    "etiqueta": "ENVÍALO A TU AMIGO"
+   }
+  }
+ ],
+ "pruebas": {
+  "1": "the impaler is billy s gta 6 job to steal a specific police cruiser from the impound in ambrosia",
+  "2": "look left for the cage of gas cylinders against the brick wall",
+  "3": "drop down near the white flatbed and use it for cover",
+  "4": "follow the left and right stick hotwire prompts to start the engine",
+  "5": "drive into the tunnel until the game tells you to leave the police impaler",
+  "6": "watch for 10 000 after the cutscene to confirm the payout"
+ },
+ "beats": [
+  {
+   "escena": 0,
+   "ancla": "diez mil dólares",
+   "visual": {
+    "tipo": "dato",
+    "valor": "10000",
+    "unidad": "$",
+    "etiqueta": "DIEZ MIL DÓLARES"
+   }
+  },
+  {
+   "escena": 0,
+   "ancla": "patrullero",
+   "visual": {
+    "tipo": "icono",
+    "icono": "policia",
+    "etiqueta": "PATRULLERO"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "puerta principal",
+   "visual": {
+    "tipo": "icono",
+    "icono": "puerta",
+    "etiqueta": "PUERTA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "edificio",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-200\" width=\"240\" height=\"400\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-150\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"-50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"30\" y=\"50\" width=\"50\" height=\"50\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-30\" y=\"140\" width=\"60\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "EDIFICIO"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "jaula",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-120\" y=\"-120\" width=\"240\" height=\"240\" rx=\"20\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-135\" y=\"-140\" width=\"270\" height=\"20\" rx=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-135\" y=\"120\" width=\"270\" height=\"20\" rx=\"8\" fill=\"#ffd400\" stroke=\"#14041f\" stroke-width=\"8\" /><path d=\"M -40 -140 A 40 40 0 0 1 40 -140\" fill=\"none\" stroke=\"#14041f\" stroke-width=\"8\" /><line x1=\"-80\" y1=\"-120\" x2=\"-80\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"-40\" y1=\"-120\" x2=\"-40\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"0\" y1=\"-120\" x2=\"0\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"40\" y1=\"-120\" x2=\"40\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><line x1=\"80\" y1=\"-120\" x2=\"80\" y2=\"120\" stroke=\"#3ff0ff\" stroke-width=\"8\" /><circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "JAULA"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "cilindros de gas",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-100\" y=\"-150\" width=\"80\" height=\"300\" rx=\"40\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"20\" y=\"-150\" width=\"80\" height=\"300\" rx=\"40\" fill=\"#3ff0ff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"-80\" y=\"-180\" width=\"40\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"40\" y=\"-180\" width=\"40\" height=\"30\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "CILINDROS DE GAS"
+   }
+  },
+  {
+   "escena": 2,
+   "ancla": "tejado",
+   "visual": {
+    "tipo": "escena",
+    "fondo": "tejado",
+    "personaje": true,
+    "accion": "andar",
+    "etiqueta": "TEJADO"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "camión blanco",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><rect x=\"-200\" y=\"-100\" width=\"300\" height=\"150\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><rect x=\"100\" y=\"-20\" width=\"100\" height=\"70\" fill=\"#ff4fd8\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"-120\" cy=\"80\" r=\"40\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /><circle cx=\"120\" cy=\"80\" r=\"40\" fill=\"#2a0b45\" stroke=\"#14041f\" stroke-width=\"8\" /></g>",
+    "etiqueta": "CAMIÓN"
+   }
+  },
+  {
+   "escena": 3,
+   "ancla": "coches patrulla",
+   "visual": {
+    "tipo": "icono",
+    "icono": "policia",
+    "etiqueta": "PATRULLAS"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "Impaler SZ",
+   "visual": {
+    "tipo": "icono",
+    "icono": "coche",
+    "etiqueta": "IMPALER SZ"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "mando",
+   "visual": {
+    "tipo": "icono",
+    "icono": "mando",
+    "etiqueta": "MANDO"
+   }
+  },
+  {
+   "escena": 4,
+   "ancla": "hacerle el puente",
+   "visual": {
+    "tipo": "dibujo",
+    "svg": "<g><path d=\"M-150 100 Q -50 0, 0 0\" fill=\"none\" stroke=\"#7ed957\" stroke-width=\"12\" /><path d=\"M150 100 Q 50 0, 0 0\" fill=\"none\" stroke=\"#ffd400\" stroke-width=\"12\" /><circle cx=\"0\" cy=\"0\" r=\"20\" fill=\"#ffffff\" stroke=\"#14041f\" stroke-width=\"8\" stroke-linejoin=\"round\" /><path d=\"M-30 -30 L30 30 M-30 30 L30 -30\" stroke=\"#3ff0ff\" stroke-width=\"8\" /></g>",
+    "etiqueta": "HACER PUENTE"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "policía",
+   "visual": {
+    "tipo": "icono",
+    "icono": "policia",
+    "etiqueta": "POLICÍA"
+   }
+  },
+  {
+   "escena": 5,
+   "ancla": "vehículo",
+   "visual": {
+    "tipo": "icono",
+    "icono": "coche",
+    "etiqueta": "A SALVO"
+   }
+  },
+  {
+   "escena": 6,
+   "ancla": "diez mil dólares",
+   "visual": {
+    "tipo": "dato",
+    "valor": "10000",
+    "unidad": "$",
+    "etiqueta": "INGRESO"
+   }
+  },
+  {
+   "escena": 6,
+   "ancla": "cuenta",
+   "visual": {
+    "tipo": "icono",
+    "icono": "dinero",
+    "etiqueta": "CUENTA"
+   }
+  },
+  {
+   "escena": 6,
+   "ancla": "Jason y Lucia",
+   "visual": {
+    "tipo": "icono",
+    "icono": "personaje",
+    "etiqueta": "JASON Y LUCIA"
+   }
+  },
+  {
+   "escena": 1,
+   "ancla": "Ambrosia",
+   "visual": {
+    "tipo": "mapa",
+    "sitio": "AMBROSIA",
+    "x": 0.556,
+    "y": 0.3565
+   }
+  }
+ ],
+ "caption": "GTA 6: Cómo conseguir el Impaler 95 y 10.000 dólares gratis\n\n¿Has completado ya los encargos de Billy? Te leo 👇\n\nEn GTA 6 puedes ganar diez mil dólares y el patrullero Declasse 95 Impaler SZ gratis y sin romper ni un solo cristal. Primero, ve al depósito de vehículos de Ambrosia. No entres por la puerta principal porque te detectarán. Rodea el edificio por la derecha. Busca una jaula con cilindros de gas junto al muro. Úsala de escalón para subir al tejado y entrar en la zona prohibida sin que te vean. Cruza el tejado agachado y baja donde está el camión blanco. Úsalo para esconderte mientras avanzas entre los coches patrulla del aparcamiento. Localiza el Declasse 95 Impaler SZ. Está abierto, pero tendrás que usar los sticks del mando para hacerle el puente y arrancarlo. Cuando pierdas a la policía, sigue las vías del tren hasta el túnel para poner a salvo el vehículo y completar el encargo de Billy. Además, si terminas la misión final de Billy, recibirás un ingreso de diez mil dólares extra directamente en tu cuenta de Jason y Lucia. Envíaselo a ese amigo que siempre acaba con el coche en el depósito.\n\n#gta6 #gtavi #leonida #gta6guia #gtasecretos",
+ "id": "propio-20261207-2811",
+ "idioma": "es",
+ "fuentes": [
+  "https://www.gtaboom.com/gta-6-the-impaler-walkthrough-billy-befa",
+  "https://www.gtaboom.com/gta-6-hometown-heroes-walkthrough-billy-13ab",
+  "https://www.gtaboom.com/gta-6-the-impaler-walkthrough-billy-befa",
+  "https://www.gtaboom.com/gta-6-has-snow-in-its-files-tire-tracks-and-all-c2de",
+  "https://www.gtaboom.com/how-much-of-gta-6-is-brian-heder-in-after-stephen-root-recorded-15000-lines-3ba1",
+  "https://www.gtaboom.com/the-music-of-gta-6-is-taking-over-the-game-awards-stage-on-december-10-186c",
+  "https://www.gtaboom.com/what-fox-news-got-right-and-wrong-about-lucia-in-gta-6-bc28"
+ ]
+}
