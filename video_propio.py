@@ -15,7 +15,8 @@ ESTILOS = {
     "en": ("Read this like a popular TikTok gaming facts narrator in American English: natural, friendly and casual, "
            "upbeat pace with energy but no shouting, like telling a friend. Short pause between each point")}
 MARCAS = {"es": "@MANTKCLIPS", "en": "@CLIPSMANTKEN"}
-FPS = int(os.environ.get("FPS_PROPIOS", "30"))
+FPS = int(os.environ.get("FPS_PROPIOS", "25"))
+TROZOS = max(1, int(os.environ.get("TROZOS_PROPIOS", str(min(4, os.cpu_count() or 2)))))  # se renderiza en paralelo, un navegador por núcleo (ahorra minutos de GitHub)
 
 def tts(texto, salida_wav, idioma="es"):
     for intento in range(4):
@@ -121,6 +122,24 @@ def tiempos_beats(g, pal):
         final.append(b)
     return final
 
+def _render_trozo(arg):
+    """Renderiza los fotogramas [f0, f1) en un mp4 propio (se ejecuta en un proceso aparte)."""
+    pagina, f0, f1, salida = arg
+    from playwright.sync_api import sync_playwright
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p",
+                           "-g", str(FPS * 2), salida], stdin=subprocess.PIPE)
+    with sync_playwright() as pw:
+        nav = pw.chromium.launch()
+        p = nav.new_page(viewport={"width": 1080, "height": 1920})
+        p.goto(pathlib.Path(pagina).as_uri()); p.wait_for_timeout(800)
+        for f in range(f0, f1):
+            p.evaluate(f"render({f / FPS:.4f})")
+            ff.stdin.write(p.screenshot(type="jpeg", quality=90))
+        nav.close()
+    ff.stdin.close(); ff.wait()
+    if ff.returncode: raise RuntimeError(f"ffmpeg falló en el trozo {f0}-{f1}")
+
 def main(ruta):
     g = json.loads(pathlib.Path(ruta).read_text(encoding="utf-8"))
     out_dir = RAIZ / "propios" / "salida"; out_dir.mkdir(parents=True, exist_ok=True)
@@ -155,20 +174,22 @@ def main(ruta):
     pagina = RAIZ / "propios" / f"_render_{g['id']}.html"; pagina.write_text(html, encoding="utf-8")
 
     video_mudo = tmp / "video.mp4"
+    n = int(dur * FPS)
+    cortes = [round(i * n / TROZOS) for i in range(TROZOS + 1)]
+    trozos = [(str(pagina), cortes[i], cortes[i + 1], str(tmp / f"trozo{i}.mp4")) for i in range(TROZOS) if cortes[i + 1] > cortes[i]]
+    if len(trozos) == 1: _render_trozo(trozos[0])
+    else:
+        import multiprocessing as mp
+        with mp.get_context("spawn").Pool(len(trozos)) as pool: pool.map(_render_trozo, trozos)
+    lista = tmp / "trozos.txt"; lista.write_text("".join(f"file '{t[3]}'\n" for t in trozos))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(video_mudo)], check=True)
     from playwright.sync_api import sync_playwright
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
-                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", str(video_mudo)], stdin=subprocess.PIPE)
-    with sync_playwright() as pw:
-        nav = pw.chromium.launch()
-        p = nav.new_page(viewport={"width": 1080, "height": 1920})
+    with sync_playwright() as pw:  # miniatura
+        nav = pw.chromium.launch(); p = nav.new_page(viewport={"width": 1080, "height": 1920})
         p.goto(pagina.as_uri()); p.wait_for_timeout(800)
-        for f in range(int(dur * FPS)):
-            p.evaluate(f"render({f / FPS:.4f})")
-            ff.stdin.write(p.screenshot(type="jpeg", quality=92))
         p.evaluate("portada()"); p.wait_for_timeout(300)
-        (out_dir / f"{g['id']}.jpg").write_bytes(p.screenshot(type="jpeg", quality=90))  # miniatura
+        (out_dir / f"{g['id']}.jpg").write_bytes(p.screenshot(type="jpeg", quality=90))
         nav.close()
-    ff.stdin.close(); ff.wait()
     fondo = tmp / "musica.wav"; musica(dur, fondo)
     final = out_dir / f"{g['id']}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video_mudo), "-i", str(voz), "-i", str(fondo), "-filter_complex",
