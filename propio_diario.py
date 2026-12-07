@@ -345,10 +345,25 @@ def clave_tema(texto):
     t = unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()
     return {w for w in re.findall(r"[a-z]{4,}", t) if w not in VACIAS}
 
+def rendimiento_propios():
+    """Lo que han hecho de verdad NUESTROS vídeos propios (visitas medidas por el Analista): el guionista copia lo que funciona y evita lo que no.
+    Así los vídeos mejoran solos con cada medición."""
+    try:
+        r = requests.post(f"{SB}/rest/v1/rpc/propios_rendimiento", headers=H, json={"p_idioma": "es"}, timeout=30).json()
+        if not r or not r.get("medidos") or r["medidos"] < 4: return ""
+        f = lambda x: f"«{x['titulo']}» ({x.get('total') or 0} visitas; empieza: «{(x.get('gancho') or '')[:120]}»)"
+        return ("\nRENDIMIENTO REAL DE NUESTROS VÍDEOS PROPIOS (últimas 3 semanas, media " + str(r.get("media_total")) + " visitas): "
+                "LOS QUE MÁS FUNCIONAN → " + "; ".join(f(x) for x in r["mejores"]) + ". LOS QUE MENOS → " + "; ".join(f(x) for x in r["peores"]) +
+                ". Fíjate en qué tienen en común los mejores (tipo de tema, premio, tipo de título, primera frase) y haz este vídeo más parecido a ellos "
+                "y menos a los peores, sin copiar el tema.")
+    except Exception as e:
+        print("rendimiento propios:", e); return ""
+
 def guion_nuevo(hechos, n=0):
     hoy = datetime.date.today()
     formato = FORMATOS[(hoy.toordinal() * 2 + n) % len(FORMATOS)]  # los 2 vídeos del día con formatos distintos
     patrones = sb("GET", "patrones?activo=eq.true&categoria=in.(propios,gancho_texto,titulo,caption)&order=peso.desc&limit=10&select=patron")
+    rend = rendimiento_propios()
     prompt = f"""Eres guionista de una cuenta de TikTok/Reels en español de España sobre GTA 6 (salió el 19 de noviembre de 2026; hoy es {hoy}).
 Usa SOLO datos que aparezcan en estas fuentes recientes (no añadas nada que no esté en ellas; si una fuente no es fiable o es un rumor, ignórala):
 {{FUENTES}}
@@ -361,7 +376,7 @@ semanas); nada de exageraciones sin prueba («nunca en la historia», «el prime
 el vídeo dura 60-80 s (en TikTok las guías de más de 1 minuto son las que más arrasan) → entre 155 y 205 palabras en total; con varios objetos, un paso por objeto. La primera escena es el gancho: el PREMIO con cifra + un giro («En GTA 6 hay 70.000 dólares en una casa, y no hace falta sacar el arma»); nunca empieces con «¿Sabías que…?».
 Los pasos van en orden, con nombres de sitios y códigos exactos de las fuentes; cada escena «punto» es un paso de la ruta (n de N).
 La última escena SIEMPRE invita a compartir con un amigo concreto («Envíaselo a ese amigo que…»).
-Patrones virales a seguir: {'; '.join(p['patron'] for p in patrones)}
+Patrones virales a seguir: {'; '.join(p['patron'] for p in patrones)}{rend}
 Iconos disponibles (elige el que mejor encaje con lo que se dice): {', '.join(ICONOS)}.
 VISUAL de cada escena (lo que se ve tiene que EXPLICAR lo que se dice; usa variedad, no repitas el mismo tipo seguido):
 - {{"tipo": "dato", "valor": "210", "unidad": "GB", "etiqueta": "2-4 PALABRAS"}} → cuando se dice una cifra (tamaño, dinero, tiempo, cantidad).
