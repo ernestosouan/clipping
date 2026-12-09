@@ -421,9 +421,19 @@ Devuelve SOLO un JSON válido, sin texto alrededor, con esta forma:
         nuevo = clave_tema(g.get("tema", "") + " " + g.get("titulo", ""))
         for viejo in hechos[-30:]:
             comunes = nuevo & clave_tema(viejo)
-            if len(comunes) >= 3: raise ValueError(f"tema repetido ({', '.join(sorted(comunes))}): {viejo[:80]}")
+            if len(comunes) >= 3:
+                hechos.append(g.get("tema", "") + " | " + g.get("titulo", ""))
+                raise ValueError(f"tema repetido ({', '.join(sorted(comunes))}): {viejo[:80]}")
     if not (3 <= len(g.get("escenas", [])) <= 9) or not (125 <= pal <= 235): raise ValueError(f"guion fuera de medida: {len(g.get('escenas', []))} escenas, {pal} palabras")
-    g = arte_palabras(arte(revisar(g, bloque)))
+    g = revisar(g, bloque)
+    if not encargo:  # el revisor puede rehacer el guion con otra noticia: se vuelve a comprobar que no repite tema
+        nuevo = clave_tema(g.get("tema", "") + " " + g.get("titulo", ""))
+        for viejo in hechos[-30:]:
+            comunes = nuevo & clave_tema(viejo)
+            if len(comunes) >= 3:
+                hechos.append(g.get("tema", "") + " | " + g.get("titulo", ""))  # el siguiente intento lo evita
+                raise ValueError(f"tema repetido tras la revisión ({', '.join(sorted(comunes))}): {viejo[:80]}")
+    g = arte_palabras(arte(g))
     if encargo: g["encargo"] = encargo["id"]
     for e in g["escenas"]:
         if e.get("icono") not in ICONOS: e["icono"] = "mando"
