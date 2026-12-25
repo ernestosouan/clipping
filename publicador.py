@@ -3,7 +3,7 @@ Solo publica si: no hay STOP, hay UPLOADPOST_API_KEY y perfil configurado, y
   - modo normal: ajustes.publicar = 'true' (respeta max_publicaciones_dia_por_red y la privacidad configurada), o
   - modo prueba: ajustes.prueba_publicacion = 'true' -> sube clips/prueba/1.mp4 SOLO a YouTube en PRIVADO y deja el resultado.
 Nunca publica dos veces lo mismo: tabla publicaciones (UNIQUE clip+red+cuenta) e Idempotency-Key en Upload-Post."""
-import os, sys, json, time, requests
+import re, os, sys, json, time, requests
 SB, KEY, UP = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", ""), os.environ.get("UPLOADPOST_API_KEY", "")
 if not SB or not KEY: print("Sin configurar (faltan secrets de Supabase)."); sys.exit(0)
 def _auth(k): return {"apikey": k} if k.startswith("sb_") else {"apikey": k, "Authorization": f"Bearer {k}"}
@@ -201,6 +201,10 @@ def main():
                     except Exception: portada = None
                     if red == "youtube":  # título corto (solo la primera línea) + descripción con el texto completo
                         titulo_yt = next((l.strip() for l in titulo.splitlines() if l.strip() and not l.strip().startswith("@")), titulo)[:95]
+                        menciones = [m for m in dict.fromkeys(re.findall(r"@[A-Za-z0-9_.]+", plantilla)) if m.lower() not in titulo_yt.lower()]
+                        if menciones:  # las campañas (p. ej. Vyro) exigen la etiqueta también en el título del Short
+                            extra = " " + " ".join(menciones)
+                            titulo_yt = titulo_yt[:95 - len(extra)].rstrip() + extra
                         code, resp = subir(perfil, [red], bajar(c["mp4_url"]), titulo_yt, f"clip-{c['id']}-{red}-{perfil}", priv, descripcion=texto, portada=portada)
                     else:
                         code, resp = subir(perfil, [red], bajar(c["mp4_url"]), texto, f"clip-{c['id']}-{red}-{perfil}", priv,
