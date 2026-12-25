@@ -16,7 +16,7 @@ ESTILOS = {
            "upbeat pace with energy but no shouting, like telling a friend. Short pause between each point")}
 MARCAS = {"es": "@MANTKCLIPS", "en": "@CLIPSMANTKEN"}
 FPS = int(os.environ.get("FPS_PROPIOS", "25"))
-TROZOS = max(1, int(os.environ.get("TROZOS_PROPIOS", str(min(4, os.cpu_count() or 2)))))  # se renderiza en paralelo, un navegador por núcleo (ahorra minutos de GitHub)
+TROZOS = max(1, int(os.environ.get("TROZOS_PROPIOS", "1")))  # en paralelo se colgaba en GitHub (20 y 25/12); con el repo público los minutos ya no importan
 
 def tts(texto, salida_wav, idioma="es"):
     for intento in range(4):
